@@ -27,17 +27,38 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Ensure compiler is available
-        run: |
-          g++ --version
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+          cache: pip
+
+      - name: Install PlatformIO and gcovr
+        run: | 
+          python -m pip install --upgrade pip
+          pip install platformio gcovr
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: ${{ runner.os }}-platformio-${{ hashFiles('platformio.ini') }}
+          restore-keys: |
+            ${{ runner.os }}-platformio-
 
       - name: Build and run tests
+        shell: bash
         env:
           FORCE_COLOR: "1"
-        run: |
-          sh tests/run_tests.sh | tee test_output.txt
+          PLATFORMIO_BUILD_FLAGS: "--coverage -lgcov"
+        run: pio test -v -e native-test
 
-          COVERAGE=$(grep -oP 'Source line coverage \(src\): \K[0-9.]+' test_output.txt || echo "0.00")
+      - name: Compute coverage
+        shell: bash
+        run: |
+          gcovr --root . --filter 'src/' --object-directory .pio/build/native-test \
+                --sort filename --txt --print-summary | tee coverage_output.txt
+          COVERAGE=$(grep -oP 'lines: \K[0-9.]+' coverage_output.txt || echo "0.00")
           echo "COVERAGE=$COVERAGE" >> $GITHUB_ENV
 
       - name: Update Coverage Badge in README
