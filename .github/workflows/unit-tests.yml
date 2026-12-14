@@ -55,11 +55,7 @@ jobs:
 
       - name: Compute coverage
         shell: bash
-        run: |
-          gcovr --root . --filter 'src/' --object-directory .pio/build/native-test \
-                --sort filename --txt --print-summary | tee coverage_output.txt
-          COVERAGE=$(grep -oP 'lines: \K[0-9.]+' coverage_output.txt || echo "0.00")
-          echo "COVERAGE=$COVERAGE" >> $GITHUB_ENV
+        run: bash test/coverage.sh
 
       - name: Update Coverage Badge in README
         if: github.ref == 'refs/heads/main'

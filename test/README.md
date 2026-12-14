@@ -14,13 +14,12 @@ pio test -v -e native-test
 
 ```bash
 rm -rf .pio/build/native-test
-PLATFORMIO_BUILD_FLAGS="--coverage -lgcov" pio test -e native-test
 
-gcovr --root . --filter 'src/' --object-directory .pio/build/native-test \
-      --sort filename --txt --print-summary
+export PLATFORMIO_BUILD_FLAGS="--coverage -lgcov"
+pio test -v -e native-test
+
+bash test/coverage.sh
 ```
-
-HTML report: add `--html-details coverage.html`.
 
 ## CI
 
