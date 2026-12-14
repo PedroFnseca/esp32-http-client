@@ -3,12 +3,16 @@
 
 #include <gtest/gtest.h>
 
+#include <string>
+
 #include "HTTPClient.h"
 
 #define private public
 #include "ESP32HTTPClient.h"
 #include "RestRequest.h"
 #undef private
+
+#define EXPECT_CONTAINS(actual, expected) EXPECT_NE((actual).find(expected), std::string::npos)
 
 constexpr const char* kBaseUrl = "https://example.com";
 
@@ -94,6 +98,7 @@ class MockDirectStream : public Stream {
 
 class StubFixture : public ::testing::Test {
  protected:
+  ESP32HTTPClient client{kBaseUrl};
   decltype(ArduinoStub::mockEpoch) savedEpoch = ArduinoStub::mockEpoch;
 
   void SetUp() override {
@@ -107,29 +112,6 @@ class StubFixture : public ::testing::Test {
     HttpClientStub::reset();
     NetworkClientSecureStub::reset();
     ArduinoStub::resetLogs();
-  }
-};
-
-class RequestFixture : public StubFixture {
- protected:
-  ESP32HTTPClient client{kBaseUrl};
-
-  std::vector<std::unique_ptr<RestRequest>> owned;
-
-  template <typename Method>
-  RestRequest& make(const char* path, Method method) {
-    owned.push_back(std::make_unique<RestRequest>(&client, path, method));
-    return *owned.back();
-  }
-
-  RestRequest& adopt(RestRequest&& r) {
-    owned.push_back(std::make_unique<RestRequest>(std::move(r)));
-    return *owned.back();
-  }
-
-  void TearDown() override {
-    for (auto& r : owned) r->_executed = true;
-    StubFixture::TearDown();
   }
 
   static std::string url(const char* path = "") {

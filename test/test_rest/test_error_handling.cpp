@@ -1,4 +1,4 @@
-#include "test_support.h"
+#include "test_rest_support.h"
 
 class ErrorToStringTest : public ::testing::TestWithParam<std::pair<int, const char*>> {};
 
@@ -45,7 +45,7 @@ INSTANTIATE_TEST_SUITE_P(StatusClassFallbacks, ErrorToStringTest,
                            return "Status" + std::to_string(info.param.first);
                          });
 
-class ErrorHandlingTest : public RequestFixture {};
+class ErrorHandlingTest : public RestFixture {};
 
 TEST_F(ErrorHandlingTest, HttpErrorStatus) {
   HttpClientStub::setResponse(404, R"({"error":"not found"})");

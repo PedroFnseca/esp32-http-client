@@ -1,20 +1,9 @@
 #ifndef TEST_GRAPHQL_SUPPORT_H
 #define TEST_GRAPHQL_SUPPORT_H
 
-#include <string>
-
 #include "test_support.h"
 
-#define EXPECT_CONTAINS(actual, expected) EXPECT_NE((actual).find(expected), std::string::npos)
-
-class GraphQLFixture : public StubFixture {
- protected:
-  ESP32HTTPClient client{kBaseUrl};
-
-  static std::string url(const char* path = "") {
-    return std::string(kBaseUrl) + path;
-  }
-};
+class GraphQLFixture : public StubFixture {};
 
 struct GraphQLUserInput {
   String name;

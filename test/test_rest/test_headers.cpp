@@ -1,6 +1,6 @@
-#include "test_support.h"
+#include "test_rest_support.h"
 
-class HeadersTest : public RequestFixture {
+class HeadersTest : public RestFixture {
  protected:
   // Stubs a response whose only interesting part is the `token` header.
   static void respondWithToken(int status, const char* body, const char* token) {

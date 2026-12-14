@@ -1,6 +1,6 @@
-#include "test_support.h"
+#include "test_rest_support.h"
 
-class AuthTest : public RequestFixture {};
+class AuthTest : public RestFixture {};
 
 TEST_F(AuthTest, AuthBearer) {
   client.bearer("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");

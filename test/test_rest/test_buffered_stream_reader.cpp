@@ -1,9 +1,9 @@
 #include <cstdio>
 #include <cstring>
 
-#include "test_support.h"
+#include "test_rest_support.h"
 
-class BufferedStreamReaderTest : public RequestFixture {
+class BufferedStreamReaderTest : public RestFixture {
  protected:
   // Makes the HTTP stub serve its response body from `stream` (size = -1 means chunked)
   static void serve(Stream& stream, int size) {

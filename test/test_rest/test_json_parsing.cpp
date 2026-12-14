@@ -1,8 +1,8 @@
 #include <cstring>
 
-#include "test_support.h"
+#include "test_rest_support.h"
 
-class JsonParsingTest : public RequestFixture {
+class JsonParsingTest : public RestFixture {
  protected:
   // One user
   static constexpr const char* kUserJson = R"({

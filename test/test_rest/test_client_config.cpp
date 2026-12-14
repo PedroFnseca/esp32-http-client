@@ -1,6 +1,6 @@
-#include "test_support.h"
+#include "test_rest_support.h"
 
-class ClientConfigTest : public RequestFixture {};
+class ClientConfigTest : public RestFixture {};
 
 TEST_F(ClientConfigTest, ClientConfiguration) {
   client.setContentType("text/plain");

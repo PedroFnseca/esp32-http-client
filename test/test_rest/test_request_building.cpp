@@ -1,8 +1,8 @@
 #include <cstring>
 
-#include "test_support.h"
+#include "test_rest_support.h"
 
-class RequestBuildingTest : public RequestFixture {};
+class RequestBuildingTest : public RestFixture {};
 
 TEST_F(RequestBuildingTest, AddParamFormatting) {
   RestRequest& req = make("/sensor", HTTP_GET_METHOD);

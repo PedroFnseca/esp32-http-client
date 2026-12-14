@@ -1,4 +1,4 @@
-#include "test_support.h"
+#include "test_rest_support.h"
 
 namespace {
 constexpr long kClockUnsynced = 100L;
@@ -6,7 +6,7 @@ constexpr long kClockSynced = 1700000000L;
 constexpr const char* kDummyCA = "-----BEGIN CERTIFICATE-----\nMIIB...\n-----END CERTIFICATE-----\n";
 }  // namespace
 
-class TlsDefaultTest : public RequestFixture {};
+class TlsDefaultTest : public RestFixture {};
 
 TEST_F(TlsDefaultTest, HttpDoesNotUseSecureClient) {
   ESP32HTTPClient c("http://example.com");
@@ -35,7 +35,7 @@ TEST_F(TlsDefaultTest, HttpsWithoutConfigHasNoValidatedTls) {
   EXPECT_FALSE(client.isValidatedTlsRequired()) << "requireValidatedTls defaults to false";
 }
 
-class TlsConfigTest : public RequestFixture {};
+class TlsConfigTest : public RestFixture {};
 
 TEST_F(TlsConfigTest, SetCACertConfiguresSecureClient) {
   ESP32HTTPClient c("https://secure.example.com");
@@ -154,13 +154,13 @@ TEST_F(TlsConfigTest, ApplyCACertBundleFallbackNoSetter) {
       << "no-arg bundle fallback returns false";
 }
 
-class TlsLifecycleTest : public RequestFixture {
+class TlsLifecycleTest : public RestFixture {
  protected:
   ESP32HTTPClient c{"https://api.example.com"};
   int stops = 0;
 
   void SetUp() override {
-    RequestFixture::SetUp();
+    RestFixture::SetUp();
     c.setCACert("INIT_CA");
     HttpClientStub::setResponse(200, "{}");
     c.get("/1").execute();
@@ -218,7 +218,7 @@ TEST_F(TlsLifecycleTest, ReconnectAfterEndUsesSecureClient) {
   EXPECT_EQ(c.getStatusCode(), 200) << "Reconnected request should succeed";
 }
 
-class TlsRetryTest : public RequestFixture {};
+class TlsRetryTest : public RestFixture {};
 
 TEST_F(TlsRetryTest, RetryReusesSecureClientAndSucceeds) {
   ESP32HTTPClient c("https://retry.example.com");
@@ -249,7 +249,7 @@ TEST_F(TlsRetryTest, RetryExhaustedReportsError) {
   EXPECT_TRUE(c.hasError()) << "hasError() must be true when all retries fail";
 }
 
-class TlsProtocolTest : public RequestFixture {};
+class TlsProtocolTest : public RestFixture {};
 
 TEST_F(TlsProtocolTest, GraphqlPostUsesSecureConnection) {
   const char* ca = "GRAPHQL_CA";
@@ -287,7 +287,7 @@ TEST_F(TlsProtocolTest, JsonRpcUsesSecureConnection) {
   EXPECT_EQ(NetworkClientSecureStub::lastCACert, ca) << "JSON-RPC CA cert passed";
 }
 
-class TlsErrorTest : public RequestFixture {};
+class TlsErrorTest : public RestFixture {};
 
 TEST_F(TlsErrorTest, InitialErrorsAreEmpty) {
   ESP32HTTPClient c("https://fail.example.com");
@@ -360,7 +360,7 @@ TEST_F(TlsErrorTest, SuccessfulRequestHasNoError) {
   EXPECT_STREQ(c.getTlsErrorHint().c_str(), "") << "TLS hint must be empty on success";
 }
 
-class TlsHintTest : public RequestFixture {
+class TlsHintTest : public RestFixture {
  protected:
   static String hint(int code, long epoch = kClockSynced) {
     return ESP32HTTPClient::tlsErrorToHint(code, epoch);
@@ -422,7 +422,7 @@ TEST_F(TlsHintTest, UnknownCodeWithSyncedClockIsGenericHandshake) {
       << "unknown code with synced clock mentions TLS handshake failed";
 }
 
-class TlsClientHintTest : public RequestFixture {};
+class TlsClientHintTest : public RestFixture {};
 
 TEST_F(TlsClientHintTest, UnsyncedClockDetectedOnHttpsFailure) {
   ArduinoStub::mockEpoch = kClockUnsynced;
@@ -457,7 +457,7 @@ TEST_F(TlsClientHintTest, HttpFailureHasNoTlsHint) {
   EXPECT_EQ(c.getTlsErrorHint().indexOf("before 2023"), -1) << "http:// failure must not produce a TLS clock hint";
 }
 
-class TlsFailClosedTest : public RequestFixture {};
+class TlsFailClosedTest : public RestFixture {};
 
 TEST_F(TlsFailClosedTest, ErrorToStringForNotValidated) {
   EXPECT_STREQ(ESP32HTTPClient::errorToString(HTTPC_ERROR_TLS_NOT_VALIDATED).c_str(), "TLS Validation Required")
@@ -629,7 +629,7 @@ TEST_F(TlsFailClosedTest, PlainHttpIsNotBlocked) {
   EXPECT_EQ(c.getStatusCode(), 200) << "http:// request should succeed in fail-closed mode";
 }
 
-class TlsKeepAliveTest : public RequestFixture {};
+class TlsKeepAliveTest : public RestFixture {};
 
 TEST_F(TlsKeepAliveTest, SessionReusesSameSecureClient) {
   ESP32HTTPClient c("https://keepalive.example.com");

@@ -1,4 +1,4 @@
-#include "test_support.h"
+#include "test_rest_support.h"
 
 namespace {
 
@@ -34,7 +34,7 @@ struct NullStrStruct {
 
 }  // namespace
 
-class StructMappingTest : public RequestFixture {};
+class StructMappingTest : public RestFixture {};
 
 TEST_F(StructMappingTest, SerializationToJson) {
   UserTestStruct user;

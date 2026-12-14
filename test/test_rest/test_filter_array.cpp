@@ -1,4 +1,4 @@
-#include "test_support.h"
+#include "test_rest_support.h"
 
 namespace {
 struct WeatherTestStruct {
@@ -34,7 +34,7 @@ constexpr const char* kIdCountry = R"([{"id":1,"c":"CA"},{"id":2,"c":"FR"},{"id"
 constexpr const char* kMixedElements = R"([1,{"id":1,"c":"CA"},null,"x",[1,2],true,{"id":2,"c":"FR"}])";
 }  // namespace
 
-class FilterArrayTest : public RequestFixture {
+class FilterArrayTest : public RestFixture {
  protected:
   std::vector<WeatherTestStruct> forecasts;
   String raw;

@@ -1,6 +1,6 @@
-#include "test_support.h"
+#include "test_rest_support.h"
 
-class RetryTest : public RequestFixture {};
+class RetryTest : public RestFixture {};
 
 TEST_F(RetryTest, AutoRetry) {
   HttpClientStub::setResponse(-1, "");  // first attempt fails
