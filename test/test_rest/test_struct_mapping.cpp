@@ -46,7 +46,8 @@ TEST_F(StructMappingTest, SerializationToJson) {
 
   String json = ESP32HTTPClient::toJson(user);
 
-  EXPECT_STREQ(json.c_str(), R"({"id":15,"name":"Pedro","score":9.5,"active":true,"email":"pedro@test.com"})");
+  EXPECT_STREQ(json.c_str(), R"({"id":15,"name":"Pedro","score":9.5,"active":true,"email":"pedro@test.com"})")
+      << "struct fields are serialized to JSON";
   EXPECT_STREQ(RestJson::toJson(user).c_str(), json.c_str()) << "RestJson::toJson matches ESP32HTTPClient::toJson";
 }
 
@@ -55,7 +56,7 @@ TEST_F(StructMappingTest, NullStringFieldSerializesToNull) {
 
   String json = ESP32HTTPClient::toJson(s);
 
-  EXPECT_STREQ(json.c_str(), R"({"text":null})");
+  EXPECT_STREQ(json.c_str(), R"({"text":null})") << "null C string field is serialized as JSON null";
 }
 
 TEST_F(StructMappingTest, CustomKeysSerialization) {
@@ -63,7 +64,8 @@ TEST_F(StructMappingTest, CustomKeysSerialization) {
   custom.userId = 55;
   strncpy(custom.fullName, "Custom Name", sizeof(custom.fullName));
 
-  EXPECT_STREQ(ESP32HTTPClient::toJson(custom).c_str(), R"({"user_id":55,"full_name":"Custom Name"})");
+  EXPECT_STREQ(ESP32HTTPClient::toJson(custom).c_str(), R"({"user_id":55,"full_name":"Custom Name"})")
+      << "custom JSON field names are used during serialization";
 }
 
 TEST_F(StructMappingTest, ExternalMappingSerialization) {
@@ -71,7 +73,8 @@ TEST_F(StructMappingTest, ExternalMappingSerialization) {
   ext.id = 12;
   ext.role = "admin";
 
-  EXPECT_STREQ(ESP32HTTPClient::toJson(ext).c_str(), R"({"id":12,"role":"admin"})");
+  EXPECT_STREQ(ESP32HTTPClient::toJson(ext).c_str(), R"({"id":12,"role":"admin"})")
+      << "external mapping fields are serialized";
 }
 
 TEST_F(StructMappingTest, DeserializationFromJson) {
@@ -80,12 +83,12 @@ TEST_F(StructMappingTest, DeserializationFromJson) {
   bool ok =
       ESP32HTTPClient::fromJson(R"({"id":42,"name":"Ana","score":8.75,"active":true,"email":"ana@domain.com"})", &user);
 
-  EXPECT_TRUE(ok);
-  EXPECT_EQ(user.id, 42);
-  EXPECT_STREQ(user.name, "Ana");
-  EXPECT_NEAR(user.score, 8.75f, 0.001f);
-  EXPECT_TRUE(user.active);
-  EXPECT_STREQ(user.email.c_str(), "ana@domain.com");
+  EXPECT_TRUE(ok) << "valid JSON deserializes into the struct";
+  EXPECT_EQ(user.id, 42) << "integer field is deserialized";
+  EXPECT_STREQ(user.name, "Ana") << "character array field is deserialized";
+  EXPECT_NEAR(user.score, 8.75f, 0.001f) << "float field is deserialized";
+  EXPECT_TRUE(user.active) << "boolean field is deserialized";
+  EXPECT_STREQ(user.email.c_str(), "ana@domain.com") << "String field is deserialized";
 }
 
 TEST_F(StructMappingTest, MissingFieldsKeepDefaults) {
@@ -129,8 +132,8 @@ TEST_F(StructMappingTest, CustomKeysDeserialization) {
 
   ESP32HTTPClient::fromJson(R"({"user_id":77,"full_name":"Another Name"})", &customIn);
 
-  EXPECT_EQ(customIn.userId, 77);
-  EXPECT_STREQ(customIn.fullName, "Another Name");
+  EXPECT_EQ(customIn.userId, 77) << "custom user_id key maps to the struct field";
+  EXPECT_STREQ(customIn.fullName, "Another Name") << "custom full_name key maps to the struct field";
 }
 
 TEST_F(StructMappingTest, ExternalMappingDeserialization) {
@@ -138,8 +141,8 @@ TEST_F(StructMappingTest, ExternalMappingDeserialization) {
 
   ESP32HTTPClient::fromJson(R"({"id":34,"role":"guest"})", &extIn);
 
-  EXPECT_EQ(extIn.id, 34);
-  EXPECT_STREQ(extIn.role.c_str(), "guest");
+  EXPECT_EQ(extIn.id, 34) << "external mapping deserializes the integer field";
+  EXPECT_STREQ(extIn.role.c_str(), "guest") << "external mapping deserializes the String field";
 }
 
 TEST_F(StructMappingTest, StructAsRequestBody) {
@@ -154,7 +157,7 @@ TEST_F(StructMappingTest, StructAsRequestBody) {
   HttpClientStub::setResponse(201, R"({"id":7})");
   client.post("/users").body(user).getBody("id", &resId);
 
-  EXPECT_EQ(HttpClientStub::lastUrl, url("/users"));
+  EXPECT_EQ(HttpClientStub::lastUrl, url("/users")) << "struct request body is sent to the configured endpoint";
   EXPECT_EQ(HttpClientStub::lastPayload,
             R"({"id":7,"name":"Lucas","score":10,"active":false,"email":"lucas@test.com"})")
       << "struct serialized as post payload";
@@ -167,10 +170,10 @@ TEST_F(StructMappingTest, GetBodyBindsWholeStruct) {
   UserTestStruct user;
   client.get("/users/88").getBody(&user);
 
-  EXPECT_EQ(user.id, 88);
-  EXPECT_STREQ(user.name, "Julia");
-  EXPECT_TRUE(user.active);
-  EXPECT_STREQ(user.email.c_str(), "j@test.com");
+  EXPECT_EQ(user.id, 88) << "whole response struct integer field is bound";
+  EXPECT_STREQ(user.name, "Julia") << "whole response struct character array is bound";
+  EXPECT_TRUE(user.active) << "whole response struct boolean field is bound";
+  EXPECT_STREQ(user.email.c_str(), "j@test.com") << "whole response struct String field is bound";
 }
 
 TEST_F(StructMappingTest, GetBodyBindsStructAtNestedPath) {
@@ -181,8 +184,8 @@ TEST_F(StructMappingTest, GetBodyBindsStructAtNestedPath) {
   UserTestStruct nestedUser;
   client.get("/profile").getBody("data.user", &nestedUser);
 
-  EXPECT_EQ(nestedUser.id, 99);
-  EXPECT_STREQ(nestedUser.name, "Carlos");
-  EXPECT_FALSE(nestedUser.active);
-  EXPECT_STREQ(nestedUser.email.c_str(), "c@test.com");
+  EXPECT_EQ(nestedUser.id, 99) << "nested response struct integer field is bound";
+  EXPECT_STREQ(nestedUser.name, "Carlos") << "nested response struct character array is bound";
+  EXPECT_FALSE(nestedUser.active) << "nested response struct boolean field is bound";
+  EXPECT_STREQ(nestedUser.email.c_str(), "c@test.com") << "nested response struct String field is bound";
 }

@@ -31,20 +31,23 @@ TEST_F(GraphQLErrorHandlingTest, ParsesGraphQLErrorsAndDetails) {
       .getErrorMessage(&errorMessage)
       .onGraphQLError([&](const std::vector<GraphQLError>& callbackErrors) {
         callbackFired = true;
-        EXPECT_EQ(callbackErrors.size(), 2u);
+        EXPECT_EQ(callbackErrors.size(), 2u) << "error callback receives both GraphQL errors";
       });
 
-  EXPECT_TRUE(callbackFired);
-  EXPECT_STREQ(errorMessage.c_str(), "Cannot query field 'unknown' on type 'Query'.");
-  ASSERT_EQ(errors.size(), 2u);
-  EXPECT_STREQ(firstError.message.c_str(), "Cannot query field 'unknown' on type 'Query'.");
-  ASSERT_EQ(firstError.locations.size(), 1u);
-  EXPECT_EQ(firstError.locations[0].line, 2);
-  EXPECT_EQ(firstError.locations[0].column, 3);
-  ASSERT_EQ(firstError.path.size(), 2u);
-  EXPECT_STREQ(firstError.path[0].c_str(), "user");
-  EXPECT_STREQ(firstError.path[1].c_str(), "unknown");
-  EXPECT_NE(firstError.extensions.indexOf("GRAPHQL_VALIDATION_FAILED"), -1);
+  EXPECT_TRUE(callbackFired) << "GraphQL error callback is invoked";
+  EXPECT_STREQ(errorMessage.c_str(), "Cannot query field 'unknown' on type 'Query'.")
+      << "first GraphQL error message is exposed";
+  ASSERT_EQ(errors.size(), 2u) << "both GraphQL errors are parsed";
+  EXPECT_STREQ(firstError.message.c_str(), "Cannot query field 'unknown' on type 'Query'.")
+      << "getError output contains the first error";
+  ASSERT_EQ(firstError.locations.size(), 1u) << "first error location is parsed";
+  EXPECT_EQ(firstError.locations[0].line, 2) << "error location line is parsed";
+  EXPECT_EQ(firstError.locations[0].column, 3) << "error location column is parsed";
+  ASSERT_EQ(firstError.path.size(), 2u) << "error path components are parsed";
+  EXPECT_STREQ(firstError.path[0].c_str(), "user") << "first error path component is parsed";
+  EXPECT_STREQ(firstError.path[1].c_str(), "unknown") << "second error path component is parsed";
+  EXPECT_NE(firstError.extensions.indexOf("GRAPHQL_VALIDATION_FAILED"), -1)
+      << "error extensions are preserved";
 }
 
 TEST_F(GraphQLErrorHandlingTest, PreservesPartialDataAlongsideErrors) {
@@ -76,11 +79,11 @@ TEST_F(GraphQLErrorHandlingTest, PreservesPartialDataAlongsideErrors) {
       .getData("user.name", &name)
       .getError(&error);
 
-  EXPECT_EQ(id, 42);
-  EXPECT_STREQ(name.c_str(), "David");
-  EXPECT_STREQ(error.message.c_str(), "Access denied to field 'secret'.");
-  ASSERT_EQ(error.path.size(), 2u);
-  EXPECT_STREQ(error.path[1].c_str(), "secret");
+  EXPECT_EQ(id, 42) << "partial data ID is preserved alongside errors";
+  EXPECT_STREQ(name.c_str(), "David") << "partial data name is preserved alongside errors";
+  EXPECT_STREQ(error.message.c_str(), "Access denied to field 'secret'.") << "partial response error is parsed";
+  ASSERT_EQ(error.path.size(), 2u) << "partial response error path is parsed";
+  EXPECT_STREQ(error.path[1].c_str(), "secret") << "error path identifies the inaccessible field";
 }
 
 TEST_F(GraphQLErrorHandlingTest, ReportsHttpStatusAndGraphQLErrorMessage) {
@@ -94,9 +97,9 @@ TEST_F(GraphQLErrorHandlingTest, ReportsHttpStatusAndGraphQLErrorMessage) {
       .getErrorMessage(&errorMessage)
       .onError([&](int status, const char*) { capturedStatus = status; });
 
-  EXPECT_EQ(client.getStatusCode(), 500);
-  EXPECT_EQ(capturedStatus, 500);
-  EXPECT_STREQ(errorMessage.c_str(), "Internal Server Crash");
+  EXPECT_EQ(client.getStatusCode(), 500) << "client exposes the HTTP status";
+  EXPECT_EQ(capturedStatus, 500) << "error callback receives the HTTP status";
+  EXPECT_STREQ(errorMessage.c_str(), "Internal Server Crash") << "GraphQL error message is exposed";
 }
 
 TEST_F(GraphQLErrorHandlingTest, ParsesErrorWhenDataIsNull) {
@@ -105,7 +108,7 @@ TEST_F(GraphQLErrorHandlingTest, ParsesErrorWhenDataIsNull) {
 
   client.graphql("/graphql").query("{ nullQuery }").getErrorMessage(&errorMessage);
 
-  EXPECT_STREQ(errorMessage.c_str(), "NullDataErr");
+  EXPECT_STREQ(errorMessage.c_str(), "NullDataErr") << "GraphQL errors are parsed when data is null";
 }
 
 TEST_F(GraphQLErrorHandlingTest, ParsesMultipartIncrementalResponse) {
@@ -131,10 +134,10 @@ TEST_F(GraphQLErrorHandlingTest, ParsesMultipartIncrementalResponse) {
       .getData("author.bio", &authorBio)
       .onIncremental([&](const GraphQLIncrementalPayload&) { incrementalCallbacks++; });
 
-  EXPECT_EQ(authorId, 1);
-  EXPECT_STREQ(authorName.c_str(), "George");
-  EXPECT_STREQ(authorBio.c_str(), "Sci-Fi Author");
-  EXPECT_GE(incrementalCallbacks, 2);
+  EXPECT_EQ(authorId, 1) << "initial multipart payload binds author ID";
+  EXPECT_STREQ(authorName.c_str(), "George") << "initial multipart payload binds author name";
+  EXPECT_STREQ(authorBio.c_str(), "Sci-Fi Author") << "incremental payload merges author biography";
+  EXPECT_GE(incrementalCallbacks, 2) << "callback runs for the initial and incremental payloads";
 }
 
 TEST_F(GraphQLErrorHandlingTest, ReportsDetailedErrorsAndObservability) {
@@ -152,7 +155,7 @@ TEST_F(GraphQLErrorHandlingTest, ReportsDetailedErrorsAndObservability) {
   bool observabilityCalled = false;
   client.onObservability([&](const ObservabilityMetrics& metrics) {
     observabilityCalled = true;
-    EXPECT_GT(metrics.txBytes, 0u);
+    EXPECT_GT(metrics.txBytes, 0u) << "observability records transmitted request bytes";
   });
 
   GraphQLError capturedError;
@@ -166,23 +169,23 @@ TEST_F(GraphQLErrorHandlingTest, ReportsDetailedErrorsAndObservability) {
       .getErrors(&capturedErrors)
       .onGraphQLError([&](const GraphQLError& error) {
         singleCallbackFired = true;
-        EXPECT_STREQ(error.message.c_str(), "Syntax error on line 4");
+        EXPECT_STREQ(error.message.c_str(), "Syntax error on line 4") << "single-error callback receives the message";
       })
       .onGraphQLError([&](const std::vector<GraphQLError>& errors) {
         multiCallbackFired = true;
-        EXPECT_EQ(errors.size(), 1u);
+        EXPECT_EQ(errors.size(), 1u) << "multi-error callback receives the parsed error";
       });
 
-  EXPECT_TRUE(observabilityCalled);
-  EXPECT_TRUE(singleCallbackFired);
-  EXPECT_TRUE(multiCallbackFired);
-  EXPECT_STREQ(capturedError.message.c_str(), "Syntax error on line 4");
-  ASSERT_EQ(capturedError.locations.size(), 1u);
-  EXPECT_EQ(capturedError.locations[0].line, 4);
-  EXPECT_EQ(capturedError.locations[0].column, 12);
-  ASSERT_EQ(capturedError.path.size(), 3u);
-  EXPECT_STREQ(capturedError.path[0].c_str(), "users");
-  EXPECT_STREQ(capturedError.path[1].c_str(), "0");
-  EXPECT_STREQ(capturedError.path[2].c_str(), "address");
-  EXPECT_NE(capturedError.extensions.indexOf("BAD_REQUEST"), -1);
+  EXPECT_TRUE(observabilityCalled) << "observability callback is invoked";
+  EXPECT_TRUE(singleCallbackFired) << "single-error callback is invoked";
+  EXPECT_TRUE(multiCallbackFired) << "multi-error callback is invoked";
+  EXPECT_STREQ(capturedError.message.c_str(), "Syntax error on line 4") << "getError captures the parsed message";
+  ASSERT_EQ(capturedError.locations.size(), 1u) << "error location is parsed";
+  EXPECT_EQ(capturedError.locations[0].line, 4) << "error location line is parsed";
+  EXPECT_EQ(capturedError.locations[0].column, 12) << "error location column is parsed";
+  ASSERT_EQ(capturedError.path.size(), 3u) << "error path is parsed";
+  EXPECT_STREQ(capturedError.path[0].c_str(), "users") << "first error path component is parsed";
+  EXPECT_STREQ(capturedError.path[1].c_str(), "0") << "numeric error path component is converted to text";
+  EXPECT_STREQ(capturedError.path[2].c_str(), "address") << "last error path component is parsed";
+  EXPECT_NE(capturedError.extensions.indexOf("BAD_REQUEST"), -1) << "error extensions are preserved";
 }

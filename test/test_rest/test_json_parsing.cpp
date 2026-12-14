@@ -242,7 +242,7 @@ TEST_F(JsonParsingTest, MissingPathLeavesTargetUnchanged) {
 
   parse(req, kUsersJson);
 
-  EXPECT_EQ(notFound.str(), "original");
+  EXPECT_EQ(notFound.str(), "original") << "missing JSON path leaves the target unchanged";
 }
 
 TEST_F(JsonParsingTest, ArrayPrimitiveElements) {
@@ -281,7 +281,7 @@ TEST_F(JsonParsingTest, EmptyObjectDoesNotCrash) {
 
   parse(req, "{}");
 
-  EXPECT_EQ(x, 10);
+  EXPECT_EQ(x, 10) << "empty JSON object leaves the target unchanged";
 }
 
 TEST_F(JsonParsingTest, EmptyArrayDoesNotCrash) {
@@ -291,7 +291,7 @@ TEST_F(JsonParsingTest, EmptyArrayDoesNotCrash) {
 
   parse(req, "[]");
 
-  EXPECT_EQ(x, 10);
+  EXPECT_EQ(x, 10) << "empty JSON array leaves the target unchanged";
 }
 
 TEST_F(JsonParsingTest, SkipValueObjectAndArray) {

@@ -15,11 +15,12 @@ TEST_F(GraphQLRequestOptionsTest, SerializesVariablesAndMapsInputStructs) {
       .variable("input", input)
       .getData("ok", &ok);
 
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"id\":42");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"active\":true");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"rate\":3.14");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"input\":{\"name\":\"Charlie\",\"age\":28}");
-  EXPECT_TRUE(ok);
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"id\":42") << "integer variable is serialized";
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"active\":true") << "boolean variable is serialized";
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"rate\":3.14") << "float variable is serialized";
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"input\":{\"name\":\"Charlie\",\"age\":28}")
+      << "input struct variable is serialized";
+  EXPECT_TRUE(ok) << "response data is bound";
 }
 
 TEST_F(GraphQLRequestOptionsTest, SelectsOperationByName) {
@@ -31,8 +32,9 @@ TEST_F(GraphQLRequestOptionsTest, SelectsOperationByName) {
       .operationName("SecondOp")
       .getData("secondOp", &result);
 
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"operationName\":\"SecondOp\"");
-  EXPECT_STREQ(result.c_str(), "Success");
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"operationName\":\"SecondOp\"")
+      << "request selects the requested operation";
+  EXPECT_STREQ(result.c_str(), "Success") << "selected operation response is parsed";
 }
 
 TEST_F(GraphQLRequestOptionsTest, UsesCustomGraphQLResponseMediaType) {
@@ -49,8 +51,8 @@ TEST_F(GraphQLRequestOptionsTest, UsesCustomGraphQLResponseMediaType) {
     }
   }
 
-  EXPECT_TRUE(foundAccept);
-  EXPECT_STREQ(status.c_str(), "Negotiated");
+  EXPECT_TRUE(foundAccept) << "custom GraphQL response media type is sent in Accept";
+  EXPECT_STREQ(status.c_str(), "Negotiated") << "response is parsed with the custom media type";
 }
 
 TEST_F(GraphQLRequestOptionsTest, MapsResponseDataToStruct) {
@@ -59,9 +61,9 @@ TEST_F(GraphQLRequestOptionsTest, MapsResponseDataToStruct) {
 
   client.graphql("/graphql").query("{ user { id name email } }").getData("user", &user);
 
-  EXPECT_EQ(user.id, 555);
-  EXPECT_STREQ(user.name.c_str(), "Elena");
-  EXPECT_STREQ(user.email.c_str(), "elena@example.com");
+  EXPECT_EQ(user.id, 555) << "response struct ID is mapped";
+  EXPECT_STREQ(user.name.c_str(), "Elena") << "response struct name is mapped";
+  EXPECT_STREQ(user.email.c_str(), "elena@example.com") << "response struct email is mapped";
 }
 
 TEST_F(GraphQLRequestOptionsTest, GraphqlPostUsesRequestedEndpoint) {
@@ -70,8 +72,8 @@ TEST_F(GraphQLRequestOptionsTest, GraphqlPostUsesRequestedEndpoint) {
 
   client.graphqlPost("/custom-graphql").query("{ ok }").getData("ok", &ok);
 
-  EXPECT_TRUE(ok);
-  EXPECT_EQ(HttpClientStub::lastUrl, url("/custom-graphql"));
+  EXPECT_TRUE(ok) << "GraphQL POST response data is bound";
+  EXPECT_EQ(HttpClientStub::lastUrl, url("/custom-graphql")) << "GraphQL POST uses the requested endpoint";
 }
 
 TEST_F(GraphQLRequestOptionsTest, SerializesScalarAndRawVariables) {
@@ -98,29 +100,32 @@ TEST_F(GraphQLRequestOptionsTest, SerializesScalarAndRawVariables) {
       .variable("f", fVal)
       .variable("d", dVal);
 
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"s\":\"helloStr\"");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"ui\":100");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"l\":200000");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"ul\":300000");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"ll\":4000000000");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"ull\":5000000000");
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"s\":\"helloStr\"") << "String variable is serialized";
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"ui\":100") << "unsigned integer variable is serialized";
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"l\":200000") << "long variable is serialized";
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"ul\":300000") << "unsigned long variable is serialized";
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"ll\":4000000000") << "long long variable is serialized";
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"ull\":5000000000") << "unsigned long long variable is serialized";
 
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"data":{"ok":true}})");
   client.graphql("/graphql").query("query { test }").rawVariables(R"({"rawKey":"rawVal"})");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"variables\":{\"rawKey\":\"rawVal\"}");
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"variables\":{\"rawKey\":\"rawVal\"}")
+      << "rawVariables String overload is serialized";
 
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"data":{"ok":true}})");
   String rawVars = R"({"rawStrKey":999})";
   client.graphql("/graphql").query("query { test }").rawVariables(rawVars);
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"variables\":{\"rawStrKey\":999}");
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"variables\":{\"rawStrKey\":999}")
+      << "rawVariables Arduino String overload is serialized";
 
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"data":{"ok":true}})");
   String singleRaw = R"({"nested":1})";
   client.graphql("/graphql").query("query { test }").rawVariable("singleRaw", singleRaw);
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"singleRaw\":{\"nested\":1}");
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"singleRaw\":{\"nested\":1}")
+      << "rawVariable object is serialized without quoting";
 }
 
 TEST_F(GraphQLRequestOptionsTest, ConfiguresRequestAndParsesHeadersAndRawResponse) {
@@ -176,26 +181,26 @@ TEST_F(GraphQLRequestOptionsTest, ConfiguresRequestAndParsesHeadersAndRawRespons
       .getData("info", infoData, sizeof(infoData))
       .getRawResponse(&rawResponse);
 
-  EXPECT_EQ(countHeader, 42);
-  EXPECT_NEAR(scoreHeader, 98.5f, 0.01f);
-  EXPECT_NEAR(ratioHeader, 1.2345, 0.0001);
-  EXPECT_TRUE(activeHeader);
-  EXPECT_EQ(idHeader, 1234567890L);
-  EXPECT_STREQ(serverHeader, "GraphQLGateway");
-  EXPECT_STREQ(tagHeader.c_str(), "Node-Alpha");
-  EXPECT_EQ(countData, 9876543210L);
-  EXPECT_NEAR(ratioData, 3.14159, 0.0001);
-  EXPECT_STREQ(infoData, "OK");
-  EXPECT_FALSE(rawResponse.isEmpty());
-  EXPECT_EQ(successCode, 200);
-  EXPECT_EQ(responseCode, 200);
+  EXPECT_EQ(countHeader, 42) << "integer response header is parsed";
+  EXPECT_NEAR(scoreHeader, 98.5f, 0.01f) << "float response header is parsed";
+  EXPECT_NEAR(ratioHeader, 1.2345, 0.0001) << "double response header is parsed";
+  EXPECT_TRUE(activeHeader) << "boolean response header is parsed";
+  EXPECT_EQ(idHeader, 1234567890L) << "long response header is parsed";
+  EXPECT_STREQ(serverHeader, "GraphQLGateway") << "character array response header is parsed";
+  EXPECT_STREQ(tagHeader.c_str(), "Node-Alpha") << "String response header is parsed";
+  EXPECT_EQ(countData, 9876543210L) << "long data field is parsed";
+  EXPECT_NEAR(ratioData, 3.14159, 0.0001) << "double data field is parsed";
+  EXPECT_STREQ(infoData, "OK") << "character array data field is parsed";
+  EXPECT_FALSE(rawResponse.isEmpty()) << "raw response is captured";
+  EXPECT_EQ(successCode, 200) << "success callback receives the HTTP status";
+  EXPECT_EQ(responseCode, 200) << "response callback receives the HTTP status";
 
   // also test getRawData separately
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"data":{"hello":"world"}})");
   String rawData;
   configuredClient.graphql("/graphql").document("query { hello }").getRawData(&rawData);
-  EXPECT_FALSE(rawData.isEmpty());
+  EXPECT_FALSE(rawData.isEmpty()) << "raw data is captured";
 
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"errors":[{"message":"RawErr"}]})");
@@ -211,9 +216,10 @@ TEST_F(GraphQLRequestOptionsTest, ConfiguresRequestAndParsesHeadersAndRawRespons
       .variable("id", 123)
       .getRawResponse(&rawErrorResponse);
 
-  EXPECT_EQ(HttpClientStub::lastMethod, "GET");
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, "/api/v1/graphql?debug=1&query=");
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, "operationName=GetTest");
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, "variables=");
-  EXPECT_NE(rawErrorResponse.indexOf("RawErr"), -1);
+  EXPECT_EQ(HttpClientStub::lastMethod, "GET") << "GET alias selects the GET method";
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, "/api/v1/graphql?debug=1&query=")
+      << "GET URL contains resolved path, query parameter, and document";
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, "operationName=GetTest") << "GET URL contains operation name";
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, "variables=") << "GET URL contains variables";
+  EXPECT_NE(rawErrorResponse.indexOf("RawErr"), -1) << "raw response captures GraphQL errors";
 }

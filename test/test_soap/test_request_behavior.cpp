@@ -7,13 +7,13 @@ TEST_F(SoapRequestBehaviorTest, RetriesAndReportsObservabilityMetrics) {
   bool observabilityFired = false;
   client.onObservability([&](const ObservabilityMetrics& metrics) {
     observabilityFired = true;
-    EXPECT_GE(metrics.retries, 1);
+    EXPECT_GE(metrics.retries, 1) << "observability reports the retry attempt";
   });
 
   client.soap("/retry").retry(1).body("<Ping/>").getBody("Ignored", static_cast<int*>(nullptr));
 
-  EXPECT_TRUE(observabilityFired);
-  EXPECT_EQ(client.getStatusCode(), -1);
+  EXPECT_TRUE(observabilityFired) << "observability callback runs after the request";
+  EXPECT_EQ(client.getStatusCode(), -1) << "client exposes the connection failure status";
 }
 
 TEST_F(SoapRequestBehaviorTest, MoveConstructorPreservesRequestState) {
@@ -22,9 +22,9 @@ TEST_F(SoapRequestBehaviorTest, MoveConstructorPreservesRequestState) {
 
   SoapRequest moved(std::move(request));
 
-  EXPECT_TRUE(request._executed);
-  EXPECT_STREQ(moved._soapAction.c_str(), "MyAction");
-  EXPECT_EQ(moved._version, SOAP_1_2);
+  EXPECT_TRUE(request._executed) << "moving the request marks the original as executed";
+  EXPECT_STREQ(moved._soapAction.c_str(), "MyAction") << "moved request preserves its SOAP action";
+  EXPECT_EQ(moved._version, SOAP_1_2) << "moved request preserves its SOAP version";
   moved._executed = true;
 }
 
@@ -37,7 +37,7 @@ TEST_F(SoapRequestBehaviorTest, InvokesClientSingleArgumentErrorCallback) {
 
   client.soap("/notfound").body("<Req/>");
 
-  EXPECT_EQ(capturedCode, 404);
+  EXPECT_EQ(capturedCode, 404) << "client error callback receives the HTTP status";
 }
 
 TEST_F(SoapRequestBehaviorTest, InvokesClientAndRequestCallbacksOnSuccess) {
@@ -53,10 +53,10 @@ TEST_F(SoapRequestBehaviorTest, InvokesClientAndRequestCallbacksOnSuccess) {
     requestResponseFired = true;
   });
 
-  EXPECT_TRUE(clientSuccessFired);
-  EXPECT_TRUE(clientResponseFired);
-  EXPECT_TRUE(requestSuccessFired);
-  EXPECT_TRUE(requestResponseFired);
+  EXPECT_TRUE(clientSuccessFired) << "client success callback is invoked";
+  EXPECT_TRUE(clientResponseFired) << "client response callback is invoked";
+  EXPECT_TRUE(requestSuccessFired) << "request success callback is invoked";
+  EXPECT_TRUE(requestResponseFired) << "request response callback is invoked";
 }
 
 TEST_F(SoapRequestBehaviorTest, ExecuteWithNullClientIsSafe) {
@@ -64,7 +64,7 @@ TEST_F(SoapRequestBehaviorTest, ExecuteWithNullClientIsSafe) {
 
   request.execute();
 
-  EXPECT_TRUE(request._executed);
+  EXPECT_TRUE(request._executed) << "request with a null client is marked executed safely";
 }
 
 TEST_F(SoapRequestBehaviorTest, NormalizesQuotedSoap11ActionAndTrimsFaultRole) {
@@ -82,11 +82,12 @@ TEST_F(SoapRequestBehaviorTest, NormalizesQuotedSoap11ActionAndTrimsFaultRole) {
       .getBody("ns:Data", &namespacedData);
 
   ASSERT_TRUE(fault.matched);
-  EXPECT_STREQ(fault.faultActor.c_str(), "testRole");
-  EXPECT_EQ(namespacedData, 123);
-  ASSERT_FALSE(HttpClientStub::lastHeaders.empty());
-  EXPECT_EQ(HttpClientStub::lastHeaders.back().first, "SOAPAction");
-  EXPECT_EQ(HttpClientStub::lastHeaders.back().second, "\"http://action/quoted\"");
+  EXPECT_STREQ(fault.faultActor.c_str(), "testRole") << "whitespace is trimmed from the SOAP fault role";
+  EXPECT_EQ(namespacedData, 123) << "namespaced fault data is parsed";
+  ASSERT_FALSE(HttpClientStub::lastHeaders.empty()) << "SOAP request includes headers";
+  EXPECT_EQ(HttpClientStub::lastHeaders.back().first, "SOAPAction") << "SOAP 1.1 uses the SOAPAction header";
+  EXPECT_EQ(HttpClientStub::lastHeaders.back().second, "\"http://action/quoted\"")
+      << "quoted SOAP 1.1 action is normalized";
 }
 
 TEST_F(SoapRequestBehaviorTest, DoesNotDoubleQuoteSoap12Action) {
@@ -94,8 +95,9 @@ TEST_F(SoapRequestBehaviorTest, DoesNotDoubleQuoteSoap12Action) {
 
   client.soap("/soap12Quoted").version(SOAP_1_2).soapAction("\"urn:customAction\"");
 
-  ASSERT_FALSE(HttpClientStub::lastHeaders.empty());
-  EXPECT_CONTAINS(HttpClientStub::lastHeaders.back().second, "action=\"urn:customAction\"");
+  ASSERT_FALSE(HttpClientStub::lastHeaders.empty()) << "SOAP request includes headers";
+  EXPECT_CONTAINS(HttpClientStub::lastHeaders.back().second, "action=\"urn:customAction\"")
+      << "SOAP 1.2 action remains quoted exactly once";
 }
 
 TEST_F(SoapRequestBehaviorTest, RetriesRequestWithPathParameter) {
@@ -111,9 +113,9 @@ TEST_F(SoapRequestBehaviorTest, RetriesRequestWithPathParameter) {
       .retry(1)
       .getBody("Res", &result);
 
-  EXPECT_STREQ(result.c_str(), "OK");
-  EXPECT_EQ(HttpClientStub::requestCount, 2);
-  EXPECT_EQ(HttpClientStub::lastUrl, url("/actualPath"));
+  EXPECT_STREQ(result.c_str(), "OK") << "retried request returns the expected SOAP body";
+  EXPECT_EQ(HttpClientStub::requestCount, 2) << "request is attempted once and retried once";
+  EXPECT_EQ(HttpClientStub::lastUrl, url("/actualPath")) << "path parameter is resolved for the request";
 }
 
 TEST_F(SoapRequestBehaviorTest, RetriesWithAlreadyQuotedSoap11Action) {
@@ -127,8 +129,8 @@ TEST_F(SoapRequestBehaviorTest, RetriesWithAlreadyQuotedSoap11Action) {
       .retry(1)
       .getBody("Res", &result);
 
-  EXPECT_STREQ(result.c_str(), "OKQuoted");
-  EXPECT_EQ(HttpClientStub::requestCount, 2);
+  EXPECT_STREQ(result.c_str(), "OKQuoted") << "request succeeds with an already quoted SOAP action";
+  EXPECT_EQ(HttpClientStub::requestCount, 2) << "request is attempted once and retried once";
 }
 
 TEST_F(SoapRequestBehaviorTest, AcceptsRawEnvelopeAsArduinoString) {
@@ -137,5 +139,5 @@ TEST_F(SoapRequestBehaviorTest, AcceptsRawEnvelopeAsArduinoString) {
 
   client.soap("/rawString").rawEnvelope(rawEnvelope);
 
-  EXPECT_EQ(HttpClientStub::lastPayload, "<CustomRawEnvelope/>");
+  EXPECT_EQ(HttpClientStub::lastPayload, "<CustomRawEnvelope/>") << "raw envelope is sent unchanged";
 }

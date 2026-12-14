@@ -155,7 +155,7 @@ TEST_F(HeadersTest, OnPost) {
   client.post("/items").body("name", "widget").getHeader("token", &token);
 
   EXPECT_STREQ(token.c_str(), "post-token-1") << "getHeader on POST";
-  EXPECT_EQ(HttpClientStub::lastMethod, "POST");
+  EXPECT_EQ(HttpClientStub::lastMethod, "POST") << "POST request uses the expected HTTP method";
 }
 
 TEST_F(HeadersTest, OnPut) {
@@ -165,7 +165,7 @@ TEST_F(HeadersTest, OnPut) {
   client.put("/items/1").body("name", "widget-updated").getHeader("token", &token);
 
   EXPECT_STREQ(token.c_str(), "put-token-2") << "getHeader on PUT";
-  EXPECT_EQ(HttpClientStub::lastMethod, "PUT");
+  EXPECT_EQ(HttpClientStub::lastMethod, "PUT") << "PUT request uses the expected HTTP method";
 }
 
 TEST_F(HeadersTest, OnPatch) {
@@ -175,7 +175,7 @@ TEST_F(HeadersTest, OnPatch) {
   client.patch("/items/1").body("name", "widget-patched").getHeader("token", &token);
 
   EXPECT_STREQ(token.c_str(), "patch-token-3") << "getHeader on PATCH";
-  EXPECT_EQ(HttpClientStub::lastMethod, "PATCH");
+  EXPECT_EQ(HttpClientStub::lastMethod, "PATCH") << "PATCH request uses the expected HTTP method";
 }
 
 TEST_F(HeadersTest, OnDelete) {
@@ -185,7 +185,7 @@ TEST_F(HeadersTest, OnDelete) {
   client.del("/items/1").getHeader("token", &token);
 
   EXPECT_STREQ(token.c_str(), "delete-token-4") << "getHeader on DELETE";
-  EXPECT_EQ(HttpClientStub::lastMethod, "DELETE");
+  EXPECT_EQ(HttpClientStub::lastMethod, "DELETE") << "DELETE request uses the expected HTTP method";
 }
 
 TEST_F(HeadersTest, OnUpdateAlias) {

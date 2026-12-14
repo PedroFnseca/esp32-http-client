@@ -72,9 +72,9 @@ TEST_F(RequestBuildingTest, StringPathParams) {
   RestRequest& req = make("/{route}/{id}", HTTP_POST_METHOD);
   req.path("route", route).path("id", idStr);
 
-  ASSERT_EQ(req._pathParams.size(), 2u);
-  EXPECT_STREQ(req._pathParams[0].value.c_str(), "items");
-  EXPECT_STREQ(req._pathParams[1].value.c_str(), "42");
+  ASSERT_EQ(req._pathParams.size(), 2u) << "both path parameters are stored";
+  EXPECT_STREQ(req._pathParams[0].value.c_str(), "items") << "Arduino String route parameter is copied";
+  EXPECT_STREQ(req._pathParams[1].value.c_str(), "42") << "Arduino String ID parameter is copied";
 }
 
 TEST_F(RequestBuildingTest, QueryParamsStringAndNumericTypes) {
@@ -85,13 +85,14 @@ TEST_F(RequestBuildingTest, QueryParamsStringAndNumericTypes) {
       .query("i64", 9876543210LL)
       .query("u64", 18446744073709551615ULL);
 
-  ASSERT_EQ(req._queryParams.size(), 5u);
-  EXPECT_STREQ(req._queryParams[0].value.c_str(), "active");
+  ASSERT_EQ(req._queryParams.size(), 5u) << "all typed query parameters are stored";
+  EXPECT_STREQ(req._queryParams[0].value.c_str(), "active") << "String query parameter value is stored";
   EXPECT_TRUE(req._queryParams[0].quoteValue) << "String must be quoted";
-  EXPECT_STREQ(req._queryParams[1].value.c_str(), "500");
-  EXPECT_STREQ(req._queryParams[2].value.c_str(), "12345678");
-  EXPECT_STREQ(req._queryParams[3].value.c_str(), "9876543210");
-  EXPECT_STREQ(req._queryParams[4].value.c_str(), "18446744073709551615");
+  EXPECT_STREQ(req._queryParams[1].value.c_str(), "500") << "unsigned integer query parameter is formatted";
+  EXPECT_STREQ(req._queryParams[2].value.c_str(), "12345678") << "unsigned long query parameter is formatted";
+  EXPECT_STREQ(req._queryParams[3].value.c_str(), "9876543210") << "signed 64-bit query parameter is formatted";
+  EXPECT_STREQ(req._queryParams[4].value.c_str(), "18446744073709551615")
+      << "unsigned 64-bit query parameter is formatted";
 }
 
 TEST_F(RequestBuildingTest, BodyParamsStringAndNumericTypes) {
@@ -105,19 +106,19 @@ TEST_F(RequestBuildingTest, BodyParamsStringAndNumericTypes) {
       .body("i64", 12345678901234LL)
       .body("u64", 99999999999999ULL);
 
-  ASSERT_EQ(req._bodyParams.size(), 6u);
-  EXPECT_STREQ(req._bodyParams[0].value.c_str(), "asd");
+  ASSERT_EQ(req._bodyParams.size(), 6u) << "all typed body parameters are stored";
+  EXPECT_STREQ(req._bodyParams[0].value.c_str(), "asd") << "String body parameter value is stored";
   EXPECT_TRUE(req._bodyParams[0].quoteValue) << "String must be quoted";
-  EXPECT_STREQ(req._bodyParams[1].value.c_str(), "inline-string");
+  EXPECT_STREQ(req._bodyParams[1].value.c_str(), "inline-string") << "temporary String body parameter is stored";
   EXPECT_TRUE(req._bodyParams[1].quoteValue) << "temporary String must be quoted";
-  EXPECT_STREQ(req._bodyParams[2].value.c_str(), "42");
-  EXPECT_FALSE(req._bodyParams[2].quoteValue);
-  EXPECT_STREQ(req._bodyParams[3].value.c_str(), "99999999");
-  EXPECT_FALSE(req._bodyParams[3].quoteValue);
-  EXPECT_STREQ(req._bodyParams[4].value.c_str(), "12345678901234");
-  EXPECT_FALSE(req._bodyParams[4].quoteValue);
-  EXPECT_STREQ(req._bodyParams[5].value.c_str(), "99999999999999");
-  EXPECT_FALSE(req._bodyParams[5].quoteValue);
+  EXPECT_STREQ(req._bodyParams[2].value.c_str(), "42") << "unsigned integer body parameter is formatted";
+  EXPECT_FALSE(req._bodyParams[2].quoteValue) << "numeric body parameter is not quoted";
+  EXPECT_STREQ(req._bodyParams[3].value.c_str(), "99999999") << "unsigned long body parameter is formatted";
+  EXPECT_FALSE(req._bodyParams[3].quoteValue) << "unsigned long body parameter is not quoted";
+  EXPECT_STREQ(req._bodyParams[4].value.c_str(), "12345678901234") << "signed 64-bit body parameter is formatted";
+  EXPECT_FALSE(req._bodyParams[4].quoteValue) << "signed 64-bit body parameter is not quoted";
+  EXPECT_STREQ(req._bodyParams[5].value.c_str(), "99999999999999") << "unsigned 64-bit body parameter is formatted";
+  EXPECT_FALSE(req._bodyParams[5].quoteValue) << "unsigned 64-bit body parameter is not quoted";
 }
 
 TEST_F(RequestBuildingTest, LongParamValuesAreNotTruncated) {
@@ -126,8 +127,8 @@ TEST_F(RequestBuildingTest, LongParamValuesAreNotTruncated) {
   RestRequest& req = make("/x", HTTP_POST_METHOD);
   req.body("long", longVal).body("longc", longVal.c_str()).query("q", longVal);
 
-  ASSERT_EQ(req._bodyParams.size(), 2u);
-  ASSERT_EQ(req._queryParams.size(), 1u);
+  ASSERT_EQ(req._bodyParams.size(), 2u) << "both long body parameters are stored";
+  ASSERT_EQ(req._queryParams.size(), 1u) << "long query parameter is stored";
   EXPECT_STREQ(req._bodyParams[0].value.c_str(), longVal.c_str()) << "String body";
   EXPECT_STREQ(req._bodyParams[1].value.c_str(), longVal.c_str()) << "const char* body";
   EXPECT_STREQ(req._queryParams[0].value.c_str(), longVal.c_str()) << "query";
@@ -140,9 +141,9 @@ TEST_F(RequestBuildingTest, PostWithStringBodyParam) {
     client.post("/todos/1").body("title", postTitle);
   }
 
-  EXPECT_EQ(HttpClientStub::lastMethod, "POST");
-  EXPECT_EQ(HttpClientStub::lastUrl, url("/todos/1"));
-  EXPECT_EQ(HttpClientStub::lastPayload, "{\"title\":\"asd\"}");
+  EXPECT_EQ(HttpClientStub::lastMethod, "POST") << "string body request uses POST";
+  EXPECT_EQ(HttpClientStub::lastUrl, url("/todos/1")) << "string body request targets the endpoint";
+  EXPECT_EQ(HttpClientStub::lastPayload, "{\"title\":\"asd\"}") << "string body parameter is serialized";
 }
 
 TEST_F(RequestBuildingTest, GetBodyIntoCharArray) {
@@ -151,7 +152,7 @@ TEST_F(RequestBuildingTest, GetBodyIntoCharArray) {
 
   client.get("/device").getBody("name", nameBuffer);
 
-  EXPECT_STREQ(nameBuffer, "device-1");
+  EXPECT_STREQ(nameBuffer, "device-1") << "response string is copied into the character array";
 }
 
 TEST_F(RequestBuildingTest, QueryParametersInURL) {

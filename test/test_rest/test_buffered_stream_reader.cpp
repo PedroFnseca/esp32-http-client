@@ -134,11 +134,11 @@ TEST_F(BufferedStreamReaderTest, ChunkedWithPartialReads) {
 TEST(BufferedStreamReaderStringTest, ReadsAndPeeksCharacters) {
   BufferedStreamReader reader("abc");
 
-  EXPECT_TRUE(reader.available());
-  EXPECT_EQ(reader.peek(), 'a');
-  EXPECT_EQ(reader.read(), 'a');
-  EXPECT_EQ(reader.read(), 'b');
-  EXPECT_EQ(reader.read(), 'c');
+  EXPECT_TRUE(reader.available()) << "non-empty string reader starts available";
+  EXPECT_EQ(reader.peek(), 'a') << "peek returns the next character without consuming it";
+  EXPECT_EQ(reader.read(), 'a') << "first character is read";
+  EXPECT_EQ(reader.read(), 'b') << "second character is read";
+  EXPECT_EQ(reader.read(), 'c') << "third character is read";
   EXPECT_FALSE(reader.available()) << "no longer available after the last character";
   EXPECT_EQ(reader.read(), -1) << "read past end returns -1";
   EXPECT_EQ(reader.peek(), -1) << "peek past end returns -1";
@@ -147,18 +147,18 @@ TEST(BufferedStreamReaderStringTest, ReadsAndPeeksCharacters) {
 TEST(BufferedStreamReaderStringTest, EmptyString) {
   BufferedStreamReader reader("");
 
-  EXPECT_FALSE(reader.available());
-  EXPECT_EQ(reader.read(), -1);
-  EXPECT_EQ(reader.peek(), -1);
+  EXPECT_FALSE(reader.available()) << "empty string reader is not available";
+  EXPECT_EQ(reader.read(), -1) << "reading an empty string returns EOF";
+  EXPECT_EQ(reader.peek(), -1) << "peeking an empty string returns EOF";
 }
 
 TEST(BufferedStreamReaderStreamTest, EmptyStreamReachesEof) {
   MockDirectStream stream("");
   BufferedStreamReader reader(&stream, false);
 
-  EXPECT_FALSE(reader.available());
-  EXPECT_EQ(reader.read(), -1);
-  EXPECT_EQ(reader.peek(), -1);
+  EXPECT_FALSE(reader.available()) << "empty stream reader is not available";
+  EXPECT_EQ(reader.read(), -1) << "reading an empty stream returns EOF";
+  EXPECT_EQ(reader.peek(), -1) << "peeking an empty stream returns EOF";
 }
 
 TEST(BufferedStreamReaderStreamTest, ChunkedReaderTimeoutMeansNotAvailable) {
@@ -166,5 +166,5 @@ TEST(BufferedStreamReaderStreamTest, ChunkedReaderTimeoutMeansNotAvailable) {
   stream.availableTimesOut = true;
   BufferedStreamReader reader(&stream, true);
 
-  EXPECT_FALSE(reader.available());
+  EXPECT_FALSE(reader.available()) << "timed-out chunked stream is not available";
 }

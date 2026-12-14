@@ -5,7 +5,8 @@ class ErrorToStringTest : public ::testing::TestWithParam<std::pair<int, const c
 TEST_P(ErrorToStringTest, ReturnsExpectedMessage) {
   const auto& param = GetParam();
 
-  EXPECT_STREQ(ESP32HTTPClient::errorToString(param.first).c_str(), param.second);
+  EXPECT_STREQ(ESP32HTTPClient::errorToString(param.first).c_str(), param.second)
+      << "error/status code maps to its expected message";
 }
 
 INSTANTIATE_TEST_SUITE_P(
@@ -53,10 +54,10 @@ TEST_F(ErrorHandlingTest, HttpErrorStatus) {
   int id = 0;
   client.get("/missing").getBody("id", &id);
 
-  EXPECT_EQ(client.getStatusCode(), 404);
-  EXPECT_TRUE(client.hasError());
-  EXPECT_FALSE(client.isSuccess());
-  EXPECT_STREQ(client.getErrorMessage().c_str(), "Not Found");
+  EXPECT_EQ(client.getStatusCode(), 404) << "client exposes the HTTP error status";
+  EXPECT_TRUE(client.hasError()) << "HTTP error status marks the request as failed";
+  EXPECT_FALSE(client.isSuccess()) << "HTTP error status is not successful";
+  EXPECT_STREQ(client.getErrorMessage().c_str(), "Not Found") << "HTTP status maps to its error message";
 }
 
 TEST_F(ErrorHandlingTest, ClientError) {
@@ -65,10 +66,10 @@ TEST_F(ErrorHandlingTest, ClientError) {
   int id = 0;
   client.get("/offline").retry(0).getBody("id", &id);
 
-  EXPECT_EQ(client.getStatusCode(), -1);
-  EXPECT_TRUE(client.hasError());
-  EXPECT_FALSE(client.isSuccess());
-  EXPECT_STREQ(client.getErrorMessage().c_str(), "Connection Refused");
+  EXPECT_EQ(client.getStatusCode(), -1) << "client exposes the connection failure code";
+  EXPECT_TRUE(client.hasError()) << "connection failure marks the request as failed";
+  EXPECT_FALSE(client.isSuccess()) << "connection failure is not successful";
+  EXPECT_STREQ(client.getErrorMessage().c_str(), "Connection Refused") << "connection error maps to its message";
 }
 
 TEST_F(ErrorHandlingTest, SuccessStatus) {
@@ -77,10 +78,10 @@ TEST_F(ErrorHandlingTest, SuccessStatus) {
   int id = 0;
   client.get("/ok").getBody("id", &id);
 
-  EXPECT_EQ(client.getStatusCode(), 200);
-  EXPECT_FALSE(client.hasError());
-  EXPECT_TRUE(client.isSuccess());
-  EXPECT_STREQ(client.getErrorMessage().c_str(), "OK");
+  EXPECT_EQ(client.getStatusCode(), 200) << "client exposes the successful HTTP status";
+  EXPECT_FALSE(client.hasError()) << "successful HTTP status has no error";
+  EXPECT_TRUE(client.isSuccess()) << "successful HTTP status marks the request as successful";
+  EXPECT_STREQ(client.getErrorMessage().c_str(), "OK") << "successful HTTP status maps to OK";
 }
 
 TEST_F(ErrorHandlingTest, RequestCallbacksOnSuccess) {
@@ -156,8 +157,8 @@ TEST_F(ErrorHandlingTest, ClientTwoParamOnError) {
 
   client.get("/missing");
 
-  EXPECT_EQ(capturedCode, 404);
-  EXPECT_EQ(capturedMsg, "Not Found");
+  EXPECT_EQ(capturedCode, 404) << "client error callback receives the HTTP status";
+  EXPECT_EQ(capturedMsg, "Not Found") << "client error callback receives the mapped status message";
 }
 
 TEST_F(ErrorHandlingTest, ClientSingleParamOnError) {

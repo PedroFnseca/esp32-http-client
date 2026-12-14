@@ -17,9 +17,9 @@ TEST_F(GraphQLAdvancedTest, ForwardsAuthenticationCookiesAndCustomHeaders) {
     if (header.first == "X-Client-Id" && header.second == "esp32-node") foundCustomHeader = true;
   }
 
-  EXPECT_TRUE(foundAuthorization);
-  EXPECT_TRUE(foundCookie);
-  EXPECT_TRUE(foundCustomHeader);
+  EXPECT_TRUE(foundAuthorization) << "bearer token is forwarded in the Authorization header";
+  EXPECT_TRUE(foundCookie) << "configured cookie is forwarded";
+  EXPECT_TRUE(foundCustomHeader) << "custom request header is forwarded";
 }
 
 TEST_F(GraphQLAdvancedTest, MoveConstructorPreservesRequestState) {
@@ -28,15 +28,15 @@ TEST_F(GraphQLAdvancedTest, MoveConstructorPreservesRequestState) {
 
   GraphQLRequest moved(std::move(request));
 
-  EXPECT_TRUE(request._executed);
-  EXPECT_STREQ(moved._document.c_str(), "query { foo }");
-  EXPECT_STREQ(moved._operationName.c_str(), "FooOp");
+  EXPECT_TRUE(request._executed) << "moving the request marks the original as executed";
+  EXPECT_STREQ(moved._document.c_str(), "query { foo }") << "moved request preserves its document";
+  EXPECT_STREQ(moved._operationName.c_str(), "FooOp") << "moved request preserves its operation name";
   moved._executed = true;
 }
 
 TEST_F(GraphQLAdvancedTest, EscapesQuerySpecialCharacters) {
   client.graphql("/graphql").query("query { field(text: \"\b\f\n\r\t\\ \x01\") }");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\\b\\f\\n\\r\\t\\\\");
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\\b\\f\\n\\r\\t\\\\") << "query control characters are escaped";
 }
 
 TEST_F(GraphQLAdvancedTest, RetriesAfterConnectionFailure) {
@@ -47,15 +47,17 @@ TEST_F(GraphQLAdvancedTest, RetriesAfterConnectionFailure) {
   String mutation = "mutation TestM { items }";
   int firstItem = 0;
   client.graphql("/graphql").query(query).mutation(mutation).retry(1).getData("items.0", &firstItem);
-  EXPECT_EQ(firstItem, 1);
-  EXPECT_EQ(HttpClientStub::requestCount, 2);
+  EXPECT_EQ(firstItem, 1) << "retried request returns the expected first item";
+  EXPECT_EQ(HttpClientStub::requestCount, 2) << "request is attempted once and retried once";
 }
 
 TEST_F(GraphQLAdvancedTest, NormalizesPathsAndEscapesJsonStrings) {
-  EXPECT_STREQ(GraphQLRequest::normalizeDataPath("").c_str(), "data");
-  EXPECT_STREQ(GraphQLRequest::normalizeDataPath("data").c_str(), "data");
-  EXPECT_STREQ(GraphQLRequest::normalizeDataPath("data.user").c_str(), "data.user");
-  EXPECT_NE(GraphQLRequest::escapeJsonString("a\"b\\c\n\r\t").indexOf("\\\""), -1);
+  EXPECT_STREQ(GraphQLRequest::normalizeDataPath("").c_str(), "data") << "empty data path defaults to data";
+  EXPECT_STREQ(GraphQLRequest::normalizeDataPath("data").c_str(), "data") << "data root path remains unchanged";
+  EXPECT_STREQ(GraphQLRequest::normalizeDataPath("data.user").c_str(), "data.user")
+      << "nested data path remains unchanged";
+  EXPECT_NE(GraphQLRequest::escapeJsonString("a\"b\\c\n\r\t").indexOf("\\\""), -1)
+      << "embedded quote is escaped in JSON";
 }
 
 TEST_F(GraphQLAdvancedTest, BuildsGetUrlWithPathVariablesAndCustomPort) {
@@ -71,14 +73,14 @@ TEST_F(GraphQLAdvancedTest, BuildsGetUrlWithPathVariablesAndCustomPort) {
       .getData("val", &value)
       .execute();
 
-  EXPECT_EQ(value, 42);
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, ":8080/graphql/items");
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, "variables=%7B%22raw%22%3A1%7D");
+  EXPECT_EQ(value, 42) << "GET response data is bound";
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, ":8080/graphql/items") << "custom port and path variable appear in URL";
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, "variables=%7B%22raw%22%3A1%7D") << "raw variables are URL encoded";
 
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"data":{"ok":true}})");
   client.graphqlGet("/search").variable("filter", "active").execute();
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, "variables=");
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, "variables=") << "single variable is included in GET URL";
 }
 
 TEST_F(GraphQLAdvancedTest, BuildsPostUrlWithPathAndQueryParameters) {
@@ -92,7 +94,8 @@ TEST_F(GraphQLAdvancedTest, BuildsPostUrlWithPathAndQueryParameters) {
       .onError([](int) {})
       .execute();
 
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, ":9090/users?active=true&limit=10");
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, ":9090/users?active=true&limit=10")
+      << "custom port, path, and query parameters appear in POST URL";
 }
 
 TEST_F(GraphQLAdvancedTest, SkipsUnmappedFieldsWhileParsingData) {
@@ -103,7 +106,7 @@ TEST_F(GraphQLAdvancedTest, SkipsUnmappedFieldsWhileParsingData) {
 
   client.graphql("/graphql").query("{ user { id } }").getData("user.id", &id);
 
-  EXPECT_EQ(id, 100);
+  EXPECT_EQ(id, 100) << "mapped data is parsed while unmapped fields are skipped";
 }
 
 TEST_F(GraphQLAdvancedTest, CapturesRawResponseAndDataAlongsideBindings) {
@@ -112,30 +115,30 @@ TEST_F(GraphQLAdvancedTest, CapturesRawResponseAndDataAlongsideBindings) {
   int id = 0;
   client.graphql("/graphql").query("{ user { id } }").getRawResponse(&rawResponse).getData("user.id", &id);
 
-  EXPECT_EQ(id, 100);
-  EXPECT_NE(rawResponse.indexOf(R"({"user":{"id":100}})"), -1);
+  EXPECT_EQ(id, 100) << "data binding works alongside raw response capture";
+  EXPECT_NE(rawResponse.indexOf(R"({"user":{"id":100}})"), -1) << "raw response contains the data object";
 
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"data":{"user":{"id":100}}})");
   String rawResponseWithData;
   String rawData;
   client.graphql("/graphql").query("{ user { id } }").getRawResponse(&rawResponseWithData).getRawData(&rawData);
-  EXPECT_NE(rawData.indexOf(R"({"user":{"id":100}})"), -1);
+  EXPECT_NE(rawData.indexOf(R"({"user":{"id":100}})"), -1) << "raw data contains the complete data object";
 
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"data":null})");
   String rawNullResponse;
   String rawNullData;
   client.graphql("/graphql").query("{ data }").getRawResponse(&rawNullResponse).getRawData(&rawNullData);
-  EXPECT_STREQ(rawNullData.c_str(), "null");
+  EXPECT_STREQ(rawNullData.c_str(), "null") << "null data is captured as raw JSON";
 
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"data":{"user":{"id":200}}})");
   String rawDataOnly;
   int rawDataId = 0;
   client.graphql("/graphql").query("{ user { id } }").getRawData(&rawDataOnly).getData("user.id", &rawDataId);
-  EXPECT_EQ(rawDataId, 200);
-  EXPECT_NE(rawDataOnly.indexOf("\"id\":200"), -1);
+  EXPECT_EQ(rawDataId, 200) << "data binding works when only raw data is captured";
+  EXPECT_NE(rawDataOnly.indexOf("\"id\":200"), -1) << "raw data contains the bound field";
 }
 
 TEST_F(GraphQLAdvancedTest, BindsDataFromArrays) {
@@ -144,7 +147,7 @@ TEST_F(GraphQLAdvancedTest, BindsDataFromArrays) {
 
   client.graphql("/graphql").query("{ users { id } }").getData("0.id", &firstId);
 
-  EXPECT_EQ(firstId, 10);
+  EXPECT_EQ(firstId, 10) << "data is bound from the first array element";
 }
 
 TEST_F(GraphQLAdvancedTest, ParsesErrorsWithUnknownFields) {
@@ -158,9 +161,9 @@ TEST_F(GraphQLAdvancedTest, ParsesErrorsWithUnknownFields) {
   });
 
   ASSERT_EQ(errors.size(), 1u);
-  EXPECT_STREQ(errors[0].message.c_str(), "err");
+  EXPECT_STREQ(errors[0].message.c_str(), "err") << "error message is parsed despite unknown fields";
   ASSERT_EQ(errors[0].path.size(), 4u);
-  EXPECT_STREQ(errors[0].path[1].c_str(), "0");
+  EXPECT_STREQ(errors[0].path[1].c_str(), "0") << "numeric path component is converted to text";
 }
 
 TEST_F(GraphQLAdvancedTest, ParsesMultipartResponseWithUnknownFields) {
@@ -177,7 +180,7 @@ TEST_F(GraphQLAdvancedTest, ParsesMultipartResponseWithUnknownFields) {
     payloads.push_back(payload);
   });
 
-  EXPECT_FALSE(payloads.empty());
+  EXPECT_FALSE(payloads.empty()) << "multipart response produces an incremental payload";
 }
 
 TEST_F(GraphQLAdvancedTest, ExecutesRequestWhenRequestIsDestroyed) {
@@ -187,19 +190,21 @@ TEST_F(GraphQLAdvancedTest, ExecutesRequestWhenRequestIsDestroyed) {
     request.query("{ test }");
   }
 
-  EXPECT_EQ(HttpClientStub::lastUrl, url("/auto_single"));
+  EXPECT_EQ(HttpClientStub::lastUrl, url("/auto_single")) << "request is executed on destruction";
 }
 
 TEST_F(GraphQLAdvancedTest, SupportsCustomPortWithBaseUrlSubpathForGetAndPost) {
   ESP32HTTPClient clientWithSubpath("https://api.example.com/api/v1", 8080);
   HttpClientStub::setResponse(200, R"({"data":{"ok":true}})");
   clientWithSubpath.graphqlGet("/get").execute();
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, "api.example.com:8080/api/v1/get");
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, "api.example.com:8080/api/v1/get")
+      << "GET uses the configured port and base path";
 
   HttpClientStub::reset();
   HttpClientStub::setResponse(200, R"({"data":{"ok":true}})");
   clientWithSubpath.graphqlPost("/post").execute();
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, "api.example.com:8080/api/v1/post");
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, "api.example.com:8080/api/v1/post")
+      << "POST uses the configured port and base path";
 }
 
 TEST_F(GraphQLAdvancedTest, IgnoresMalformedErrorAndMultipartFieldsSafely) {

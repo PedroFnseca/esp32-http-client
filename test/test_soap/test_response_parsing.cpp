@@ -52,17 +52,18 @@ TEST_F(SoapResponseParsingTest, ParsesXmlBindingsAndCapturesRawXml) {
 
   SoapRequest::parseXmlWithBindings(reader, bindings, &fault, &rawXml);
 
-  EXPECT_EQ(count, 150);
-  EXPECT_EQ(timestamp, 1726900000L);
-  EXPECT_NEAR(ratio, 3.14159, 0.0001);
-  EXPECT_TRUE(active);
-  EXPECT_STREQ(name, "ESP32-Node");
-  EXPECT_STREQ(transactionId.c_str(), "TX-987654");
-  EXPECT_STREQ(cdata.c_str(), "Raw <embedded> & unescaped data");
-  EXPECT_STREQ(escaped.c_str(), "Entities & <brackets> \"quotes\" 'apos' A");
-  EXPECT_STREQ(emptyValue.c_str(), "");
-  EXPECT_FALSE(fault.matched);
-  EXPECT_GT(rawXml.length(), 100u);
+  EXPECT_EQ(count, 150) << "integer XML element is parsed";
+  EXPECT_EQ(timestamp, 1726900000L) << "long XML element is parsed";
+  EXPECT_NEAR(ratio, 3.14159, 0.0001) << "float XML element is parsed";
+  EXPECT_TRUE(active) << "boolean XML element is parsed";
+  EXPECT_STREQ(name, "ESP32-Node") << "character array XML element is parsed";
+  EXPECT_STREQ(transactionId.c_str(), "TX-987654") << "SOAP header XML element is parsed";
+  EXPECT_STREQ(cdata.c_str(), "Raw <embedded> & unescaped data") << "CDATA content is parsed";
+  EXPECT_STREQ(escaped.c_str(), "Entities & <brackets> \"quotes\" 'apos' A")
+      << "XML entities are decoded";
+  EXPECT_STREQ(emptyValue.c_str(), "") << "empty XML element maps to an empty string";
+  EXPECT_FALSE(fault.matched) << "valid XML without a fault is not marked as a fault";
+  EXPECT_GT(rawXml.length(), 100u) << "raw XML response is captured";
 }
 
 TEST_F(SoapResponseParsingTest, ParsesSoap11FaultAndInvokesCallbacks) {
@@ -87,22 +88,23 @@ TEST_F(SoapResponseParsingTest, ParsesSoap11FaultAndInvokesCallbacks) {
       .getFault(&fault)
       .onFault([&](const SoapFault& callbackFault) {
         faultCallbackFired = true;
-        EXPECT_STREQ(callbackFault.faultCode.c_str(), "soap:Server");
-        EXPECT_STREQ(callbackFault.faultString.c_str(), "Internal error processing request");
+        EXPECT_STREQ(callbackFault.faultCode.c_str(), "soap:Server") << "fault callback receives the SOAP 1.1 code";
+        EXPECT_STREQ(callbackFault.faultString.c_str(), "Internal error processing request")
+            << "fault callback receives the SOAP 1.1 message";
       })
       .onError([&](int code, const char*) {
         errorCallbackFired = true;
         errorCode = code;
       });
 
-  EXPECT_TRUE(fault.matched);
-  EXPECT_STREQ(fault.faultCode.c_str(), "soap:Server");
-  EXPECT_STREQ(fault.faultString.c_str(), "Internal error processing request");
-  EXPECT_STREQ(fault.faultActor.c_str(), "http://example.com/order-service");
-  EXPECT_STREQ(fault.detail.c_str(), "Database connection timeout");
-  EXPECT_TRUE(faultCallbackFired);
-  EXPECT_TRUE(errorCallbackFired);
-  EXPECT_EQ(errorCode, 500);
+  EXPECT_TRUE(fault.matched) << "SOAP 1.1 fault is detected";
+  EXPECT_STREQ(fault.faultCode.c_str(), "soap:Server") << "SOAP 1.1 fault code is parsed";
+  EXPECT_STREQ(fault.faultString.c_str(), "Internal error processing request") << "SOAP 1.1 fault message is parsed";
+  EXPECT_STREQ(fault.faultActor.c_str(), "http://example.com/order-service") << "SOAP 1.1 fault actor is parsed";
+  EXPECT_STREQ(fault.detail.c_str(), "Database connection timeout") << "SOAP 1.1 fault detail is parsed";
+  EXPECT_TRUE(faultCallbackFired) << "SOAP fault callback is invoked";
+  EXPECT_TRUE(errorCallbackFired) << "HTTP error callback is invoked for the fault status";
+  EXPECT_EQ(errorCode, 500) << "error callback receives the HTTP status";
 }
 
 TEST_F(SoapResponseParsingTest, ParsesSoap12FaultAndInvokesCallback) {
@@ -124,12 +126,12 @@ TEST_F(SoapResponseParsingTest, ParsesSoap12FaultAndInvokesCallback) {
     callbackFired = true;
   });
 
-  EXPECT_TRUE(fault.matched);
-  EXPECT_STREQ(fault.faultCode.c_str(), "env:Sender");
-  EXPECT_STREQ(fault.faultString.c_str(), "Invalid argument supplied");
-  EXPECT_STREQ(fault.faultActor.c_str(), "http://example.com/node1");
-  EXPECT_STREQ(fault.detail.c_str(), "Parameter 'id' cannot be negative");
-  EXPECT_TRUE(callbackFired);
+  EXPECT_TRUE(fault.matched) << "SOAP 1.2 fault is detected";
+  EXPECT_STREQ(fault.faultCode.c_str(), "env:Sender") << "SOAP 1.2 fault code is parsed";
+  EXPECT_STREQ(fault.faultString.c_str(), "Invalid argument supplied") << "SOAP 1.2 fault message is parsed";
+  EXPECT_STREQ(fault.faultActor.c_str(), "http://example.com/node1") << "SOAP 1.2 fault node is parsed";
+  EXPECT_STREQ(fault.detail.c_str(), "Parameter 'id' cannot be negative") << "SOAP 1.2 fault detail is parsed";
+  EXPECT_TRUE(callbackFired) << "SOAP 1.2 fault callback is invoked";
 }
 
 TEST_F(SoapResponseParsingTest, ForwardsAuthenticationAndParsesResponseHeaders) {
@@ -152,11 +154,11 @@ TEST_F(SoapResponseParsingTest, ForwardsAuthenticationAndParsesResponseHeaders) 
     if (header.first == "Cookie" && header.second == "session=xyz") foundCookie = true;
   }
 
-  EXPECT_TRUE(foundAuth);
-  EXPECT_TRUE(foundApiKey);
-  EXPECT_TRUE(foundCookie);
-  EXPECT_EQ(result, 1);
-  EXPECT_STREQ(serverId.c_str(), "srv-42");
+  EXPECT_TRUE(foundAuth) << "basic credentials are forwarded in the Authorization header";
+  EXPECT_TRUE(foundApiKey) << "API key is forwarded in the configured header";
+  EXPECT_TRUE(foundCookie) << "configured cookie is forwarded";
+  EXPECT_EQ(result, 1) << "SOAP response body is parsed alongside headers";
+  EXPECT_STREQ(serverId.c_str(), "srv-42") << "response header is parsed";
 }
 
 TEST_F(SoapResponseParsingTest, ParsesAllResponseHeaderTypes) {
@@ -183,12 +185,12 @@ TEST_F(SoapResponseParsingTest, ParsesAllResponseHeaderTypes) {
       .getHeader("X-Bool", &boolHeader)
       .getHeader("X-Char", charHeader);
 
-  EXPECT_EQ(intHeader, 10);
-  EXPECT_EQ(longHeader, 999999L);
-  EXPECT_NEAR(floatHeader, 12.34, 0.01);
-  EXPECT_NEAR(doubleHeader, 56.789, 0.001);
-  EXPECT_TRUE(boolHeader);
-  EXPECT_STREQ(charHeader, "TestChar");
+  EXPECT_EQ(intHeader, 10) << "integer response header is parsed";
+  EXPECT_EQ(longHeader, 999999L) << "long response header is parsed";
+  EXPECT_NEAR(floatHeader, 12.34, 0.01) << "float response header is parsed";
+  EXPECT_NEAR(doubleHeader, 56.789, 0.001) << "double response header is parsed";
+  EXPECT_TRUE(boolHeader) << "boolean response header is parsed";
+  EXPECT_STREQ(charHeader, "TestChar") << "character array response header is parsed";
 }
 
 TEST_F(SoapResponseParsingTest, ParsesCdataAndNumericEntities) {
@@ -206,9 +208,9 @@ TEST_F(SoapResponseParsingTest, ParsesCdataAndNumericEntities) {
       .getBody("Hex", &hex)
       .getBody("Dec", &decimal);
 
-  EXPECT_STREQ(data.c_str(), "embedded ] and ]] bracket");
-  EXPECT_STREQ(hex.c_str(), "B");
-  EXPECT_STREQ(decimal.c_str(), "C");
+  EXPECT_STREQ(data.c_str(), "embedded ] and ]] bracket") << "CDATA terminator-like content is preserved";
+  EXPECT_STREQ(hex.c_str(), "B") << "hexadecimal XML character reference is decoded";
+  EXPECT_STREQ(decimal.c_str(), "C") << "decimal XML character reference is decoded";
 }
 
 TEST_F(SoapResponseParsingTest, ParsesPrimitiveBindingsAndCapturesRawResponse) {
@@ -228,8 +230,8 @@ TEST_F(SoapResponseParsingTest, ParsesPrimitiveBindingsAndCapturesRawResponse) {
       .getBody("Count", &count)
       .getRawResponse(&rawXml);
 
-  EXPECT_TRUE(flag);
-  EXPECT_EQ(count, 123456789L);
-  EXPECT_GT(rawXml.length(), 0u);
-  EXPECT_EQ(HttpClientStub::lastTimeout, 2500);
+  EXPECT_TRUE(flag) << "boolean XML binding is parsed";
+  EXPECT_EQ(count, 123456789L) << "long XML binding is parsed";
+  EXPECT_GT(rawXml.length(), 0u) << "raw XML response is captured";
+  EXPECT_EQ(HttpClientStub::lastTimeout, 2500) << "configured request timeout is applied";
 }

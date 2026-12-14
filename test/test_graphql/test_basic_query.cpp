@@ -41,8 +41,8 @@ TEST_F(GraphQLTest, BasicQueryPost_SendsPostRequestToCorrectUrl) {
 
   executeBasicPostQuery(id, name, active, score);
 
-  EXPECT_EQ(HttpClientStub::lastMethod, "POST");
-  EXPECT_EQ(HttpClientStub::lastUrl, url("/graphql"));
+  EXPECT_EQ(HttpClientStub::lastMethod, "POST") << "GraphQL POST request uses POST";
+  EXPECT_EQ(HttpClientStub::lastUrl, url("/graphql")) << "GraphQL POST request targets the endpoint";
 }
 
 TEST_F(GraphQLTest, BasicQueryPost_SerializesQueryInPayload) {
@@ -54,7 +54,8 @@ TEST_F(GraphQLTest, BasicQueryPost_SerializesQueryInPayload) {
   executeBasicPostQuery(id, name, active, score);
 
   EXPECT_NE(HttpClientStub::lastPayload.find("\"query\":\"query { user { id name active score } }\""),
-            std::string::npos);
+            std::string::npos)
+      << "POST payload contains the GraphQL document";
 }
 
 TEST_F(GraphQLTest, BasicQueryPost_SendsRequiredHeaders) {
@@ -91,10 +92,10 @@ TEST_F(GraphQLTest, BasicQueryPost_ParsesPrimitivesFromResponse) {
 
   executeBasicPostQuery(id, name, active, score);
 
-  EXPECT_EQ(id, 101);
-  EXPECT_STREQ(name.c_str(), "Alice");
-  EXPECT_TRUE(active);
-  EXPECT_NEAR(score, 98.5f, 0.01f);
+  EXPECT_EQ(id, 101) << "integer field is parsed from the response";
+  EXPECT_STREQ(name.c_str(), "Alice") << "string field is parsed from the response";
+  EXPECT_TRUE(active) << "boolean field is parsed from the response";
+  EXPECT_NEAR(score, 98.5f, 0.01f) << "float field is parsed from the response";
 }
 
 TEST_F(GraphQLTest, BasicQueryGet_SendsGetRequestWithEncodedQuery) {
@@ -102,8 +103,8 @@ TEST_F(GraphQLTest, BasicQueryGet_SendsGetRequestWithEncodedQuery) {
 
   executeBasicGetQuery(greeting);
 
-  EXPECT_EQ(HttpClientStub::lastMethod, "GET");
-  EXPECT_CONTAINS(HttpClientStub::lastUrl, "query=%7B%20greeting%20%7D");
+  EXPECT_EQ(HttpClientStub::lastMethod, "GET") << "GraphQL GET request uses GET";
+  EXPECT_CONTAINS(HttpClientStub::lastUrl, "query=%7B%20greeting%20%7D") << "GET URL contains the encoded query";
 }
 
 TEST_F(GraphQLTest, BasicQueryGet_ParsesGreetingFromResponse) {
@@ -111,7 +112,7 @@ TEST_F(GraphQLTest, BasicQueryGet_ParsesGreetingFromResponse) {
 
   executeBasicGetQuery(greeting);
 
-  EXPECT_STREQ(greeting.c_str(), "Hello GraphQL");
+  EXPECT_STREQ(greeting.c_str(), "Hello GraphQL") << "greeting field is parsed from the response";
 }
 
 TEST_F(GraphQLTest, Mutation_SendsPostRequest) {
@@ -120,8 +121,8 @@ TEST_F(GraphQLTest, Mutation_SendsPostRequest) {
 
   executeMutation(newId, newName);
 
-  EXPECT_EQ(HttpClientStub::lastMethod, "POST");
-  EXPECT_EQ(HttpClientStub::lastUrl, url("/graphql"));
+  EXPECT_EQ(HttpClientStub::lastMethod, "POST") << "mutation request uses POST";
+  EXPECT_EQ(HttpClientStub::lastUrl, url("/graphql")) << "mutation request targets the endpoint";
 }
 
 TEST_F(GraphQLTest, Mutation_SerializesMutationAndVariables) {
@@ -130,8 +131,9 @@ TEST_F(GraphQLTest, Mutation_SerializesMutationAndVariables) {
 
   executeMutation(newId, newName);
 
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "mutation AddUser");
-  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"variables\":{\"name\":\"Bob\"}");
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "mutation AddUser") << "payload contains the mutation document";
+  EXPECT_CONTAINS(HttpClientStub::lastPayload, "\"variables\":{\"name\":\"Bob\"}")
+      << "payload contains the mutation variable";
 }
 
 TEST_F(GraphQLTest, Mutation_ParsesCreatedUserData) {
@@ -140,8 +142,8 @@ TEST_F(GraphQLTest, Mutation_ParsesCreatedUserData) {
 
   executeMutation(newId, newName);
 
-  EXPECT_EQ(newId, 200);
-  EXPECT_STREQ(newName.c_str(), "Bob");
+  EXPECT_EQ(newId, 200) << "created user ID is parsed";
+  EXPECT_STREQ(newName.c_str(), "Bob") << "created user name is parsed";
 }
 
 };  // namespace
