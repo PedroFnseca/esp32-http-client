@@ -1,0 +1,7 @@
+name = "esp32httpclient-redirects"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "esp32httpclient.com/*", zone_name = "esp32httpclient.com" }
+]

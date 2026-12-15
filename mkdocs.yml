@@ -139,6 +139,131 @@ plugins:
         background_color: "#00897B"
         background_image: docs/assets/preview.png
         description: A lightweight, low-allocation, high-performance HTTP client library for ESP32.
+  - redirects:
+      redirect_maps:
+        # Legacy /docs/* URLs (EN)
+        docs/json-parsing.md: https://esp32httpclient.com/examples/nested-json/
+        docs/installation.md: https://esp32httpclient.com/getting-started/installation/
+        docs/getting-started.md: https://esp32httpclient.com/getting-started/
+        docs/api-reference.md: https://esp32httpclient.com/api/
+        docs/practical-examples.md: https://esp32httpclient.com/practical-examples/
+        docs/advanced-usage.md: https://esp32httpclient.com/guide/advanced/
+        docs/faq.md: https://esp32httpclient.com/faq/
+        docs/performance.md: https://esp32httpclient.com/performance/
+        docs/related-projects.md: https://esp32httpclient.com/related-libraries/
+        docs/ai-integration.md: https://esp32httpclient.com/ai-integrations/
+        docs/crud-operations.md: https://esp32httpclient.com/examples/crud-operations/
+        docs/examples.md: https://esp32httpclient.com/examples/
+        docs/http-methods.md: https://esp32httpclient.com/guide/requests/
+        docs/authentication.md: https://esp32httpclient.com/guide/advanced/
+
+        # Legacy /pt/docs/* URLs (PT)
+        pt/docs/json-parsing.md: https://esp32httpclient.com/pt/examples/nested-json/
+        pt/docs/installation.md: https://esp32httpclient.com/pt/getting-started/installation/
+        pt/docs/getting-started.md: https://esp32httpclient.com/pt/getting-started/
+        pt/docs/api-reference.md: https://esp32httpclient.com/pt/api/
+        pt/docs/practical-examples.md: https://esp32httpclient.com/pt/practical-examples/
+        pt/docs/advanced-usage.md: https://esp32httpclient.com/pt/guide/advanced/
+        pt/docs/faq.md: https://esp32httpclient.com/pt/faq/
+        pt/docs/performance.md: https://esp32httpclient.com/pt/performance/
+        pt/docs/related-projects.md: https://esp32httpclient.com/pt/related-libraries/
+        pt/docs/ai-integration.md: https://esp32httpclient.com/pt/ai-integrations/
+        pt/docs/crud-operations.md: https://esp32httpclient.com/pt/examples/crud-operations/
+        pt/docs/examples.md: https://esp32httpclient.com/pt/examples/
+        pt/docs/http-methods.md: https://esp32httpclient.com/pt/guide/requests/
+        pt/docs/authentication.md: https://esp32httpclient.com/pt/guide/advanced/
+
+        # Removed GraphQL batch pages (EN & PT, including duplicated variants)
+        examples/graphql-batch.md: https://esp32httpclient.com/examples/graphql-queries/
+        examples/graphql-batch/examples/graphql-batch.md: https://esp32httpclient.com/examples/graphql-queries/
+        api/graphqlbatchrequest.md: https://esp32httpclient.com/api/graphqlrequest/
+        api/graphqlbatchrequest/api/graphqlbatchrequest.md: https://esp32httpclient.com/api/graphqlrequest/
+        pt/examples/graphql-batch.md: https://esp32httpclient.com/pt/examples/graphql-queries/
+        pt/examples/graphql-batch/examples/graphql-batch.md: https://esp32httpclient.com/pt/examples/graphql-queries/
+        pt/api/graphqlbatchrequest.md: https://esp32httpclient.com/pt/api/graphqlrequest/
+        pt/api/graphqlbatchrequest/api/graphqlbatchrequest.md: https://esp32httpclient.com/pt/api/graphqlrequest/
+
+        # Duplicated paths caused by relative hreflang="x-default" (EN)
+        getting-started/getting-started.md: https://esp32httpclient.com/getting-started/
+        getting-started/installation/getting-started/installation.md: https://esp32httpclient.com/getting-started/installation/
+        getting-started/quickstart/getting-started/quickstart.md: https://esp32httpclient.com/getting-started/quickstart/
+        guide/guide.md: https://esp32httpclient.com/guide/
+        guide/initialization/guide/initialization.md: https://esp32httpclient.com/guide/initialization/
+        guide/requests/guide/requests.md: https://esp32httpclient.com/guide/requests/
+        guide/responses/guide/responses.md: https://esp32httpclient.com/guide/responses/
+        guide/advanced/guide/advanced.md: https://esp32httpclient.com/guide/advanced/
+        examples/examples.md: https://esp32httpclient.com/examples/
+        examples/crud-operations/examples/crud-operations.md: https://esp32httpclient.com/examples/crud-operations/
+        examples/struct-json/examples/struct-json.md: https://esp32httpclient.com/examples/struct-json/
+        examples/url-parameters/examples/url-parameters.md: https://esp32httpclient.com/examples/url-parameters/
+        examples/auth-helpers/examples/auth-helpers.md: https://esp32httpclient.com/examples/auth-helpers/
+        examples/callbacks-and-errors/examples/callbacks-and-errors.md: https://esp32httpclient.com/examples/callbacks-and-errors/
+        examples/nested-json/examples/nested-json.md: https://esp32httpclient.com/examples/nested-json/
+        examples/array-json/examples/array-json.md: https://esp32httpclient.com/examples/array-json/
+        examples/raw-json/examples/raw-json.md: https://esp32httpclient.com/examples/raw-json/
+        examples/unix-timestamp/examples/unix-timestamp.md: https://esp32httpclient.com/examples/unix-timestamp/
+        examples/port-selection/examples/port-selection.md: https://esp32httpclient.com/examples/port-selection/
+        examples/soap-requests/examples/soap-requests.md: https://esp32httpclient.com/examples/soap-requests/
+        examples/soap-faults/examples/soap-faults.md: https://esp32httpclient.com/examples/soap-faults/
+        examples/graphql-queries/examples/graphql-queries.md: https://esp32httpclient.com/examples/graphql-queries/
+        examples/graphql-variables/examples/graphql-variables.md: https://esp32httpclient.com/examples/graphql-variables/
+        examples/graphql-errors/examples/graphql-errors.md: https://esp32httpclient.com/examples/graphql-errors/
+        examples/graphql-streaming/examples/graphql-streaming.md: https://esp32httpclient.com/examples/graphql-streaming/
+        examples/jsonrpc-requests/examples/jsonrpc-requests.md: https://esp32httpclient.com/examples/jsonrpc-requests/
+        api/api.md: https://esp32httpclient.com/api/
+        api/esp32httpclient/api/esp32httpclient.md: https://esp32httpclient.com/api/esp32httpclient/
+        api/restrequest/api/restrequest.md: https://esp32httpclient.com/api/restrequest/
+        api/soaprequest/api/soaprequest.md: https://esp32httpclient.com/api/soaprequest/
+        api/graphqlrequest/api/graphqlrequest.md: https://esp32httpclient.com/api/graphqlrequest/
+        api/jsonrpcrequest/api/jsonrpcrequest.md: https://esp32httpclient.com/api/jsonrpcrequest/
+        practical-examples/practical-examples.md: https://esp32httpclient.com/practical-examples/
+        ai-integrations/ai-integrations.md: https://esp32httpclient.com/ai-integrations/
+        related-libraries/related-libraries.md: https://esp32httpclient.com/related-libraries/
+        faq/faq.md: https://esp32httpclient.com/faq/
+        performance/performance.md: https://esp32httpclient.com/performance/
+        privacy/privacy.md: https://esp32httpclient.com/privacy/
+        contact/contact.md: https://esp32httpclient.com/contact/
+
+        # Duplicated paths caused by relative hreflang="x-default" (PT)
+        pt/getting-started/getting-started.md: https://esp32httpclient.com/pt/getting-started/
+        pt/getting-started/installation/getting-started/installation.md: https://esp32httpclient.com/pt/getting-started/installation/
+        pt/getting-started/quickstart/getting-started/quickstart.md: https://esp32httpclient.com/pt/getting-started/quickstart/
+        pt/guide/guide.md: https://esp32httpclient.com/pt/guide/
+        pt/guide/initialization/guide/initialization.md: https://esp32httpclient.com/pt/guide/initialization/
+        pt/guide/requests/guide/requests.md: https://esp32httpclient.com/pt/guide/requests/
+        pt/guide/responses/guide/responses.md: https://esp32httpclient.com/pt/guide/responses/
+        pt/guide/advanced/guide/advanced.md: https://esp32httpclient.com/pt/guide/advanced/
+        pt/examples/examples.md: https://esp32httpclient.com/pt/examples/
+        pt/examples/crud-operations/examples/crud-operations.md: https://esp32httpclient.com/pt/examples/crud-operations/
+        pt/examples/struct-json/examples/struct-json.md: https://esp32httpclient.com/pt/examples/struct-json/
+        pt/examples/url-parameters/examples/url-parameters.md: https://esp32httpclient.com/pt/examples/url-parameters/
+        pt/examples/auth-helpers/examples/auth-helpers.md: https://esp32httpclient.com/pt/examples/auth-helpers/
+        pt/examples/callbacks-and-errors/examples/callbacks-and-errors.md: https://esp32httpclient.com/pt/examples/callbacks-and-errors/
+        pt/examples/nested-json/examples/nested-json.md: https://esp32httpclient.com/pt/examples/nested-json/
+        pt/examples/array-json/examples/array-json.md: https://esp32httpclient.com/pt/examples/array-json/
+        pt/examples/raw-json/examples/raw-json.md: https://esp32httpclient.com/pt/examples/raw-json/
+        pt/examples/unix-timestamp/examples/unix-timestamp.md: https://esp32httpclient.com/pt/examples/unix-timestamp/
+        pt/examples/port-selection/examples/port-selection.md: https://esp32httpclient.com/pt/examples/port-selection/
+        pt/examples/soap-requests/examples/soap-requests.md: https://esp32httpclient.com/pt/examples/soap-requests/
+        pt/examples/soap-faults/examples/soap-faults.md: https://esp32httpclient.com/pt/examples/soap-faults/
+        pt/examples/graphql-queries/examples/graphql-queries.md: https://esp32httpclient.com/pt/examples/graphql-queries/
+        pt/examples/graphql-variables/examples/graphql-variables.md: https://esp32httpclient.com/pt/examples/graphql-variables/
+        pt/examples/graphql-errors/examples/graphql-errors.md: https://esp32httpclient.com/pt/examples/graphql-errors/
+        pt/examples/graphql-streaming/examples/graphql-streaming.md: https://esp32httpclient.com/pt/examples/graphql-streaming/
+        pt/examples/jsonrpc-requests/examples/jsonrpc-requests.md: https://esp32httpclient.com/pt/examples/jsonrpc-requests/
+        pt/api/api.md: https://esp32httpclient.com/pt/api/
+        pt/api/esp32httpclient/api/esp32httpclient.md: https://esp32httpclient.com/pt/api/esp32httpclient/
+        pt/api/restrequest/api/restrequest.md: https://esp32httpclient.com/pt/api/restrequest/
+        pt/api/soaprequest/api/soaprequest.md: https://esp32httpclient.com/pt/api/soaprequest/
+        pt/api/graphqlrequest/api/graphqlrequest.md: https://esp32httpclient.com/pt/api/graphqlrequest/
+        pt/api/jsonrpcrequest/api/jsonrpcrequest.md: https://esp32httpclient.com/pt/api/jsonrpcrequest/
+        pt/practical-examples/practical-examples.md: https://esp32httpclient.com/pt/practical-examples/
+        pt/ai-integrations/ai-integrations.md: https://esp32httpclient.com/pt/ai-integrations/
+        pt/related-libraries/related-libraries.md: https://esp32httpclient.com/pt/related-libraries/
+        pt/faq/faq.md: https://esp32httpclient.com/pt/faq/
+        pt/performance/performance.md: https://esp32httpclient.com/pt/performance/
+        pt/privacy/privacy.md: https://esp32httpclient.com/pt/privacy/
+        pt/contact/contact.md: https://esp32httpclient.com/pt/contact/
 
 extra_javascript:
   - javascripts/extra.js
