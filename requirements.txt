@@ -2,4 +2,5 @@ mkdocs-material
 mkdocs-git-revision-date-localized-plugin
 mkdocs-material[imaging]
 mkdocs-static-i18n
+mkdocs-redirects
 
