@@ -7,7 +7,7 @@ RESET=$'\033[0m'
 
 JSON="$(gcovr --root . --filter 'src/' \
               --object-directory .pio/build/native-test \
-              --json-summary - 2>/dev/null)"
+              --json-summary -)"
 
 printf "%sSource line coverage by file:%s\n" "$CYAN" "$RESET"
 jq -r '
