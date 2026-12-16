@@ -9,7 +9,7 @@
 .gitattributes export-ignore
 overrides/ export-ignore
 docs/ export-ignore
-tests/ export-ignore
+test/ export-ignore
 tools/ export-ignore
 bench/ export-ignore
 site/ export-ignore
