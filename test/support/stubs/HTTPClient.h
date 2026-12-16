@@ -150,9 +150,9 @@ class HTTPClient {
     return true;
   }
 
-  void useHTTP10(bool usehttp10 = true) {}
+  void useHTTP10(bool = true) {}
 
-  void setReuse(bool reuse) {}
+  void setReuse(bool) {}
 
   void setFollowRedirects(followRedirects_t follow) {
     HttpClientStub::followRedirects = follow;

@@ -5,8 +5,6 @@
 
 class RestFixture : public StubFixture {
  protected:
-  ESP32HTTPClient client{kBaseUrl};
-
   std::vector<std::unique_ptr<RestRequest>> owned;
 
   template <typename Method>

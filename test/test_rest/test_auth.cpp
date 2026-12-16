@@ -5,7 +5,7 @@ class AuthTest : public RestFixture {};
 TEST_F(AuthTest, AuthBearer) {
   client.bearer("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
 
-  EXPECT_EQ(client._headers.size(), 1u) << "headers size after bearer";
+  ASSERT_EQ(client._headers.size(), 1u) << "headers size after bearer";
   EXPECT_STREQ(client._headers[0].name, "Authorization") << "header name should be Authorization";
   EXPECT_STREQ(client._headers[0].value, "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9") << "bearer token format";
 
@@ -23,16 +23,17 @@ TEST_F(AuthTest, AuthBearer) {
 }
 
 TEST_F(AuthTest, AuthBearerOverwrite) {
+  client.bearer("initial-token-123");
   client.bearer("new-token-456");
 
-  EXPECT_EQ(client._headers.size(), 1u) << "bearer overwrite should not duplicate header";
+  ASSERT_EQ(client._headers.size(), 1u) << "bearer overwrite should not duplicate header";
   EXPECT_STREQ(client._headers[0].value, "Bearer new-token-456") << "bearer header updated";
 }
 
 TEST_F(AuthTest, AuthBasic) {
   client.basic("admin", "123456");
 
-  EXPECT_EQ(client._headers.size(), 1u) << "headers size after basic";
+  ASSERT_EQ(client._headers.size(), 1u) << "headers size after basic";
   EXPECT_STREQ(client._headers[0].name, "Authorization") << "header name should be Authorization";
   EXPECT_STREQ(client._headers[0].value, "Basic YWRtaW46MTIzNDU2") << "basic auth encoding for admin:123456";
 
@@ -59,7 +60,7 @@ TEST_F(AuthTest, AuthBasic) {
 TEST_F(AuthTest, AuthApiKey) {
   client.apiKey("x-api-key", "secret-key-123");
 
-  EXPECT_EQ(client._headers.size(), 1u) << "headers size after apiKey";
+  ASSERT_EQ(client._headers.size(), 1u) << "headers size after apiKey";
   EXPECT_STREQ(client._headers[0].name, "x-api-key") << "api key header name";
   EXPECT_STREQ(client._headers[0].value, "secret-key-123") << "api key header value";
 
@@ -76,14 +77,14 @@ TEST_F(AuthTest, AuthApiKey) {
   EXPECT_TRUE(found) << "API key header should be sent with request";
 
   client.apiKey("x-api-key", "new-secret-456");
-  EXPECT_EQ(client._headers.size(), 1u) << "apiKey overwrite should not duplicate header";
+  ASSERT_EQ(client._headers.size(), 1u) << "apiKey overwrite should not duplicate header";
   EXPECT_STREQ(client._headers[0].value, "new-secret-456") << "apiKey header updated";
 }
 
 TEST_F(AuthTest, AuthCookie) {
   client.cookie("session_id", "abc123").cookie("device_id", "esp32-01");
 
-  EXPECT_EQ(client._headers.size(), 1u) << "headers size after multiple cookies should be 1 (appended)";
+  ASSERT_EQ(client._headers.size(), 1u) << "headers size after multiple cookies should be 1 (appended)";
   EXPECT_STREQ(client._headers[0].name, "Cookie") << "cookie header name";
   EXPECT_STREQ(client._headers[0].value, "session_id=abc123; device_id=esp32-01")
       << "cookie header value correctly formatted";
@@ -107,7 +108,7 @@ TEST_F(AuthTest, CookieNullParams) {
   client.cookie("name", nullptr);
   client.cookie(nullptr, nullptr);
 
-  EXPECT_EQ(client._headers.size(), 0) << "null cookie name/value should not add header";
+  EXPECT_EQ(client._headers.size(), 0u) << "null cookie name/value should not add header";
 }
 
 TEST_F(AuthTest, AuthEdgeCases) {
@@ -125,7 +126,7 @@ TEST_F(AuthTest, Base64EncodeEdgeCases) {
 
   // Length % 3 == 2: "use:p" -> 5 characters -> "dXNlOnA="
   client.basic("use", "p");
-  EXPECT_EQ(client._headers.size(), 1u) << "basic auth header added for len % 3 == 2";
+  ASSERT_EQ(client._headers.size(), 1u) << "basic auth header added for len % 3 == 2";
   EXPECT_STREQ(client._headers[0].value, "Basic dXNlOnA=") <<"base64 encoding with len % 3 == 2";
 
   // Length % 3 == 1: "a:bc" -> 4 characters -> "YTpiYw=="
