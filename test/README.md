@@ -2,7 +2,7 @@
 
 ## Requirements
 
-`platformio` and `gcovr`
+`platformio` (and `gcovr`, `jq`, `column` for coverage)
 
 ## Run tests
 
