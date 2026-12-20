@@ -1,7 +1,7 @@
 ---
-title: JsonRpcRequest Class Reference - Fluent JSON-RPC 2.0 Client for ESP32
-description: API reference for JsonRpcRequest class: method chaining for JSON-RPC 2.0 requests, positional and named parameters, request IDs, notifications, and error handling.
-keywords: JsonRpcRequest class ESP32, JSON-RPC 2.0 client ESP32, JSON-RPC HTTP, JSON-RPC notifications, JSON-RPC error handling
+title: "JsonRpcRequest Class Reference - Fluent JSON-RPC 2.0 Client for ESP32"
+description: "API reference for JsonRpcRequest class: method chaining for JSON-RPC 2.0 requests, positional and named parameters, request IDs, notifications, and error handling."
+keywords: "JsonRpcRequest class ESP32, JSON-RPC 2.0 client ESP32, JSON-RPC HTTP, JSON-RPC notifications, JSON-RPC error handling"
 tags:
   - api
   - jsonrpc

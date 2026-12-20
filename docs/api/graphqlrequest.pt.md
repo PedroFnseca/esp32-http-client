@@ -1,7 +1,7 @@
 ---
-title: Referência da Classe GraphQLRequest - Cliente GraphQL Fluente para ESP32
-description: Referência da API para a classe GraphQLRequest: encadeamento de métodos para queries, mutações, variáveis, nomes de operação, preservação de dados parciais e tratamento de erros.
-keywords: GraphQLRequest class ESP32, cliente GraphQL ESP32, GraphQL HTTP, variáveis GraphQL, erros GraphQL, streaming GraphQL
+title: "Referência da Classe GraphQLRequest - Cliente GraphQL Fluente para ESP32"
+description: "Referência da API para a classe GraphQLRequest: encadeamento de métodos para queries, mutações, variáveis, nomes de operação, preservação de dados parciais e tratamento de erros."
+keywords: "GraphQLRequest class ESP32, cliente GraphQL ESP32, GraphQL HTTP, variáveis GraphQL, erros GraphQL, streaming GraphQL"
 tags:
   - api
   - graphql

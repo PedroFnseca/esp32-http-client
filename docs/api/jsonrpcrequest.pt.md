@@ -1,7 +1,7 @@
 ---
-title: Referência da Classe JsonRpcRequest - Cliente JSON-RPC 2.0 Fluente para ESP32
-description: Documentação da classe JsonRpcRequest: encadeamento de métodos para requisições JSON-RPC 2.0, parâmetros posicionais e nomeados, IDs, notificações e tratamento de erros.
-keywords: JsonRpcRequest ESP32, cliente JSON-RPC ESP32, JSON-RPC HTTP, notificações JSON-RPC, erros JSON-RPC
+title: "Referência da Classe JsonRpcRequest - Cliente JSON-RPC 2.0 Fluente para ESP32"
+description: "Documentação da classe JsonRpcRequest: encadeamento de métodos para requisições JSON-RPC 2.0, parâmetros posicionais e nomeados, IDs, notificações e tratamento de erros."
+keywords: "JsonRpcRequest ESP32, cliente JSON-RPC ESP32, JSON-RPC HTTP, notificações JSON-RPC, erros JSON-RPC"
 tags:
   - api
   - jsonrpc

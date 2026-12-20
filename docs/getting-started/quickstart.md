@@ -1,4 +1,7 @@
 ---
+title: "ESP32-HTTP-Client Quick Start: First Request in 2 Minutes"
+description: "Send your first HTTP GET and POST JSON requests on ESP32 in under two minutes with ESP32-HTTP-Client on Arduino IDE or PlatformIO."
+keywords: "esp32 http client quickstart, first http request esp32, arduino esp32 json quickstart"
 tags:
   - getting-started
   - quickstart

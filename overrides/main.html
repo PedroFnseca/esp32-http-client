@@ -163,8 +163,8 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "{% if page and page.meta and page.meta.title %}{{ page.meta.title }}{% elif page and page.title %}{{ page.title }}{% else %}ESP32-HTTP-Client Documentation{% endif %}",
-    "description": "{% if page and page.meta and page.meta.description %}{{ page.meta.description }}{% else %}{{ config.site_description }}{% endif %}",
+    "headline": {% if page and page.meta and page.meta.title %}{{ page.meta.title | tojson }}{% elif page and page.title %}{{ page.title | tojson }}{% else %}"ESP32-HTTP-Client Documentation"{% endif %},
+    "description": {% if page and page.meta and page.meta.description %}{{ page.meta.description | tojson }}{% else %}{{ config.site_description | tojson }}{% endif %},
     "url": "{{ page.canonical_url | default(config.site_url) }}",
     "author": {
       "@type": "Person",

@@ -1,4 +1,7 @@
 ---
+title: "Início Rápido ESP32-HTTP-Client: Primeira Requisição"
+description: "Envie suas primeiras requisições HTTP GET e POST JSON no ESP32 em menos de dois minutos com ESP32-HTTP-Client no Arduino IDE ou PlatformIO."
+keywords: "inicio rapido esp32 http client, primeira requisicao http esp32, arduino esp32 json"
 tags:
   - getting-started
   - quickstart
