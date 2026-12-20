@@ -63,6 +63,8 @@ jobs:
           commit_user_name: ${{ env.GIT_BOT_NAME }}
           commit_user_email: ${{ env.GIT_BOT_EMAIL }}
           commit_author: ${{ env.GIT_BOT_AUTHOR }}
+          skip_fetch: true
+          skip_checkout: true
 
       - name: Check if tag exists
         id: tag
