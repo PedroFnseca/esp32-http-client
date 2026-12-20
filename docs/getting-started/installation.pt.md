@@ -41,7 +41,7 @@ platform = espressif32
 board = esp32dev
 framework = arduino
 lib_deps =
-    PedroFnseca/ESP32-HTTP-Client@^1.10.0
+    PedroFnseca/ESP32-HTTP-Client@^1.10.1
 ```
 
 Alternativamente, instale via CLI do PlatformIO:
