@@ -1,453 +1,391 @@
 ---
-title: Integrações de IA com ESP32 e HTTP Client
-description: Aprenda a conectar dispositivos ESP32 a provedores de IA em nuvem e LLMs locais auto-hospedados usando o ESP32-HTTP-Client.
-keywords: ESP32 IA, ESP32 LLM, ESP32 OpenAI, ESP32 Gemini, ESP32 Claude Anthropic, ESP32 DeepSeek, ESP32 Ollama, ESP32 vLLM, ESP32 LM Studio, IA embarcada HTTP
+title: "ESP32 MCP e Cliente de LLM: Chame OpenAI, Ollama e APIs de IA"
+description: "Chame OpenAI, Ollama, Gemini e DeepSeek no ESP32 via HTTPS POST com parse JSON, e entenda o papel do ESP32-HTTP-Client junto ao MCP e ESP32-MCP."
+keywords: "esp32 mcp, esp32 mcp server, esp32 llm, esp32 openai, esp32 ollama, esp32 ia, esp32 https post json ia, model context protocol esp32"
 tags:
   - ai
+  - mcp
   - llm
   - openai
-  - gemini
-  - anthropic
-  - deepseek
   - ollama
-  - vllm
-  - lmstudio
+  - gemini
+  - deepseek
   - rest
 ---
 
-# Integrações de IA com ESP32 e HTTP Client
+# ESP32 com MCP e APIs de LLM: OpenAI, Ollama e IA Local
 
-Integre microcontroladores ESP32 com provedores de IA em nuvem e LLMs auto-hospedados utilizando o `ESP32HTTPClient`.
+[:material-download: Instalar ESP32-HTTP-Client](getting-started/installation.md){ .md-button .md-button--primary }
+[:octicons-mark-github-16: Repositório no GitHub](https://github.com/PedroFnseca/esp32-http-client){ .md-button }
 
-Com o `ESP32HTTPClient`, conectar o ESP32 a Modelos de Linguagem (LLMs) é tão simples e direto quanto consumir qualquer API REST convencional. A biblioteca gerencia o transporte HTTP e extrai os campos da resposta diretamente para as suas variáveis usando **notação de ponto** — sem SDKs proprietários pesados, sem manipulação manual de strings e sem árvores DOM consumindo a memória RAM.
+Conecte o ESP32 diretamente a **APIs de LLM em nuvem** (OpenAI, Google Gemini, DeepSeek) ou ao **Ollama local** via HTTPS POST e parsing JSON em streaming — sem SDKs pesados e sem árvores DOM na RAM. E se você trabalha com **Model Context Protocol (MCP)**, este guia mostra com clareza qual é o papel real da `ESP32-HTTP-Client` (e o que ela não implementa).
 
-!!! tip "Deseja expor o hardware do ESP32 como servidor de ferramentas para IA?"
-    Enquanto o **ESP32-HTTP-Client** é focado em requisições de **saída** (ESP32 &rarr; LLMs na Nuvem/Locais), conheça nossa biblioteca parceira [**ESP32-MCP**](related-libraries.md#esp32-mcp) caso queira um servidor **MCP (Model Context Protocol)** que permita a assistentes como **Claude Desktop** e **Cursor** descobrirem e executarem comandos e leituras de sensores diretamente no seu microcontrolador.
-
----
-
-## Provedores de IA em Nuvem
-
-Conecte-se diretamente às principais APIs de IA em nuvem. Configure sua chave de API, monte o corpo da requisição com `.body()` e extraia o texto gerado via `.getBody()`.
+!!! warning "Nunca deixe chaves de API reais fixas no firmware"
+    Os exemplos abaixo usam placeholders (`YOUR_OPENAI_API_KEY`). **Não versione chaves reais no git nem grave chaves de nuvem em dispositivos distribuídos para usuários finais** — strings na flash podem ser extraídas. Em testes locais, use um `secrets.h` ignorado pelo git. Em produção, passe por um proxy backend (veja a Seção 5).
 
 ---
 
-## 1. OpenAI
+## 1. Chamar OpenAI (ou APIs Compatíveis) via HTTPS POST
 
-Consulta a **Responses API** da OpenAI para geração de texto com modelos GPT modernos (ex.: `gpt-6-luna`, `gpt-6.1-sol` ou `gpt-6-astra`).
-
-**Endpoint:** `POST https://api.openai.com/v1/responses`
+Envie um POST JSON para `https://api.openai.com/v1/responses` com autenticação `Authorization: Bearer` (`client.bearer()`) e extraia a resposta direto para um buffer `char[]`:
 
 ```cpp
 #include <Arduino.h>
 #include <WiFi.h>
 #include "ESP32HTTPClient.h"
 
-const char* ssid     = "SEU_WIFI_SSID";
-const char* password = "SUA_SENHA_WIFI";
-const char* apiKey   = "SUA_CHAVE_OPENAI";
+const char* ssid     = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
+const char* apiKey   = "YOUR_OPENAI_API_KEY"; // Use secrets.h ou proxy backend
 
 ESP32HTTPClient openaiClient("https://api.openai.com");
 
 void setup() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) { delay(500); }
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("\nConectado ao WiFi");
 
-    openaiClient.bearer(apiKey);
-    openaiClient.setTimeout(30000); // 30s de timeout para inferência
+  // Em produção, chame configTime() e openaiClient.setCACert(ROOT_CA_PEM)
+  // antes de fazer requisições HTTPS (veja o guia HTTPS).
+  openaiClient.bearer(apiKey);
+  openaiClient.setTimeout(30000); // Geração de LLM pode levar vários segundos
 }
 
 void loop() {
-    char answer[512] = {0};
-    int tokens = 0;
+  char answer[512] = {0};
+  int tokens = 0;
 
-    openaiClient.post("/v1/responses")
-        .body("model", "gpt-6-luna")
-        .body("input", "Explique em ate 20 palavras o que e um ESP32.")
-        .getBody("output.0.content.0.text", answer, sizeof(answer))
-        .getBody("usage.total_tokens", &tokens);
+  openaiClient.post("/v1/responses")
+              .body("model", "gpt-4o-mini")
+              .body("input", "In 15 words or less, explain what an ESP32 is.")
+              .getBody("output.0.content.0.text", answer, sizeof(answer))
+              .getBody("usage.total_tokens", &tokens);
 
-    if (openaiClient.isSuccess()) {
-        Serial.printf("OpenAI (%d tokens):\n%s\n", tokens, answer);
-    } else {
-        Serial.printf("Erro: %s (HTTP %d)\n",
-                      openaiClient.getErrorMessage().c_str(), openaiClient.getStatusCode());
-    }
+  if (openaiClient.isSuccess()) {
+    Serial.printf("OpenAI (%d tokens):\n%s\n", tokens, answer);
+  } else {
+    Serial.printf("Erro (%d): %s\n",
+                  openaiClient.getStatusCode(),
+                  openaiClient.getErrorMessage().c_str());
+  }
 
-    delay(60000);
+  delay(60000);
 }
 ```
 
+**Saída Serial Esperada:**
+
+```text
+Conectado ao WiFi
+OpenAI (28 tokens):
+ESP32 is a low-cost microcontroller with built-in WiFi and Bluetooth for IoT projects.
+```
+
+*(Nomes de modelo e caminhos JSON variam conforme a versão da API do provedor. Confira a documentação oficial ao trocar `gpt-4o-mini` ou usar um gateway compatível.)*
+
+!!! tip "Valide o TLS ao enviar chaves de API"
+    Combine sempre `client.bearer(apiKey)` com `configTime()` + `setCACert()` ou `setCACertBundle()`. Nunca envie chaves reais com `setInsecure()`. Veja o [Guia HTTPS no ESP32](guides/esp32-https-request.md).
+
 ---
 
-## 2. Google Gemini
+## 2. Rodar um LLM Local na Rede com Ollama
 
-Conecta-se à **Interactions API** do Gemini utilizando o cabeçalho `x-goog-api-key` para gerar texto com modelos Gemini (como `gemini-3.8-flash`).
-
-**Endpoint:** `POST https://generativelanguage.googleapis.com/v1beta/interactions`
+Aponte o `ESP32HTTPClient` para sua instância local do [Ollama](https://ollama.com/) na porta `11434`. HTTP puro na LAN evita o handshake TLS e economiza ~45 KB de heap:
 
 ```cpp
 #include <Arduino.h>
 #include <WiFi.h>
 #include "ESP32HTTPClient.h"
 
-const char* ssid     = "SEU_WIFI_SSID";
-const char* password = "SUA_SENHA_WIFI";
-const char* apiKey   = "SUA_CHAVE_GEMINI";
+const char* ssid     = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
 
-ESP32HTTPClient geminiClient("https://generativelanguage.googleapis.com");
-
-void setup() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) { delay(500); }
-
-    geminiClient.setHeader("x-goog-api-key", apiKey);
-    geminiClient.setTimeout(30000);
-}
-
-void loop() {
-    char reply[512] = {0};
-
-    geminiClient.post("/v1beta/interactions")
-        .body("model", "gemini-3.8-flash")
-        .body("input", "Resuma 3 protocolos de comunicacao IoT em 25 palavras.")
-        .getBody("steps.0.content.0.text", reply, sizeof(reply));
-
-    if (geminiClient.isSuccess()) {
-        Serial.println("Resposta Gemini:");
-        Serial.println(reply);
-    } else {
-        Serial.printf("Erro: %s (HTTP %d)\n",
-                          geminiClient.getErrorMessage().c_str(), geminiClient.getStatusCode());
-    }
-
-    delay(60000);
-}
-```
-
----
-
-## 3. Anthropic Claude
-
-Interage com a **Claude Messages API** utilizando `x-api-key` e a versão de protocolo `anthropic-version` com modelos como `claude-haiku-5-5`.
-
-**Endpoint:** `POST https://api.anthropic.com/v1/messages`
-
-```cpp
-#include <Arduino.h>
-#include <WiFi.h>
-#include "ESP32HTTPClient.h"
-
-const char* ssid     = "SEU_WIFI_SSID";
-const char* password = "SUA_SENHA_WIFI";
-const char* apiKey   = "SUA_CHAVE_ANTHROPIC";
-
-ESP32HTTPClient claudeClient("https://api.anthropic.com");
-
-void setup() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) { delay(500); }
-
-    claudeClient.setHeader("x-api-key", apiKey);
-    claudeClient.setHeader("anthropic-version", "2026-10-21");
-    claudeClient.setTimeout(30000);
-}
-
-void loop() {
-    char response[512] = {0};
-    char stopReason[32] = {0};
-
-    claudeClient.post("/v1/messages")
-        .body("model", "claude-haiku-5-5")
-        .body("max_tokens", 100)
-        .getBody("content.0.text", response, sizeof(response))
-        .getBody("stop_reason", stopReason, sizeof(stopReason));
-
-    if (claudeClient.isSuccess()) {
-        Serial.printf("Claude (stop: %s):\n%s\n", stopReason, response);
-    } else {
-        Serial.printf("Erro: %s (HTTP %d)\n",
-                          claudeClient.getErrorMessage().c_str(), claudeClient.getStatusCode());
-    }
-
-    delay(60000);
-}
-```
-
----
-
-## 4. DeepSeek
-
-Conecta-se à API do DeepSeek (`deepseek-flash` ou `deepseek-v4-pro`) usando autenticação Bearer e requisições HTTP POST padronizadas.
-
-**Endpoint:** `POST https://api.deepseek.com/v1/responses`
-
-```cpp
-#include <Arduino.h>
-#include <WiFi.h>
-#include "ESP32HTTPClient.h"
-
-const char* ssid     = "SEU_WIFI_SSID";
-const char* password = "SUA_SENHA_WIFI";
-const char* apiKey   = "SUA_CHAVE_DEEPSEEK";
-
-ESP32HTTPClient deepseekClient("https://api.deepseek.com");
-
-void setup() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) { delay(500); }
-
-    deepseekClient.bearer(apiKey);
-    deepseekClient.setTimeout(35000);
-}
-
-void loop() {
-    char output[512] = {0};
-
-    deepseekClient.post("/v1/responses")
-        .body("model", "deepseek-flash")
-        .body("input", "De 2 dicas para economizar energia no WiFi do ESP32.")
-        .getBody("output.0.content.0.text", output, sizeof(output));
-
-    if (deepseekClient.isSuccess()) {
-        Serial.println("Resposta DeepSeek:");
-        Serial.println(output);
-    } else {
-        Serial.printf("Erro: %s (HTTP %d)\n",
-                          deepseekClient.getErrorMessage().c_str(), deepseekClient.getStatusCode());
-    }
-
-    delay(60000);
-}
-```
-
----
-
-## Modelos Auto-Hospedados (Self-Hosted)
-
-Execute modelos em hardware próprio na sua rede local (LAN), sem custos por token ou preocupações de privacidade. Conexões HTTP puro eliminam o processamento TLS e economizam ~45 KB de heap no ESP32.
-
----
-
-## 5. Ollama
-
-Consulta uma instância local do [Ollama](https://ollama.com/) na rede (porta padrão `11434`) através do endpoint nativo `/api/generate`. O parâmetro `"stream", false` garante o recebimento de uma resposta completa em objeto único.
-
-**Endpoint:** `POST http://<HOST_IP>:11434/api/generate`
-
-```cpp
-#include <Arduino.h>
-#include <WiFi.h>
-#include "ESP32HTTPClient.h"
-
-const char* ssid     = "SEU_WIFI_SSID";
-const char* password = "SUA_SENHA_WIFI";
-
-// Configure o IP do host na rede local e a porta 11434
+// Substitua pelo IP LAN da máquina executando o Ollama
 ESP32HTTPClient ollamaClient("http://192.168.1.150", 11434);
 
 void setup() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) { delay(500); }
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+  }
 
-    ollamaClient.setTimeout(45000);
+  ollamaClient.setTimeout(45000); // Inferência local pode levar 5-30s
 }
 
 void loop() {
-    char answer[512] = {0};
-    int tokens = 0;
+  char answer[512] = {0};
+  int tokens = 0;
 
-    ollamaClient.post("/api/generate")
-        .body("model", "gemma4")
-        .body("prompt", "Qual e o ponto de ebulicao da agua em Celsius?")
-        .body("stream", false)
-        .getBody("response", answer, sizeof(answer))
-        .getBody("eval_count", &tokens);
+  ollamaClient.post("/api/generate")
+              .body("model", "gemma3")
+              .body("prompt", "Qual o ponto de ebulição da água em Celsius?")
+              .body("stream", false)
+              .getBody("response", answer, sizeof(answer))
+              .getBody("eval_count", &tokens);
 
-    if (ollamaClient.isSuccess()) {
-        Serial.printf("Ollama (%d tokens):\n%s\n", tokens, answer);
-    } else {
-        Serial.printf("Erro: %s (HTTP %d)\n",
-                          ollamaClient.getErrorMessage().c_str(), ollamaClient.getStatusCode());
-    }
+  if (ollamaClient.isSuccess()) {
+    Serial.printf("Ollama (%d tokens):\n%s\n", tokens, answer);
+  } else {
+    Serial.printf("Erro (%d): %s\n",
+                  ollamaClient.getStatusCode(),
+                  ollamaClient.getErrorMessage().c_str());
+  }
 
-    delay(30000);
+  delay(30000);
 }
 ```
 
-!!! tip "Acesso em Rede no Ollama"
-    Por padrão o Ollama escuta apenas em `127.0.0.1`. Para aceitar requisições de outros dispositivos da sua rede local (como o ESP32), inicie o serviço com a variável de ambiente `OLLAMA_HOST=0.0.0.0:11434`.
+**Saída Serial Esperada:**
+
+```text
+Ollama (16 tokens):
+O ponto de ebulição da água ao nível do mar é 100 graus Celsius.
+```
+
+!!! tip "Liberar conexões na LAN no Ollama"
+    Por padrão, o Ollama escuta apenas em `127.0.0.1`. Inicie com `OLLAMA_HOST=0.0.0.0:11434` (e libere a porta `11434` no firewall) para aceitar requisições do ESP32.
 
 ---
 
-## 6. vLLM
+## 3. MCP no ESP32: O Que Esta Biblioteca Faz e Não Faz
 
-Envia requisições para um servidor [vLLM](https://docs.vllm.ai/) auto-hospedado através do seu endpoint compatível com OpenAI.
+**Transparência:** **A `ESP32-HTTP-Client` NÃO implementa um servidor MCP** nem negociação de sessão MCP ou streaming SSE.
 
-**Endpoint:** `POST http://<HOST_IP>:8000/v1/chat/completions`
+Veja como dividir as responsabilidades corretamente no ESP32:
+
+| Objetivo | Direção | Ferramenta Recomendada |
+| :--- | :--- | :--- |
+| **Expor sensores e GPIOs do ESP32 como ferramentas MCP** para Claude Desktop, Cursor ou agentes | Entrada (Cliente IA → ESP32) | Use a biblioteca complementar [**ESP32-MCP**](related-libraries.md#esp32-mcp) (servidor MCP zero-heap dedicado ao ESP32). |
+| **Chamar uma API de LLM ou bridge HTTP JSON-RPC 2.0 stateless** a partir do ESP32 | Saída (ESP32 → Servidor) | Use a **`ESP32-HTTP-Client`** como camada de transporte HTTP/HTTPS e JSON-RPC 2.0. |
+
+### Exemplo de Transporte: Chamar um Bridge MCP Stateless via JSON-RPC 2.0
+
+Se você mantiver um gateway HTTP JSON-RPC 2.0 stateless que aceita `tools/call` sem sessão SSE, o builder nativo `jsonRpc()` monta o envelope e extrai o resultado:
 
 ```cpp
 #include <Arduino.h>
 #include <WiFi.h>
 #include "ESP32HTTPClient.h"
 
-const char* ssid     = "SEU_WIFI_SSID";
-const char* password = "SUA_SENHA_WIFI";
+const char* ssid     = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
 
-ESP32HTTPClient vllmClient("http://192.168.1.120", 8000);
+ESP32HTTPClient mcpBridge("http://192.168.1.150", 8080);
 
 void setup() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) { delay(500); }
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+  }
 
-    vllmClient.setTimeout(30000);
+  mcpBridge.setTimeout(15000);
+
+  char toolOutput[256] = {0};
+
+  mcpBridge.jsonRpc("/mcp")
+           .method("tools/call")
+           .param("name", "get_temperature")
+           .rawParam("arguments", "{\"room\":\"lab\"}")
+           .id(1)
+           .header("Accept", "application/json")
+           .getResult("content.0.text", toolOutput, sizeof(toolOutput))
+           .onJsonRpcError([](const JsonRpcError& err) {
+             Serial.printf("Erro JSON-RPC %d: %s\n", err.code, err.message.c_str());
+           });
+
+  if (mcpBridge.isSuccess() && toolOutput[0] != '\0') {
+    Serial.printf("Resultado da tool: %s\n", toolOutput);
+  } else {
+    Serial.printf("HTTP %d: %s\n",
+                  mcpBridge.getStatusCode(),
+                  mcpBridge.getErrorMessage().c_str());
+  }
+
+  mcpBridge.end();
 }
 
-void loop() {
-    char answer[512] = {0};
-    int tokens = 0;
-
-    vllmClient.post("/v1/chat/completions")
-        .body("model", "meta-llama/Llama-3.1-8B-Instruct")
-        .body("temperature", 0.3f)
-        .getBody("choices.0.message.content", answer, sizeof(answer))
-        .getBody("usage.total_tokens", &tokens);
-
-    if (vllmClient.isSuccess()) {
-        Serial.printf("vLLM (%d tokens):\n%s\n", tokens, answer);
-    } else {
-        Serial.printf("Erro: %s (HTTP %d)\n",
-                          vllmClient.getErrorMessage().c_str(), vllmClient.getStatusCode());
-    }
-
-    delay(30000);
-}
+void loop() {}
 ```
+
+Quer transformar o **próprio ESP32** em um servidor MCP? Veja a documentação de [**ESP32-MCP em Bibliotecas Relacionadas**](related-libraries.md#esp32-mcp).
 
 ---
 
-## 7. LM Studio
+## 4. Google Gemini e DeepSeek (Endpoints JSON Planos)
 
-Executa inferência com modelos locais servidos pelo [LM Studio](https://lmstudio.ai/) (porta padrão `1234`).
+Endpoints que aceitam campos planos (`model` + `input`) funcionam diretamente com `.body(chave, valor)`:
 
-**Endpoint:** `POST http://<HOST_IP>:1234/v1/chat/completions`
+=== "Google Gemini"
+
+    ```cpp
+    #include <Arduino.h>
+    #include <WiFi.h>
+    #include "ESP32HTTPClient.h"
+
+    const char* ssid     = "YOUR_WIFI_SSID";
+    const char* password = "YOUR_WIFI_PASSWORD";
+    const char* apiKey   = "YOUR_GEMINI_API_KEY"; // Use secrets.h ou proxy
+
+    ESP32HTTPClient geminiClient("https://generativelanguage.googleapis.com");
+
+    void setup() {
+      Serial.begin(115200);
+      WiFi.begin(ssid, password);
+      while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+      }
+
+      geminiClient.setHeader("x-goog-api-key", apiKey);
+      geminiClient.setTimeout(30000);
+    }
+
+    void loop() {
+      char reply[512] = {0};
+
+      geminiClient.post("/v1beta/interactions")
+                  .body("model", "gemini-2.5-flash")
+                  .body("input", "Liste 3 dicas de HTTP para IoT em 20 palavras.")
+                  .getBody("steps.0.content.0.text", reply, sizeof(reply));
+
+      if (geminiClient.isSuccess()) {
+        Serial.println(reply);
+      } else {
+        Serial.printf("Erro (%d): %s\n",
+                      geminiClient.getStatusCode(),
+                      geminiClient.getErrorMessage().c_str());
+      }
+
+      delay(60000);
+    }
+    ```
+
+=== "DeepSeek"
+
+    ```cpp
+    #include <Arduino.h>
+    #include <WiFi.h>
+    #include "ESP32HTTPClient.h"
+
+    const char* ssid     = "YOUR_WIFI_SSID";
+    const char* password = "YOUR_WIFI_PASSWORD";
+    const char* apiKey   = "YOUR_DEEPSEEK_API_KEY"; // Use secrets.h ou proxy
+
+    ESP32HTTPClient deepseekClient("https://api.deepseek.com");
+
+    void setup() {
+      Serial.begin(115200);
+      WiFi.begin(ssid, password);
+      while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+      }
+
+      deepseekClient.bearer(apiKey);
+      deepseekClient.setTimeout(35000);
+    }
+
+    void loop() {
+      char output[512] = {0};
+
+      deepseekClient.post("/v1/responses")
+                    .body("model", "deepseek-chat")
+                    .body("input", "Dê 2 dicas de WiFi low-power no ESP32 em 20 palavras.")
+                    .getBody("output.0.content.0.text", output, sizeof(output));
+
+      if (deepseekClient.isSuccess()) {
+        Serial.println(output);
+      } else {
+        Serial.printf("Erro (%d): %s\n",
+                      deepseekClient.getStatusCode(),
+                      deepseekClient.getErrorMessage().c_str());
+      }
+
+      delay(60000);
+    }
+    ```
+
+---
+
+## 5. Padrão de Produção: Use um Proxy de IA no Backend
+
+Como `RestRequest::body()` monta objetos JSON planos — e chaves de provedores não devem ficar gravadas no firmware — a arquitetura mais segura para **qualquer** LLM (incluindo APIs que exigem array `messages[]`, como Anthropic Claude, vLLM, LM Studio ou OpenAI Chat Completions) é um proxy simples (FastAPI, Node.js ou Cloudflare Workers):
+
+1. O ESP32 envia leituras simples de sensores ao proxy com um token revogável do dispositivo.
+2. O proxy guarda a chave do LLM, monta o payload `messages[]` e chama o modelo.
+3. O proxy devolve um JSON enxuto (`{"insight":"...","alertLevel":1}`) lido direto em `char[]` / `int` no ESP32.
 
 ```cpp
 #include <Arduino.h>
 #include <WiFi.h>
 #include "ESP32HTTPClient.h"
 
-const char* ssid     = "SEU_WIFI_SSID";
-const char* password = "SUA_SENHA_WIFI";
+const char* ssid        = "YOUR_WIFI_SSID";
+const char* password    = "YOUR_WIFI_PASSWORD";
+const char* deviceToken = "DEVICE_SECRET_TOKEN"; // Não versione no git
 
-ESP32HTTPClient lmStudioClient("http://192.168.1.105", 1234);
+ESP32HTTPClient aiProxy("https://api.example-ai.com");
+
+float readTemperature() { return 28.4f; }
+float readHumidity()    { return 71.0f; }
 
 void setup() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) { delay(500); }
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+  }
 
-    lmStudioClient.setTimeout(30000);
+  aiProxy.bearer(deviceToken);
+  aiProxy.setTimeout(20000);
 }
 
 void loop() {
-    char message[512] = {0};
+  char insight[256] = {0};
+  int alertLevel = 0;
 
-    lmStudioClient.post("/v1/chat/completions")
-        .body("max_tokens", 80)
-        .getBody("choices.0.message.content", message, sizeof(message));
+  aiProxy.post("/v1/analyze")
+         .body("deviceId", "esp32-sensor-01")
+         .body("temperature", readTemperature())
+         .body("humidity", readHumidity())
+         .getBody("insight", insight, sizeof(insight))
+         .getBody("alertLevel", &alertLevel);
 
-    if (lmStudioClient.isSuccess()) {
-        Serial.println("Resposta LM Studio:");
-        Serial.println(message);
-    } else {
-        Serial.printf("Erro: %s (HTTP %d)\n",
-                          lmStudioClient.getErrorMessage().c_str(), lmStudioClient.getStatusCode());
-    }
+  if (aiProxy.isSuccess()) {
+    Serial.printf("Alerta %d: %s\n", alertLevel, insight);
+  } else {
+    Serial.printf("Erro (%d): %s\n",
+                  aiProxy.getStatusCode(),
+                  aiProxy.getErrorMessage().c_str());
+  }
 
-    delay(30000);
+  delay(60000);
 }
 ```
 
 ---
 
-## 8. Backend Customizado / Proxy de Borda
+## Erros Comuns em APIs de IA e Soluções
 
-Em projetos de produção com dispositivos distribuídos, um backend intermediário ou proxy (Node.js, FastAPI, Cloudflare Workers) protege as credenciais de nuvem contra extração da memória flash e entrega um payload JSON compacto e filtrado para o ESP32.
-
-**Endpoint:** `POST https://api.exemplo-ai.com/v1/analyze`
-
-```cpp
-#include <Arduino.h>
-#include <WiFi.h>
-#include "ESP32HTTPClient.h"
-
-const char* ssid        = "SEU_WIFI_SSID";
-const char* password    = "SUA_SENHA_WIFI";
-const char* deviceToken = "TOKEN_SECRETO_DISPOSITIVO";
-
-// --- Assinaturas de rotinas de hardware ---
-float readTemperature(); // implementação de hardware
-float readHumidity();    // implementação de hardware
-
-ESP32HTTPClient aiClient("https://api.exemplo-ai.com");
-
-void setup() {
-    Serial.begin(115200);
-    WiFi.begin(ssid, password);
-    while (WiFi.status() != WL_CONNECTED) { delay(500); }
-
-    aiClient.bearer(deviceToken);
-    aiClient.setTimeout(20000);
-}
-
-void loop() {
-    float temp = readTemperature();
-    float hum  = readHumidity();
-
-    char insight[256] = {0};
-    int alertLevel = 0;
-
-    aiClient.post("/v1/analyze")
-        .body("temperature", temp)
-        .body("humidity", hum)
-        .body("deviceId", "esp32-sensor-01")
-        .getBody("insight", insight, sizeof(insight))
-        .getBody("alertLevel", &alertLevel);
-
-    if (aiClient.isSuccess()) {
-        Serial.printf("Nivel de Alerta: %d\nInsight: %s\n", alertLevel, insight);
-    } else {
-        Serial.printf("Erro: %s (HTTP %d)\n",
-                          aiClient.getErrorMessage().c_str(), aiClient.getStatusCode());
-    }
-
-    delay(60000);
-}
-```
-
----
-
-## Boas Práticas e Dicas para Embarcados
-
-- **Extração com Buffers Estáticos:** Sempre priorize `getBody("caminho", buffer, sizeof(buffer))` com vetores `char[]` normais. Isso transfere os dados do socket diretamente para a variável sem manter o documento JSON inteiro na memória heap.
-- **Defina Timeouts Apropriados:** Respostas de LLMs podem levar entre 2 e 20 segundos para serem geradas. Use `client.setTimeout(30000)` ou `client.setTimeout(45000)` para evitar que o ESP32 encerre a conexão prematuramente.
-- **Tratamento de Rate Limits (HTTP 429):** Se a cota por minuto for excedida, leia o cabeçalho `Retry-After` usando `.getHeader("Retry-After", &retrySec)` para aguardar o intervalo necessário antes da próxima chamada.
-- **Segurança TLS em Produção:** Caso o seu projeto corporativo exija validação estrita com certificados raiz (Root CA pinning) ou fail-closed TLS, confira o guia completo em [Segurança e Certificados TLS / HTTPS](guide/advanced.pt.md#seguranca-e-certificados-tls-https).
-- **Liberação de Sockets:** Chame `client.end()` quando não houver requisições ativas para fechar conexões e liberar recursos.
+| Erro / Sintoma | Causa | Como Corrigir |
+| :--- | :--- | :--- |
+| **`401 Unauthorized`** | Chave inválida/expirada, falta de prefixo `Bearer` ou header incorreto (`x-goog-api-key` vs `Authorization`). | Confira credenciais e o limite de ~248 caracteres de `client.bearer()`. Veja [API REST e Auth JWT](guides/esp32-rest-api-client.md). |
+| **`429 Too Many Requests`** | Limite de taxa ou cota da API atingido. | Leia o cabeçalho `Retry-After` com `.getHeader("Retry-After", &retrySec)` antes de tentar novamente. |
+| **`-11 Read Timeout`** | A inferência demorou mais que `setTimeout()`. | Aumente com `client.setTimeout(30000)` ou `45000` (máximo `65535` ms). Veja [Erros de Timeout e Callback](guides/esp32-http-timeout-callback-errors.md). |
+| **Resposta longa cortada** | O texto ultrapassou o tamanho do buffer `char[N]` (ex.: `char answer[512]`). | Peça respostas curtas ao modelo, resuma no proxy ou aumente o buffer conforme a RAM livre. |
+| **`-12` ou `-0x2700` (Erro TLS)** | Falta de Root CA/bundle no modo fail-closed ou relógio NTP não sincronizado. | Sincronize NTP (`configTime`) e chame `setCACert()`/`setCACertBundle()`. Veja [Guia HTTPS](guides/esp32-https-request.md). |
 
 ---
 
 ## Documentação Relacionada
 
-- [Bibliotecas Relacionadas: ESP32-MCP](related-libraries.md): Exponha ferramentas de hardware para agentes de IA via Model Context Protocol.
-- [Exemplos Práticos](practical-examples.pt.md) — Exemplos para IoT (estações meteorológicas, monitor GitHub, REST).
-- [Referência da API: ESP32HTTPClient](api/esp32httpclient.pt.md) — Métodos de construtor, timeout, cabeçalhos e autenticação.
-- [Referência da API: RestRequest](api/restrequest.pt.md) — Encadeamento de métodos fluentes, `.body()` e extração `.getBody()`.
-- [Guia de Uso Avançado](guide/advanced.pt.md) — Detalhes sobre TLS, bundles de certificados e métricas de observabilidade.
+- [ESP32-MCP (Servidor MCP de Entrada para ESP32)](related-libraries.md#esp32-mcp)
+- [Tutorial ESP32 JSON Parse](guides/esp32-json-parse.md)
+- [Guia HTTPS no ESP32](guides/esp32-https-request.md)
+- [Cliente de API REST no ESP32 com JWT e Bearer](guides/esp32-rest-api-client.md)
+- [Corrigir Erros de Timeout e Callback](guides/esp32-http-timeout-callback-errors.md)
+- [Instalar ESP32-HTTP-Client](getting-started/installation.md)
