@@ -1,5 +1,5 @@
 const LEGACY_DOCS_OVERRIDES = {
-  "json-parsing": "/examples/nested-json/",
+  "json-parsing": "/guides/esp32-json-parse/",
   "installation": "/getting-started/installation/",
   "api-reference": "/api/",
   "advanced-usage": "/guide/advanced/",
