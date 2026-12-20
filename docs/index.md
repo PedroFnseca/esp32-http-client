@@ -1,6 +1,6 @@
 ---
-title: ESP32 HTTP Client - Fluent, Zero-Heap HTTP Client Library
-description: A lightweight, low-allocation, high-performance HTTP client library for ESP32 (Arduino and PlatformIO). Fluent C++ API, direct response binding for REST APIs, SOAP 1.1/1.2 web services, GraphQL, and JSON-RPC 2.0.
+title: "ESP32 HTTP Client: Zero-Heap REST & JSON (Arduino & PIO)"
+description: "Lightweight zero-heap HTTP/HTTPS client for ESP32 (Arduino & PlatformIO). Parse JSON directly into C++ variables & structs with ~15 B heap per request."
 keywords: ESP32 HTTP client, ESP32 REST client, ESP32 SOAP client, ESP32 GraphQL client, ESP32 JSON-RPC client, Arduino ESP32 HTTP GET POST SOAP GraphQL JSON-RPC, ESP32 API client, PlatformIO ESP32, zero heap HTTP client
 tags:
   - home
@@ -257,6 +257,17 @@ Benchmarked over **100 consecutive HTTP GET requests** with JSON payloads on a r
     ```
 
 → [See all examples](examples/index.md)
+
+---
+
+## Popular Guides
+
+- [ESP32 JSON Parse Tutorial: Read JSON Without ArduinoJson](guides/esp32-json-parse.md)
+- [ESP32 POST JSON Tutorial: Send Sensor Data to a Server](guides/esp32-post-json.md)
+- [ESP32 HTTPS Request Tutorial: With and Without Certificate](guides/esp32-https-request.md)
+- [ESP32 REST API Client: JSON, JWT & Bearer Auth](guides/esp32-rest-api-client.md)
+- [ESP32 MCP & LLM API Client: OpenAI, Ollama and AI APIs](ai-integrations.md)
+- [ESP32-HTTP-Client vs HTTPClient + ArduinoJson](guides/esp32-httpclient-vs-arduinojson.md)
 
 ---
 

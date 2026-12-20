@@ -1,7 +1,7 @@
 ---
-title: GraphQLRequest Class Reference - Fluent GraphQL Client for ESP32
-description: API reference for GraphQLRequest class: method chaining for GraphQL queries, mutations, variables, operation names, partial data preservation, and error handling.
-keywords: GraphQLRequest class ESP32, GraphQL client ESP32, GraphQL HTTP, GraphQL variables, GraphQL errors, GraphQL streaming
+title: "GraphQLRequest Class Reference - Fluent GraphQL Client for ESP32"
+description: "API reference for GraphQLRequest class: method chaining for GraphQL queries, mutations, variables, operation names, partial data preservation, and error handling."
+keywords: "GraphQLRequest class ESP32, GraphQL client ESP32, GraphQL HTTP, GraphQL variables, GraphQL errors, GraphQL streaming"
 tags:
   - api
   - graphql

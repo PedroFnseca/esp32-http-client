@@ -1,4 +1,7 @@
 ---
+title: "Getting Started with ESP32-HTTP-Client"
+description: "Install ESP32-HTTP-Client for Arduino IDE or PlatformIO and send your first zero-heap HTTP/HTTPS REST request in under two minutes."
+keywords: "esp32 http client getting started, arduino esp32 http setup, platformio esp32 http"
 tags:
   - getting-started
   - overview

@@ -1,7 +1,7 @@
 ---
-title: Referência da Classe SoapRequest - Fluent Builder para SOAP 1.1 e 1.2 em C++
-description: Referência de API da classe SoapRequest: encadeamento de métodos para ações SOAP, envelopes, payloads XML, extração tipada de dados, detecção de falhas e callbacks.
-keywords: SoapRequest ESP32, cliente SOAP ESP32, SOAP 1.1, SOAP 1.2, SOAP Fault, streaming XML ESP32
+title: "Referência da Classe SoapRequest - Fluent Builder para SOAP 1.1 e 1.2 em C++"
+description: "Referência de API da classe SoapRequest: encadeamento de métodos para ações SOAP, envelopes, payloads XML, extração tipada de dados, detecção de falhas e callbacks."
+keywords: "SoapRequest ESP32, cliente SOAP ESP32, SOAP 1.1, SOAP 1.2, SOAP Fault, streaming XML ESP32"
 tags:
   - api
   - soap

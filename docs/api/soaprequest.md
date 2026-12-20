@@ -1,7 +1,7 @@
 ---
-title: SoapRequest Class Reference - Fluent SOAP 1.1 and 1.2 Request Builder
-description: API reference for SoapRequest class: method chaining for SOAP actions, envelopes, XML body payloads, typed field bindings, fault detection, and callbacks.
-keywords: SoapRequest class ESP32, SOAP client ESP32, SOAP 1.1, SOAP 1.2, SOAP Fault, XML streaming ESP32
+title: "SoapRequest Class Reference - Fluent SOAP 1.1 and 1.2 Request Builder"
+description: "API reference for SoapRequest class: method chaining for SOAP actions, envelopes, XML body payloads, typed field bindings, fault detection, and callbacks."
+keywords: "SoapRequest class ESP32, SOAP client ESP32, SOAP 1.1, SOAP 1.2, SOAP Fault, XML streaming ESP32"
 tags:
   - api
   - soap

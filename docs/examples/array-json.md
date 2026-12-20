@@ -7,7 +7,13 @@ tags:
   - json
   - array
 ---
-# Array JSON
+# Parse JSON Arrays by Index on ESP32
+
+[:material-download: Install ESP32-HTTP-Client](../getting-started/installation.md){ .md-button .md-button--primary }
+[:octicons-mark-github-16: GitHub Repository](https://github.com/PedroFnseca/esp32-http-client){ .md-button }
+
+!!! tip "Complete JSON walkthrough"
+    Looking for a full guide covering primitives, nested objects, arrays, filtering, structs, and HTTPS? Read the [ESP32 JSON Parse Tutorial](../guides/esp32-json-parse.md).
 
 Demonstrates how to extract specific elements from a **JSON array** response using **numeric index path segments**.
 

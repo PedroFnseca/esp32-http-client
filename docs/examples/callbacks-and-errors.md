@@ -11,6 +11,12 @@ tags:
 ---
 # Callbacks & Error Handling
 
+[:material-download: Install ESP32-HTTP-Client](../getting-started/installation.md){ .md-button .md-button--primary }
+[:octicons-mark-github-16: GitHub Repository](https://github.com/PedroFnseca/esp32-http-client){ .md-button }
+
+!!! tip "Troubleshooting timeout errors?"
+    Seeing `"callback timed out"` symptoms or `-11` (`Read Timeout`)? Read [Fix ESP32 HTTP Timeout & Callback Errors](../guides/esp32-http-timeout-callback-errors.md).
+
 Demonstrates global and per-request callbacks (`onSuccess`, `onError`, `onResponse`), configuring timeouts, automatic retries on network failures, runtime URL updates, and checking error status codes.
 
 **Source:** [`examples/CallbacksAndErrors/CallbacksAndErrors.ino`](https://github.com/PedroFnseca/esp32-http-client/blob/main/examples/CallbacksAndErrors/CallbacksAndErrors.ino)

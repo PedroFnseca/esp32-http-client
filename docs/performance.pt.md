@@ -86,3 +86,5 @@ delay(60 * 1000); // aguarda 1 minuto
 ## Código-Fonte do Benchmark
 
 Os sketches de benchmark completos e scripts de comparação estão no diretório [`bench/`](https://github.com/PedroFnseca/esp32-http-client/tree/main/bench) do repositório.
+
+Para uma análise honesta lado a lado (incluindo metodologia e quando a `ArduinoJson` ainda é a melhor opção), leia [ESP32-HTTP-Client vs HTTPClient + ArduinoJson](guides/esp32-httpclient-vs-arduinojson.md).

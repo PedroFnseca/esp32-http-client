@@ -86,3 +86,5 @@ delay(60 * 1000); // sleep for 1 minute
 ## Benchmark Source
 
 The full benchmark sketches and comparison scripts are in the [`bench/`](https://github.com/PedroFnseca/esp32-http-client/tree/main/bench) directory of the repository.
+
+For an honest side-by-side breakdown (including methodology differences and when `ArduinoJson` is still the better choice), read [ESP32-HTTP-Client vs HTTPClient + ArduinoJson](guides/esp32-httpclient-vs-arduinojson.md).

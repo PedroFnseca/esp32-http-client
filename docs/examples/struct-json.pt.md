@@ -9,7 +9,13 @@ tags:
   - serialization
   - deserialization
 ---
-# Mapeamento Struct <-> JSON
+# Desserializar JSON em Structs C++ no ESP32
+
+[:material-download: Instalar ESP32-HTTP-Client](../getting-started/installation.md){ .md-button .md-button--primary }
+[:octicons-mark-github-16: Repositório no GitHub](https://github.com/PedroFnseca/esp32-http-client){ .md-button }
+
+!!! tip "Guia completo de JSON"
+    Procurando um tutorial completo com campos simples, objetos aninhados, arrays, POST JSON e HTTPS? Leia o [Tutorial ESP32 JSON Parse](../guides/esp32-json-parse.md).
 
 Demonstra a serialização e desserialização bidirecional entre `struct`s C++ e formato JSON sem alocações dinâmicas intermediárias.
 

@@ -7,7 +7,13 @@ tags:
   - json
   - raw
 ---
-# JSON Bruto
+# Capturar Objetos e Arrays JSON Brutos no ESP32
+
+[:material-download: Instalar ESP32-HTTP-Client](../getting-started/installation.md){ .md-button .md-button--primary }
+[:octicons-mark-github-16: Repositório no GitHub](https://github.com/PedroFnseca/esp32-http-client){ .md-button }
+
+!!! tip "Guia completo de JSON"
+    Prefere binding direto zero-heap em vez de capturar `String` bruta? Leia o [Tutorial ESP32 JSON Parse](../guides/esp32-json-parse.md).
 
 Demonstra como capturar um **objeto ou array JSON inteiro** em uma `String` do Arduino para processamento manual.
 

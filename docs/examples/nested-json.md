@@ -7,7 +7,13 @@ tags:
   - json
   - nested
 ---
-# Nested JSON
+# Parse Nested JSON on ESP32 with Dot Notation
+
+[:material-download: Install ESP32-HTTP-Client](../getting-started/installation.md){ .md-button .md-button--primary }
+[:octicons-mark-github-16: GitHub Repository](https://github.com/PedroFnseca/esp32-http-client){ .md-button }
+
+!!! tip "Complete JSON walkthrough"
+    Looking for a full guide covering primitives, arrays, structs, POST JSON, and HTTPS? Read the [ESP32 JSON Parse Tutorial](../guides/esp32-json-parse.md).
 
 Demonstrates extracting fields from deeply nested JSON objects using **dot notation** paths.
 

@@ -95,6 +95,13 @@ plugins:
             Making Requests: Fazendo Requisições
             Reading Responses: Lendo Respostas
             Advanced Usage: Uso Avançado
+            Guides: Guias Práticos
+            JSON Parse Tutorial: Tutorial de JSON Parse
+            POST JSON & Sensors: POST JSON e Sensores
+            HTTPS & TLS Certificates: HTTPS e Certificados TLS
+            REST API & JWT Auth: API REST e Autenticação JWT
+            Timeout & Callback Errors: Erros de Timeout e Callback
+            vs HTTPClient + ArduinoJson: vs HTTPClient + ArduinoJson
             Examples: Exemplos
             CRUD Operations: Operações CRUD
             Struct <-> JSON: Mapeamento Struct/JSON
@@ -142,7 +149,7 @@ plugins:
   - redirects:
       redirect_maps:
         # Legacy /docs/* URLs (EN)
-        docs/json-parsing.md: https://esp32httpclient.com/examples/nested-json/
+        docs/json-parsing.md: https://esp32httpclient.com/guides/esp32-json-parse/
         docs/installation.md: https://esp32httpclient.com/getting-started/installation/
         docs/getting-started.md: https://esp32httpclient.com/getting-started/
         docs/api-reference.md: https://esp32httpclient.com/api/
@@ -158,7 +165,7 @@ plugins:
         docs/authentication.md: https://esp32httpclient.com/guide/advanced/
 
         # Legacy /pt/docs/* URLs (PT)
-        pt/docs/json-parsing.md: https://esp32httpclient.com/pt/examples/nested-json/
+        pt/docs/json-parsing.md: https://esp32httpclient.com/pt/guides/esp32-json-parse/
         pt/docs/installation.md: https://esp32httpclient.com/pt/getting-started/installation/
         pt/docs/getting-started.md: https://esp32httpclient.com/pt/getting-started/
         pt/docs/api-reference.md: https://esp32httpclient.com/pt/api/
@@ -283,6 +290,13 @@ nav:
     - Making Requests: guide/requests.md
     - Reading Responses: guide/responses.md
     - Advanced Usage: guide/advanced.md
+  - Guides:
+    - JSON Parse Tutorial: guides/esp32-json-parse.md
+    - POST JSON & Sensors: guides/esp32-post-json.md
+    - HTTPS & TLS Certificates: guides/esp32-https-request.md
+    - REST API & JWT Auth: guides/esp32-rest-api-client.md
+    - Timeout & Callback Errors: guides/esp32-http-timeout-callback-errors.md
+    - vs HTTPClient + ArduinoJson: guides/esp32-httpclient-vs-arduinojson.md
   - Examples:
     - examples/index.md
     - CRUD Operations: examples/crud-operations.md

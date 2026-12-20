@@ -1,12 +1,15 @@
 ---
-title: Recursos Avançados do Cliente HTTP ESP32 - Autenticação, Callbacks e Retries
-description: Padrões avançados de cliente HTTP no ESP32: Bearer JWT e Basic Auth, callbacks de requisição, cabeçalhos customizados, Keep-Alive e retries.
-keywords: autenticacao HTTP ESP32, Bearer token ESP32, cabecalhos HTTP ESP32, Keep-Alive ESP32, callbacks de requisicao ESP32
+title: "ESP32 HTTP Client: Auth, Callbacks, Retries, Structs e TLS"
+description: "Configure Bearer JWT, Basic Auth, API keys, Keep-Alive, timeouts, retries, callbacks, mapeamento struct JSON e TLS/HTTPS validado no ESP32."
+keywords: "autenticacao HTTP ESP32, Bearer token ESP32, cabecalhos HTTP ESP32, Keep-Alive ESP32, callbacks de requisicao ESP32"
 tags:
   - guide
   - advanced
 ---
-# Uso Avançado
+# Autenticação, Callbacks, Retries, Structs e TLS
+
+!!! tip "Procurando tutoriais passo a passo?"
+    Confira também [Cliente REST e Auth JWT](../guides/esp32-rest-api-client.md), [Guia HTTPS no ESP32](../guides/esp32-https-request.md) e [Erros de Timeout e Callback](../guides/esp32-http-timeout-callback-errors.md).
 
 ## Helpers de Autenticação
  

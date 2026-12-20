@@ -11,26 +11,29 @@
   </p>
 
   <p>
-    <a href="https://github.com/PedroFnseca/esp32-http-client"><img src="https://img.shields.io/github/v/release/PedroFnseca/esp32-http-client?style=flat-square&label=Arduino&logo=arduino&color=00796b" alt="Arduino Library" /></a>
-    <a href="https://github.com/PedroFnseca/esp32-http-client"><img src="https://img.shields.io/github/v/release/PedroFnseca/esp32-http-client?style=flat-square&label=PlatformIO&logo=platformio&color=00796b" alt="PlatformIO Registry" /></a>
+    <a href="https://www.arduinolibraries.info/libraries/esp32-http-client"><img src="https://img.shields.io/github/v/release/PedroFnseca/esp32-http-client?style=flat-square&label=Arduino&logo=arduino&color=00796b" alt="Arduino Library" /></a>
+    <a href="https://registry.platformio.org/libraries/pedrofnseca/ESP32-HTTP-Client"><img src="https://img.shields.io/github/v/release/PedroFnseca/esp32-http-client?style=flat-square&label=PlatformIO&logo=platformio&color=00796b" alt="PlatformIO Registry" /></a>
     <a href="https://github.com/PedroFnseca/esp32-http-client"><img src="https://img.shields.io/github/languages/top/PedroFnseca/esp32-http-client?style=flat-square&color=00796b" alt="Primary language" /></a>
-    <a href="https://github.com/PedroFnseca/esp32-http-client"><img src="https://img.shields.io/badge/Coverage-97.2%25-brightgreen00796b?style=flat-square" alt="Coverage: 97.76%" /></a>
+    <a href="https://github.com/PedroFnseca/esp32-http-client"><img src="https://img.shields.io/badge/Coverage-97.2%25-brightgreen?style=flat-square" alt="Coverage: 97.2%" /></a>
     <a href="https://github.com/PedroFnseca/esp32-http-client"><img src="https://img.shields.io/endpoint?url=https://esp32-http-stats.esp32httpclient.com/downloads&style=flat-square" alt="Downloads" /></a>
     <a href="https://hits.sh/github.com/PedroFnseca/esp32-http-client/"><img src="https://hits.sh/github.com/PedroFnseca/esp32-http-client.svg?view=today-total" alt="Repository visits" /></a>
   </p>
 
   <p>
     <a href="https://esp32httpclient.com/">Documentation</a> •
-    <a href="https://esp32httpclient.com/getting-started/quickstart">Quick Start</a> •
-    <a href="https://esp32httpclient.com/api/esp32httpclient/">API Reference</a> •
-    <a href="https://esp32httpclient.com/related-libraries/">Related Libraries</a> •
-    <a href="#examples">Examples</a> •
-    <a href="#support">Support</a>
+    <a href="https://esp32httpclient.com/getting-started/quickstart/">Quick Start</a> •
+    <a href="https://esp32httpclient.com/guides/esp32-json-parse/">JSON Parse</a> •
+    <a href="https://esp32httpclient.com/guides/esp32-post-json/">POST JSON</a> •
+    <a href="https://esp32httpclient.com/guides/esp32-https-request/">HTTPS & TLS</a> •
+    <a href="https://esp32httpclient.com/guides/esp32-rest-api-client/">REST & JWT</a> •
+    <a href="https://esp32httpclient.com/ai-integrations/">AI & MCP</a> •
+    <a href="https://esp32httpclient.com/guides/esp32-httpclient-vs-arduinojson/">vs ArduinoJson</a> •
+    <a href="https://esp32httpclient.com/api/esp32httpclient/">API Reference</a>
   </p>
 
   <p>
     <a href="https://www.arduinolibraries.info/libraries/esp32-http-client">Arduino Libraries</a> •
-    <a href="https://registry.platformio.org/libraries/pedrofnseca/ESP32-HTTP-Client">Registry PlatformIo</a>
+    <a href="https://registry.platformio.org/libraries/pedrofnseca/ESP32-HTTP-Client">PlatformIO Registry</a>
   </p>
 
   <p>
