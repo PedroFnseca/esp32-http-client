@@ -1,0 +1,4778 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación completa de la API para la clase ESP32HTTPClient: constructor, métodos HTTP, headers persistentes, autenticación, TLS y timeouts.">
+      
+      
+        <meta name="author" content="Pedro Fonseca">
+      
+      
+        <link rel="canonical" href="https://esp32httpclient.com/es/api/esp32httpclient/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../restrequest/">
+      
+      
+        
+        
+          
+            
+          
+          <link rel="alternate" href="https://esp32httpclient.com/api/esp32httpclient/" hreflang="en">
+          
+          <link rel="alternate" href="https://esp32httpclient.com/api/esp32httpclient/" hreflang="x-default">
+          
+        
+          
+            
+          
+          <link rel="alternate" href="https://esp32httpclient.com/pt/api/esp32httpclient/" hreflang="pt">
+          
+        
+          
+            
+          
+          <link rel="alternate" href="https://esp32httpclient.com/es/api/esp32httpclient/" hreflang="es">
+          
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material">
+
+    
+  
+    <title>Referencia ESP32HTTPClient: Métodos y Firmas C++</title>
+  
+
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">
+function __md_analytics(){
+  function e(){dataLayer.push(arguments)}
+  window.dataLayer=window.dataLayer||[];
+  e("js",new Date);
+  e("config","G-TFXJLYGKZM");
+  document.addEventListener("DOMContentLoaded", function(){
+    if (document.forms.search && document.forms.search.query) {
+      document.forms.search.query.addEventListener("blur", function(){
+        if (this.value) e("event", "search", {search_term: this.value});
+      }, {passive: true});
+    }
+    if (typeof location$ !== "undefined") {
+      location$.subscribe(function(t){
+        e("config", "G-TFXJLYGKZM", {page_path: t.pathname});
+      });
+    }
+  });
+  function loadGtag(){
+    var t = document.createElement("script");
+    t.async = true;
+    t.src = "https://www.googletagmanager.com/gtag/js?id=G-TFXJLYGKZM";
+    var el = document.getElementById("__analytics");
+    if (el) el.insertAdjacentElement("afterEnd", t);
+  }
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(loadGtag, {timeout: 2000});
+  } else {
+    setTimeout(loadGtag, 1000);
+  }
+}
+</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="preconnect" href="https://www.clarity.ms" crossorigin>
+  <link rel="preconnect" href="https://c.bing.com" crossorigin>
+
+  <!-- Instant Preference Optimizer (Theme & Language Auto-Detection, 0ms latency) -->
+  <script>
+    (function() {
+      try {
+        var pathname = window.location.pathname || "/";
+        var currentLangMatch = pathname.match(/^\/(pt|es)(\/.*|$)/);
+        var currentLang = currentLangMatch ? currentLangMatch[1] : "en";
+        var cleanPath = currentLangMatch ? (currentLangMatch[2] || "/") : pathname;
+        if (!cleanPath.startsWith("/")) {
+          cleanPath = "/" + cleanPath;
+        }
+        var storedLang = localStorage.getItem("user_lang_preference");
+        var hasChecked = sessionStorage.getItem("user_lang_checked");
+
+        if (!hasChecked) {
+          sessionStorage.setItem("user_lang_checked", "1");
+          var targetLang = storedLang;
+          if (!targetLang) {
+            var browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+            if (/^pt\b/i.test(browserLang)) {
+              targetLang = "pt";
+            } else if (/^es\b/i.test(browserLang)) {
+              targetLang = "es";
+            } else {
+              targetLang = "en";
+            }
+          }
+
+          if (targetLang === "pt" && currentLang !== "pt") {
+            window.location.replace("/pt" + cleanPath + window.location.search + window.location.hash);
+            return;
+          } else if (targetLang === "es" && currentLang !== "es") {
+            window.location.replace("/es" + cleanPath + window.location.search + window.location.hash);
+            return;
+          } else if (targetLang === "en" && currentLang !== "en" && storedLang === "en") {
+            window.location.replace(cleanPath.replace(/\/\//g, "/") + window.location.search + window.location.hash);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        var storedTheme = localStorage.getItem("user_theme_preference");
+        if (!storedTheme && typeof __md_get === "function") {
+          var palette = __md_get("__palette");
+          if (palette && palette.color && palette.color.scheme) {
+            storedTheme = palette.color.scheme;
+          }
+        }
+
+        if (!storedTheme) {
+          var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          var scheme = prefersLight ? "default" : "slate";
+          if (typeof __md_set === "function") {
+            __md_set("__palette", {
+              index: prefersLight ? 1 : 0,
+              color: { scheme: scheme, primary: "teal", accent: "orange" }
+            });
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "y7g1nf28ey");
+  </script>
+
+  <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms.txt" title="LLMs Context">
+  <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms-full.txt" title="Full LLMs Context">
+
+  <meta name="keywords" content="clase ESP32HTTPClient, constructor ESP32HTTPClient, referencia librería HTTP ESP32 C++, métodos ESP32 HTTP client">
+  <meta name="author" content="Pedro Fonseca">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ESP32-HTTP-Client Documentation">
+  <meta property="og:url" content="https://esp32httpclient.com/es/api/esp32httpclient/">
+  <meta property="og:title" content="Referencia ESP32HTTPClient: Métodos y Firmas C++">
+  <meta property="og:description" content="Documentación completa de la API para la clase ESP32HTTPClient: constructor, métodos HTTP, headers persistentes, autenticación, TLS y timeouts.">
+  <meta property="og:image" content="https://esp32httpclient.com/assets/preview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Referencia ESP32HTTPClient: Métodos y Firmas C++">
+  <meta name="twitter:description" content="Documentación completa de la API para la clase ESP32HTTPClient: constructor, métodos HTTP, headers persistentes, autenticación, TLS y timeouts.">
+  <meta name="twitter:image" content="https://esp32httpclient.com/assets/preview.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ESP32-HTTP-Client",
+    "operatingSystem": "ESP32, ESP-IDF, FreeRTOS, Arduino",
+    "applicationCategory": "DeveloperApplication",
+    "programmingLanguage": "C++",
+    "description": "A lightweight, low-allocation, high-performance HTTP client library for ESP32.",
+    "url": "https://esp32httpclient.com/",
+    "codeRepository": "https://github.com/PedroFnseca/esp32-http-client",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Pedro Fonseca",
+      "url": "https://github.com/PedroFnseca"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Referencia ESP32HTTPClient: M\u00e9todos y Firmas C++",
+    "description": "Documentaci\u00f3n completa de la API para la clase ESP32HTTPClient: constructor, m\u00e9todos HTTP, headers persistentes, autenticaci\u00f3n, TLS y timeouts.",
+    "url": "https://esp32httpclient.com/es/api/esp32httpclient/",
+    "author": {
+      "@type": "Person",
+      "name": "Pedro Fonseca",
+      "url": "https://github.com/PedroFnseca"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ESP32-HTTP-Client",
+      "url": "https://esp32httpclient.com/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ESP32-HTTP-Client Documentation",
+    "url": "https://esp32httpclient.com/"
+  }
+  </script>
+
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Referencia ESP32HTTPClient: Métodos y Firmas C++ - ESP32-HTTP-Client" />
+<meta property="og:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
+<meta property="og:image" content="https://esp32httpclient.com/assets/images/social/es/api/esp32httpclient.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://esp32httpclient.com/es/api/esp32httpclient/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Referencia ESP32HTTPClient: Métodos y Firmas C++ - ESP32-HTTP-Client" />
+<meta property="twitter:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
+<meta property="twitter:image" content="https://esp32httpclient.com/assets/images/social/es/api/esp32httpclient.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#esp32httpclient" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../" title="ESP32-HTTP-Client" class="md-header__button md-logo" aria-label="ESP32-HTTP-Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ESP32-HTTP-Client
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Referencia ESP32HTTPClient: Métodos y Firmas C++
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleccionar idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../api/esp32httpclient/" hreflang="en" class="md-select__link">
+              🇺🇸 English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../pt/api/esp32httpclient/" hreflang="pt" class="md-select__link">
+              🇧🇷 Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="es" class="md-select__link">
+              🇪🇸 Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Búsqueda">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/PedroFnseca/esp32-http-client" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PedroFnseca/esp32-http-client
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="ESP32-HTTP-Client" class="md-nav__button md-logo" aria-label="ESP32-HTTP-Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
+
+    </a>
+    ESP32-HTTP-Client
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/PedroFnseca/esp32-http-client" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PedroFnseca/esp32-http-client
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros Pasos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeros Pasos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio Rápido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guía
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/initialization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/requests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enviando Peticiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/responses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leyendo Respuestas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso Avanzado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guías Prácticas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guías Prácticas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-json-parse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial de JSON Parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-post-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POST JSON y Sensores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-https-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS y Certificados TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-rest-api-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API REST y Auth JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-http-timeout-callback-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errores de Timeout y Callback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-httpclient-vs-arduinojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vs HTTPClient + ArduinoJson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ejemplos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/crud-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operaciones CRUD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/struct-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapeo Struct <-> JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/url-parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parámetros de URL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/auth-helpers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autenticación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/callbacks-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Callbacks y Errores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/nested-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON Anidado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/array-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arrays JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/raw-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON Sin Procesar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/unix-timestamp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timestamp Unix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/port-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Puerto Personalizado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/soap-requests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servicios Web SOAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/soap-faults/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manejo de SOAP Faults
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/graphql-queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultas GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/graphql-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/graphql-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manejo de Errores GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/graphql-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming y @defer GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/jsonrpc-requests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servicios Web JSON-RPC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referencia de la API
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Referencia de la API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESP32HTTPClient
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESP32HTTPClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constructor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#esp32httpclientbaseurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ESP32HTTPClient(baseUrl)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esp32httpclientbaseurl-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ESP32HTTPClient(baseUrl, port)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metodos-de-peticion-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos de Petición HTTP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Métodos de Petición HTTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        post(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#putpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        put(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updatepath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        update(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#patchpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        patch(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        del(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#soappath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        soap(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphqlpath-graphqlpostpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graphql(path) / graphqlPost(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphqlgetpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graphqlGet(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jsonrpcpath-jsonrpcpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        jsonRpc(path) / jsonrpc(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metodos-de-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos de Configuración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Métodos de Configuración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setheadername-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setHeader(name, value)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bearertoken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bearer(token)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#basicuser-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        basic(user, password)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apikeyname-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        apiKey(name, key)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cookiename-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cookie(name, value)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setbaseurlbaseurl-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setBaseUrl(baseUrl, port)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seturlbaseurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setUrl(baseUrl)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setportport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setPort(port)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getbaseurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getBaseUrl()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getPort()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setfollowredirectsfollow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setFollowRedirects(follow)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setredirectlimitlimit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setRedirectLimit(limit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getredirectlimit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getRedirectLimit()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settimeouttimeoutms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setTimeout(timeoutMs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gettimeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getTimeout()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setmaxretrymaxretry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setMaxRetry(maxRetry)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getmaxretry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getMaxRetry()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setcontenttypecontenttype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setContentType(contentType)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracion-tls-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración TLS / HTTPS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuración TLS / HTTPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setcacertrootca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setCACert(rootCA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setcacertbundlebundle-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setCACertBundle(bundle, size)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setclientcertcert-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setClientCert(cert, key)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setinsecure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setInsecure()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirevalidatedtlsrequire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        requireValidatedTls(require)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#isvalidatedtlsrequired" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        isValidatedTlsRequired()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hasvalidatedtlsconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hasValidatedTlsConfig()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        end()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gettlserror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getTlsError()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gettlserrormessage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getTlsErrorMessage()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gettlserrorhint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getTlsErrorHint()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tlserrortohinttlserror-currentepoch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tlsErrorToHint(tlsError, currentEpoch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspeccion-de-respuesta-y-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspección de Respuesta y Errores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inspección de Respuesta y Errores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getstatuscode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getStatusCode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issuccess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        isSuccess()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#haserror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hasError()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#geterrormessage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getErrorMessage()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#errortostringcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        errorToString(code)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serializacion-y-deserializacion-de-structs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serialización y Deserialización de Structs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Serialización y Deserialización de Structs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tojsonstruct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        toJson(struct)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fromjsonjson-struct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fromJson(json, struct)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Callbacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onsuccesscallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        onSuccess(callback)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onerrorcallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        onError(callback)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onresponsecb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        onResponse(cb)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onobservabilitycb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        onObservability(cb)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gestion-de-conexiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestión de Conexiones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gestión de Conexiones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#end_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        end()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codigos-de-error-y-codigos-de-estado-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Códigos de Error y Códigos de Estado HTTP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Códigos de Error y Códigos de Estado HTTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comportamiento-generico-de-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comportamiento Genérico de Fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../restrequest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RestRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../soaprequest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SoapRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graphqlrequest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GraphQLRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jsonrpcrequest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JsonRpcRequest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practical-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplos Prácticos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai-integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integraciones de IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../related-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliotecas Relacionadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preguntas Frecuentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Política de Privacidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contacto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/PedroFnseca/esp32-http-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repositorio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/PedroFnseca/esp32-http-client/releases" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lanzamientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constructor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#esp32httpclientbaseurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ESP32HTTPClient(baseUrl)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esp32httpclientbaseurl-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ESP32HTTPClient(baseUrl, port)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metodos-de-peticion-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos de Petición HTTP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Métodos de Petición HTTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        post(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#putpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        put(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updatepath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        update(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#patchpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        patch(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        del(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#soappath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        soap(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphqlpath-graphqlpostpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graphql(path) / graphqlPost(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphqlgetpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graphqlGet(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jsonrpcpath-jsonrpcpath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        jsonRpc(path) / jsonrpc(path)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metodos-de-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos de Configuración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Métodos de Configuración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setheadername-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setHeader(name, value)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bearertoken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bearer(token)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#basicuser-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        basic(user, password)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apikeyname-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        apiKey(name, key)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cookiename-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cookie(name, value)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setbaseurlbaseurl-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setBaseUrl(baseUrl, port)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seturlbaseurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setUrl(baseUrl)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setportport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setPort(port)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getbaseurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getBaseUrl()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getPort()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setfollowredirectsfollow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setFollowRedirects(follow)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setredirectlimitlimit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setRedirectLimit(limit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getredirectlimit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getRedirectLimit()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settimeouttimeoutms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setTimeout(timeoutMs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gettimeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getTimeout()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setmaxretrymaxretry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setMaxRetry(maxRetry)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getmaxretry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getMaxRetry()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setcontenttypecontenttype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setContentType(contentType)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracion-tls-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración TLS / HTTPS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuración TLS / HTTPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setcacertrootca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setCACert(rootCA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setcacertbundlebundle-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setCACertBundle(bundle, size)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setclientcertcert-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setClientCert(cert, key)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setinsecure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setInsecure()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirevalidatedtlsrequire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        requireValidatedTls(require)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#isvalidatedtlsrequired" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        isValidatedTlsRequired()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hasvalidatedtlsconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hasValidatedTlsConfig()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        end()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gettlserror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getTlsError()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gettlserrormessage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getTlsErrorMessage()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gettlserrorhint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getTlsErrorHint()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tlserrortohinttlserror-currentepoch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tlsErrorToHint(tlsError, currentEpoch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspeccion-de-respuesta-y-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspección de Respuesta y Errores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inspección de Respuesta y Errores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getstatuscode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getStatusCode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issuccess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        isSuccess()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#haserror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hasError()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#geterrormessage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getErrorMessage()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#errortostringcode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        errorToString(code)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serializacion-y-deserializacion-de-structs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serialización y Deserialización de Structs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Serialización y Deserialización de Structs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tojsonstruct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        toJson(struct)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fromjsonjson-struct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fromJson(json, struct)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Callbacks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Callbacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onsuccesscallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        onSuccess(callback)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onerrorcallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        onError(callback)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onresponsecb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        onResponse(cb)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onobservabilitycb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        onObservability(cb)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gestion-de-conexiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestión de Conexiones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gestión de Conexiones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#end_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        end()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codigos-de-error-y-codigos-de-estado-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Códigos de Error y Códigos de Estado HTTP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Códigos de Error y Códigos de Estado HTTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comportamiento-generico-de-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comportamiento Genérico de Fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">api</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">class</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">client</span>
+      
+    
+  </nav>
+
+
+  
+    <a href="https://github.com/PedroFnseca/esp32-http-client/edit/main/docs/api/esp32httpclient.es.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="esp32httpclient">ESP32HTTPClient<a class="headerlink" href="#esp32httpclient" title="Permanent link">&para;</a></h1>
+<p>El punto de entrada principal de la librería. Crea una instancia por cada URL base de servidor y reutilízala en todas tus peticiones.</p>
+<p><strong>Header:</strong> <code>#include "ESP32HTTPClient.h"</code></p>
+<hr />
+<h2 id="constructor">Constructor<a class="headerlink" href="#constructor" title="Permanent link">&para;</a></h2>
+<h3 id="esp32httpclientbaseurl"><code>ESP32HTTPClient(baseUrl)</code><a class="headerlink" href="#esp32httpclientbaseurl" title="Permanent link">&para;</a></h3>
+<p>Crea un cliente con selección automática de puerto (80 para HTTP, 443 para HTTPS).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">ESP32HTTPClient</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">baseUrl</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Parámetros:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>baseUrl</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">La URL base incluyendo el protocolo (p. ej., <code>"https://api.example.com"</code>). No incluyas barra diagonal al final.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">client</span><span class="p">(</span><span class="s">"https://api.example.com"</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="esp32httpclientbaseurl-port"><code>ESP32HTTPClient(baseUrl, port)</code><a class="headerlink" href="#esp32httpclientbaseurl-port" title="Permanent link">&para;</a></h3>
+<p>Crea un cliente apuntando a un puerto específico.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ESP32HTTPClient</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Parámetros:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>baseUrl</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">La URL base incluyendo el protocolo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>port</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">El puerto TCP destino (p. ej., <code>8080</code>, <code>443</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">client</span><span class="p">(</span><span class="s">"http://192.168.1.100"</span><span class="p">,</span><span class="w"> </span><span class="mi">8080</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h2 id="metodos-de-peticion-http">Métodos de Petición HTTP<a class="headerlink" href="#metodos-de-peticion-http" title="Permanent link">&para;</a></h2>
+<p>Cada método devuelve un <a href="../restrequest/"><code>RestRequest</code></a> que se puede encadenar con <code>.query()</code>, <code>.body()</code> y <code>.getBody()</code>. La petición HTTP se envía cuando el objeto <code>RestRequest</code> sale de alcance o al añadir el primer <code>.getBody()</code>.</p>
+<hr />
+<h3 id="getpath"><code>get(path)</code><a class="headerlink" href="#getpath" title="Permanent link">&para;</a></h3>
+<p>Envía una petición <code>GET</code> a <code>baseUrl + path</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">RestRequest</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">client</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"/todos/1"</span><span class="p">).</span><span class="n">getBody</span><span class="p">(</span><span class="s">"title"</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">title</span><span class="p">));</span>
+</code></pre></div></p>
+<hr />
+<h3 id="postpath"><code>post(path)</code><a class="headerlink" href="#postpath" title="Permanent link">&para;</a></h3>
+<p>Envía una petición <code>POST</code> a <code>baseUrl + path</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">RestRequest</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">client</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/users"</span><span class="p">).</span><span class="n">body</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span><span class="w"> </span><span class="s">"Pedro"</span><span class="p">).</span><span class="n">body</span><span class="p">(</span><span class="s">"age"</span><span class="p">,</span><span class="w"> </span><span class="mi">21</span><span class="p">).</span><span class="n">getBody</span><span class="p">(</span><span class="s">"id"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">newId</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="putpath"><code>put(path)</code><a class="headerlink" href="#putpath" title="Permanent link">&para;</a></h3>
+<p>Envía una petición <code>PUT</code> a <code>baseUrl + path</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">RestRequest</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">client</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="s">"/posts/1"</span><span class="p">).</span><span class="n">body</span><span class="p">(</span><span class="s">"title"</span><span class="p">,</span><span class="w"> </span><span class="s">"new title"</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="updatepath"><code>update(path)</code><a class="headerlink" href="#updatepath" title="Permanent link">&para;</a></h3>
+<p>Alias semántico de <code>put()</code>. Envía una petición <code>HTTP PUT</code> idéntica.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">RestRequest</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">client</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="s">"/lights/1"</span><span class="p">).</span><span class="n">body</span><span class="p">(</span><span class="s">"state"</span><span class="p">,</span><span class="w"> </span><span class="s">"OFF"</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="patchpath"><code>patch(path)</code><a class="headerlink" href="#patchpath" title="Permanent link">&para;</a></h3>
+<p>Envía una petición <code>PATCH</code> a <code>baseUrl + path</code> para actualizaciones parciales.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">RestRequest</span><span class="w"> </span><span class="nf">patch</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">client</span><span class="p">.</span><span class="n">patch</span><span class="p">(</span><span class="s">"/config"</span><span class="p">).</span><span class="n">body</span><span class="p">(</span><span class="s">"timeout"</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="delpath"><code>del(path)</code><a class="headerlink" href="#delpath" title="Permanent link">&para;</a></h3>
+<p>Envía una petición <code>DELETE</code> a <code>baseUrl + path</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">RestRequest</span><span class="w"> </span><span class="nf">del</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">client</span><span class="p">.</span><span class="n">del</span><span class="p">(</span><span class="s">"/users/15"</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="soappath"><code>soap(path)</code><a class="headerlink" href="#soappath" title="Permanent link">&para;</a></h3>
+<p>Inicia una petición SOAP dirigida a <code>baseUrl + path</code> y devuelve un builder <a href="../soaprequest/"><code>SoapRequest</code></a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">SoapRequest</span><span class="w"> </span><span class="n">soap</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">client</span><span class="p">.</span><span class="n">soap</span><span class="p">(</span><span class="s">"/ws"</span><span class="p">)</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">      </span><span class="p">.</span><span class="n">soapAction</span><span class="p">(</span><span class="s">"http://example.org/GetPrice"</span><span class="p">)</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">      </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"&lt;m:GetPrice xmlns:m=</span><span class="se">\"</span><span class="s">http://example.org</span><span class="se">\"</span><span class="s">&gt;&lt;m:Item&gt;Widget&lt;/m:Item&gt;&lt;/m:GetPrice&gt;"</span><span class="p">)</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">      </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"Price"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">price</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="graphqlpath-graphqlpostpath"><code>graphql(path)</code> / <code>graphqlPost(path)</code><a class="headerlink" href="#graphqlpath-graphqlpostpath" title="Permanent link">&para;</a></h3>
+<p>Inicia una petición GraphQL dirigida a <code>baseUrl + path</code> (<code>POST</code> por defecto) y devuelve un builder <a href="../graphqlrequest/"><code>GraphQLRequest</code></a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">GraphQLRequest</span><span class="w"> </span><span class="n">graphql</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/graphql"</span><span class="p">);</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">GraphQLRequest</span><span class="w"> </span><span class="n">graphqlPost</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/graphql"</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">client</span><span class="p">.</span><span class="n">graphql</span><span class="p">(</span><span class="s">"/graphql"</span><span class="p">)</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">      </span><span class="p">.</span><span class="n">query</span><span class="p">(</span><span class="s">"query { user { id name } }"</span><span class="p">)</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">      </span><span class="p">.</span><span class="n">getData</span><span class="p">(</span><span class="s">"user.name"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">name</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="graphqlgetpath"><code>graphqlGet(path)</code><a class="headerlink" href="#graphqlgetpath" title="Permanent link">&para;</a></h3>
+<p>Inicia una query de GraphQL dirigida a <code>baseUrl + path</code> mediante HTTP GET, formateando la query y las variables como parámetros de la URL.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">GraphQLRequest</span><span class="w"> </span><span class="n">graphqlGet</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/graphql"</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">client</span><span class="p">.</span><span class="n">graphqlGet</span><span class="p">(</span><span class="s">"/graphql"</span><span class="p">)</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">      </span><span class="p">.</span><span class="n">query</span><span class="p">(</span><span class="s">"{ systemStatus }"</span><span class="p">)</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">      </span><span class="p">.</span><span class="n">getData</span><span class="p">(</span><span class="s">"systemStatus"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="jsonrpcpath-jsonrpcpath"><code>jsonRpc(path)</code> / <code>jsonrpc(path)</code><a class="headerlink" href="#jsonrpcpath-jsonrpcpath" title="Permanent link">&para;</a></h3>
+<p>Inicia una petición JSON-RPC 2.0 dirigida a <code>baseUrl + path</code> y devuelve un builder <a href="../jsonrpcrequest/"><code>JsonRpcRequest</code></a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">JsonRpcRequest</span><span class="w"> </span><span class="n">jsonRpc</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">JsonRpcRequest</span><span class="w"> </span><span class="n">jsonrpc</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">client</span><span class="p">.</span><span class="n">jsonRpc</span><span class="p">(</span><span class="s">"/rpc"</span><span class="p">)</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">      </span><span class="p">.</span><span class="n">method</span><span class="p">(</span><span class="s">"add"</span><span class="p">)</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">      </span><span class="p">.</span><span class="n">param</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">      </span><span class="p">.</span><span class="n">param</span><span class="p">(</span><span class="mi">27</span><span class="p">)</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">      </span><span class="p">.</span><span class="n">id</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">      </span><span class="p">.</span><span class="n">getResult</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sum</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h2 id="metodos-de-configuracion">Métodos de Configuración<a class="headerlink" href="#metodos-de-configuracion" title="Permanent link">&para;</a></h2>
+<hr />
+<h3 id="setheadername-value"><code>setHeader(name, value)</code><a class="headerlink" href="#setheadername-value" title="Permanent link">&para;</a></h3>
+<p>Registra un header HTTP personalizado que se envía en <strong>todas las peticiones posteriores</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setHeader</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;">Hasta 63 caracteres</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>value</code></td>
+<td style="text-align: left;">Hasta 255 caracteres</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">client</span><span class="p">.</span><span class="n">setHeader</span><span class="p">(</span><span class="s">"Authorization"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bearer my-token"</span><span class="p">);</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">client</span><span class="p">.</span><span class="n">setHeader</span><span class="p">(</span><span class="s">"X-Device-ID"</span><span class="p">,</span><span class="w">   </span><span class="s">"ESP32-001"</span><span class="p">);</span>
+</code></pre></div></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Los headers persisten durante toda la vida útil de la instancia del cliente. Vuelve a llamar a <code>setHeader()</code> con el mismo nombre para sobrescribirlo.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Leer headers de respuesta</p>
+<p><code>setHeader()</code> define los headers que se envían en la <strong>petición</strong>. Para leer los headers que devuelve el servidor en la <strong>respuesta</strong>, usa <a href="../restrequest/#extracting-response-headers">RestRequest::getHeader</a>.</p>
+</div>
+<hr />
+<h3 id="bearertoken"><code>bearer(token)</code><a class="headerlink" href="#bearertoken" title="Permanent link">&para;</a></h3>
+<p>Define el header <code>Authorization: Bearer &lt;token&gt;</code> que se envía en <strong>todas las peticiones posteriores</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">bearer</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">token</span><span class="p">);</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">La cadena del token Bearer / JWT.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">client</span><span class="p">.</span><span class="n">bearer</span><span class="p">(</span><span class="s">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="basicuser-password"><code>basic(user, password)</code><a class="headerlink" href="#basicuser-password" title="Permanent link">&para;</a></h3>
+<p>Codifica las credenciales en Base64 y define el header <code>Authorization: Basic &lt;base64&gt;</code> que se envía en <strong>todas las peticiones posteriores</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">basic</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>user</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">Nombre de usuario.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>password</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">Contraseña.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">client</span><span class="p">.</span><span class="n">basic</span><span class="p">(</span><span class="s">"admin"</span><span class="p">,</span><span class="w"> </span><span class="s">"secret123"</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="apikeyname-key"><code>apiKey(name, key)</code><a class="headerlink" href="#apikeyname-key" title="Permanent link">&para;</a></h3>
+<p>Define un header de API key (p. ej., <code>X-API-Key</code>) que se envía en <strong>todas las peticiones posteriores</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">apiKey</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">Nombre del header (p. ej., <code>"X-API-Key"</code> o <code>"x-api-key"</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">Cadena de la API key.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">client</span><span class="p">.</span><span class="n">apiKey</span><span class="p">(</span><span class="s">"x-api-key"</span><span class="p">,</span><span class="w"> </span><span class="s">"my-secret-api-key"</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="cookiename-value"><code>cookie(name, value)</code><a class="headerlink" href="#cookiename-value" title="Permanent link">&para;</a></h3>
+<p>Añade o crea un header <code>Cookie</code> en el cliente. Devuelve una referencia a <code>ESP32HTTPClient</code>, permitiéndote encadenar <code>.get()</code>, <code>.post()</code> o incluso otras llamadas a <code>.cookie()</code> directamente en el cliente.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">ESP32HTTPClient</span><span class="o">&amp;</span><span class="w"> </span><span class="nf">cookie</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Parámetros:</strong>
+*   <code>name</code>: El nombre de la cookie (p. ej., <code>"session_id"</code>).
+*   <code>value</code>: El valor de la cookie (p. ej., <code>"abc1234"</code>).</p>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">client</span><span class="p">.</span><span class="n">cookie</span><span class="p">(</span><span class="s">"session_id"</span><span class="p">,</span><span class="w"> </span><span class="s">"abc1234"</span><span class="p">)</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">      </span><span class="p">.</span><span class="n">cookie</span><span class="p">(</span><span class="s">"device_id"</span><span class="p">,</span><span class="w"> </span><span class="s">"esp32-01"</span><span class="p">)</span>
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">      </span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"/profile"</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="setbaseurlbaseurl-port"><code>setBaseUrl(baseUrl, port)</code><a class="headerlink" href="#setbaseurlbaseurl-port" title="Permanent link">&para;</a></h3>
+<p>Cambia la URL base y el puerto destino en tiempo de ejecución para las peticiones posteriores.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setBaseUrl</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">client</span><span class="p">.</span><span class="n">setBaseUrl</span><span class="p">(</span><span class="s">"https://api.v2.example.com"</span><span class="p">,</span><span class="w"> </span><span class="mi">443</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="seturlbaseurl"><code>setUrl(baseUrl)</code><a class="headerlink" href="#seturlbaseurl" title="Permanent link">&para;</a></h3>
+<p>Alias de conveniencia para actualizar únicamente la URL base en tiempo de ejecución.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setUrl</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">baseUrl</span><span class="p">);</span>
+</code></pre></div>
+<hr />
+<h3 id="setportport"><code>setPort(port)</code><a class="headerlink" href="#setportport" title="Permanent link">&para;</a></h3>
+<p>Actualiza el puerto TCP destino en tiempo de ejecución.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setPort</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="p">);</span>
+</code></pre></div>
+<hr />
+<h3 id="getbaseurl"><code>getBaseUrl()</code><a class="headerlink" href="#getbaseurl" title="Permanent link">&para;</a></h3>
+<p>Devuelve la cadena de la URL base actual.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">getBaseUrl</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="getport"><code>getPort()</code><a class="headerlink" href="#getport" title="Permanent link">&para;</a></h3>
+<p>Devuelve el puerto TCP destino actual (o <code>0</code> si es el predeterminado).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">getPort</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="setfollowredirectsfollow"><code>setFollowRedirects(follow)</code><a class="headerlink" href="#setfollowredirectsfollow" title="Permanent link">&para;</a></h3>
+<p>Configura si se siguen las redirecciones HTTP. Las redirecciones están deshabilitadas por defecto.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setFollowRedirects</span><span class="p">(</span><span class="n">followRedirects_t</span><span class="w"> </span><span class="n">follow</span><span class="p">);</span>
+</code></pre></div>
+<p>Los modos soportados son:</p>
+<ul>
+<li><code>HTTPC_DISABLE_FOLLOW_REDIRECTS</code>: no seguir redirecciones.</li>
+<li><code>HTTPC_STRICT_FOLLOW_REDIRECTS</code>: seguir redirecciones solo para peticiones <code>GET</code> y <code>HEAD</code>, usando el mismo método.</li>
+<li><code>HTTPC_FORCE_FOLLOW_REDIRECTS</code>: seguir redirecciones para cualquier método HTTP, preservando el método, el body de la petición y los headers.</li>
+</ul>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">client</span><span class="p">.</span><span class="n">setFollowRedirects</span><span class="p">(</span><span class="n">HTTPC_STRICT_FOLLOW_REDIRECTS</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="setredirectlimitlimit"><code>setRedirectLimit(limit)</code><a class="headerlink" href="#setredirectlimitlimit" title="Permanent link">&para;</a></h3>
+<p>Define el número máximo de redirecciones a seguir por petición. El valor predeterminado es <code>10</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setRedirectLimit</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">limit</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">client</span><span class="p">.</span><span class="n">setRedirectLimit</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="getredirectlimit"><code>getRedirectLimit()</code><a class="headerlink" href="#getredirectlimit" title="Permanent link">&para;</a></h3>
+<p>Devuelve el número máximo de redirecciones configurado.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="kt">uint16_t</span><span class="w"> </span><span class="nf">getRedirectLimit</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="settimeouttimeoutms"><code>setTimeout(timeoutMs)</code><a class="headerlink" href="#settimeouttimeoutms" title="Permanent link">&para;</a></h3>
+<p>Configura el timeout de red predeterminado en milisegundos para todas las peticiones realizadas por este cliente. El valor predeterminado es <code>60000</code> ms (1 minuto).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setTimeout</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">timeoutMs</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="n">client</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">10000</span><span class="p">);</span><span class="w"> </span><span class="c1">// 10 segundos</span>
+</code></pre></div></p>
+<hr />
+<h3 id="gettimeout"><code>getTimeout()</code><a class="headerlink" href="#gettimeout" title="Permanent link">&para;</a></h3>
+<p>Devuelve el timeout predeterminado configurado en milisegundos.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="kt">uint16_t</span><span class="w"> </span><span class="nf">getTimeout</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="setmaxretrymaxretry"><code>setMaxRetry(maxRetry)</code><a class="headerlink" href="#setmaxretrymaxretry" title="Permanent link">&para;</a></h3>
+<p>Configura el número máximo predeterminado de reintentos automáticos ante fallos de red. El valor predeterminado es <code>1</code> reintento.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setMaxRetry</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">maxRetry</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="n">client</span><span class="p">.</span><span class="n">setMaxRetry</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span><span class="w"> </span><span class="c1">// Hasta 3 reintentos</span>
+</code></pre></div></p>
+<hr />
+<h3 id="getmaxretry"><code>getMaxRetry()</code><a class="headerlink" href="#getmaxretry" title="Permanent link">&para;</a></h3>
+<p>Devuelve el número máximo predeterminado de reintentos configurado.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">getMaxRetry</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="setcontenttypecontenttype"><code>setContentType(contentType)</code><a class="headerlink" href="#setcontenttypecontenttype" title="Permanent link">&para;</a></h3>
+<p>Sobrescribe el header <code>Content-Type</code> utilizado para el body de las peticiones. Por defecto es <code>application/json</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setContentType</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">contentType</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="n">client</span><span class="p">.</span><span class="n">setContentType</span><span class="p">(</span><span class="s">"application/x-www-form-urlencoded"</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h2 id="configuracion-tls-https">Configuración TLS / HTTPS<a class="headerlink" href="#configuracion-tls-https" title="Permanent link">&para;</a></h2>
+<p>La librería ofrece soporte robusto para TLS/HTTPS basado en el stack mbedTLS subyacente del ESP32 (<code>NetworkClientSecure</code> en core 3.x, <code>WiFiClientSecure</code> en core 2.x).</p>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>Ciclo de vida de los punteros:</strong> Los certificados y llaves se almacenan como <strong>punteros</strong>, no se copian a memoria interna. Los buffers DEBEN permanecer válidos durante toda la vida útil de la instancia <code>ESP32HTTPClient</code> (p. ej., declarados como <code>static const char*</code>, constantes globales o almacenados en PROGMEM).</p>
+<p><strong>Sincronización de hora con NTP:</strong> La validación de certificados TLS verifica el periodo de validez (<code>notBefore</code> y <code>notAfter</code>). Si el reloj del sistema no está sincronizado mediante NTP (arranca en Unix epoch 0, año 1970), la validación del certificado <strong>fallará</strong>. Sincroniza la hora con <code>configTime(0, 0, "pool.ntp.org")</code> después de conectar el WiFi.</p>
+<p><strong>Impacto en memoria:</strong> Las conexiones TLS reservan buffers de mbedTLS (~45 KB de heap) bajo demanda durante el primer handshake. Las peticiones <code>http://</code> en texto plano o los clientes sin configurar no consumen heap de TLS. Llama a <code>client.end()</code> cuando termines para cerrar el socket inmediatamente y liberar los buffers de mbedTLS.</p>
+</blockquote>
+<hr />
+<h3 id="setcacertrootca"><code>setCACert(rootCA)</code><a class="headerlink" href="#setcacertrootca" title="Permanent link">&para;</a></h3>
+<p>Configura un certificado Root CA personalizado en formato PEM para validar la cadena de certificados del servidor.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setCACert</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">rootCA</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Parámetros:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>rootCA</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">Cadena terminada en nulo con el certificado Root CA en formato PEM (<code>"-----BEGIN CERTIFICATE-----\n..."</code>). Se almacena el puntero, no se copia.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">isrg_root_x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"-----BEGIN CERTIFICATE-----</span><span class="se">\n</span><span class="s">...</span><span class="se">\n</span><span class="s">-----END CERTIFICATE-----</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a><span class="n">client</span><span class="p">.</span><span class="n">setCACert</span><span class="p">(</span><span class="n">isrg_root_x1</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="setcacertbundlebundle-size"><code>setCACertBundle(bundle, size)</code><a class="headerlink" href="#setcacertbundlebundle-size" title="Permanent link">&para;</a></h3>
+<p>Configura un bundle de certificados X.509 (formato <code>esp_crt_bundle</code> de ESP-IDF).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setCACertBundle</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">bundle</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Parámetros:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>bundle</code></td>
+<td style="text-align: left;"><code>const uint8_t*</code></td>
+<td style="text-align: left;">Puntero a los datos del bundle de certificados.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>size</code></td>
+<td style="text-align: left;"><code>size_t</code></td>
+<td style="text-align: left;">Tamaño opcional del buffer del bundle en bytes (usado en arduino-esp32 &gt;= 3.0.4).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="setclientcertcert-key"><code>setClientCert(cert, key)</code><a class="headerlink" href="#setclientcertcert-key" title="Permanent link">&para;</a></h3>
+<p>Configura el certificado de cliente y la llave privada para TLS mutuo (mTLS).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setClientCert</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">cert</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Parámetros:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>cert</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">Certificado del cliente en formato PEM. Se almacena por puntero.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">Llave privada del cliente en formato PEM. Se almacena por puntero.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="setinsecure"><code>setInsecure()</code><a class="headerlink" href="#setinsecure" title="Permanent link">&para;</a></h3>
+<p>Deshabilita explícitamente la verificación del certificado y del hostname del servidor, y emite un log de advertencia de seguridad (<code>log_w</code>).</p>
+<blockquote>
+<p>[!WARNING]
+Llamar a <code>setInsecure()</code> deshabilita la autenticación TLS y expone toda la comunicación a ataques Man-in-the-Middle (MITM). Úsalo solo en desarrollo local, pruebas o entornos donde sea imposible validar el certificado. Si <code>requireValidatedTls(true)</code> está activo, las peticiones HTTPS serán rechazadas (<code>-12</code>) incluso si se llamó a <code>setInsecure()</code>.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setInsecure</span><span class="p">();</span>
+</code></pre></div>
+<hr />
+<h3 id="requirevalidatedtlsrequire"><code>requireValidatedTls(require)</code><a class="headerlink" href="#requirevalidatedtlsrequire" title="Permanent link">&para;</a></h3>
+<p>Habilita o deshabilita el <strong>modo TLS fail-closed</strong>. Cuando está activo (<code>true</code>), cualquier petición <code>https://</code> realizada sin un Root CA (<code>setCACert</code>) o bundle de CA (<code>setCACertBundle</code>) configurado, o mientras <code>setInsecure()</code> esté activo, se rechaza de inmediato antes de abrir un socket y establece el código de estado <code>HTTPC_ERROR_TLS_NOT_VALIDATED</code> (<code>-12</code>).</p>
+<p>También puede habilitarse globalmente en tiempo de compilación mediante <code>-DESP32HTTPCLIENT_REQUIRE_VALIDATED_TLS=1</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">requireValidatedTls</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">require</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Parámetros:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>require</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>true</code> (por defecto) para exigir TLS validado en todas las peticiones <code>https://</code>; <code>false</code> para permitir fallback con un log de advertencia.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="n">client</span><span class="p">.</span><span class="n">requireValidatedTls</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+<a id="__codelineno-59-2" name="__codelineno-59-2" href="#__codelineno-59-2"></a><span class="n">client</span><span class="p">.</span><span class="n">setCACert</span><span class="p">(</span><span class="n">root_ca_pem</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="isvalidatedtlsrequired"><code>isValidatedTlsRequired()</code><a class="headerlink" href="#isvalidatedtlsrequired" title="Permanent link">&para;</a></h3>
+<p>Devuelve <code>true</code> si el modo de validación TLS fail-closed está habilitado en esta instancia del cliente.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="kt">bool</span><span class="w"> </span><span class="nf">isValidatedTlsRequired</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="hasvalidatedtlsconfig"><code>hasValidatedTlsConfig()</code><a class="headerlink" href="#hasvalidatedtlsconfig" title="Permanent link">&para;</a></h3>
+<p>Devuelve <code>true</code> si hay un Root CA (<code>setCACert</code>) o un bundle de CA (<code>setCACertBundle</code>) no vacío configurado y <code>setInsecure()</code> no está activo.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="kt">bool</span><span class="w"> </span><span class="nf">hasValidatedTlsConfig</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="end"><code>end()</code><a class="headerlink" href="#end" title="Permanent link">&para;</a></h3>
+<p>Cierra la conexión activa y libera los recursos asociados. En conexiones TLS, esto cierra el socket seguro y libera los buffers internos de mbedTLS (~45 KB). El cliente sigue siendo válido y puede abrir una nueva conexión en la siguiente petición.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">end</span><span class="p">();</span>
+</code></pre></div>
+<hr />
+<h3 id="gettlserror"><code>getTlsError()</code><a class="headerlink" href="#gettlserror" title="Permanent link">&para;</a></h3>
+<p>Devuelve el código de error de mbedTLS subyacente (<code>int</code>) del último handshake TLS o intento de conexión (p. ej., valores negativos como <code>MBEDTLS_ERR_X509_CERT_VERIFY_FAILED</code>). Devuelve <code>0</code> si no ocurrió ningún error TLS.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">getTlsError</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="gettlserrormessage"><code>getTlsErrorMessage()</code><a class="headerlink" href="#gettlserrormessage" title="Permanent link">&para;</a></h3>
+<p>Devuelve una descripción legible del último código de error de mbedTLS, formateada con su representación hexadecimal.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="n">String</span><span class="w"> </span><span class="nf">getTlsErrorMessage</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="gettlserrorhint"><code>getTlsErrorHint()</code><a class="headerlink" href="#gettlserrorhint" title="Permanent link">&para;</a></h3>
+<p>Devuelve una pista de solución de problemas accionable para el último fallo de handshake TLS (o rechazo fail-closed), inspeccionando tanto el código de error de mbedTLS como el reloj actual del sistema (<code>time(nullptr)</code>). Por ejemplo, si el reloj del sistema es anterior a 2023, recomienda sincronizar la hora vía NTP (<code>configTime()</code>). Devuelve <code>""</code> si no aplica ninguna pista.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="n">String</span><span class="w"> </span><span class="nf">getTlsErrorHint</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">client</span><span class="p">.</span><span class="n">hasError</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">getTlsError</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-66-2" name="__codelineno-66-2" href="#__codelineno-66-2"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Sugerencia TLS: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">getTlsErrorHint</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-66-3" name="__codelineno-66-3" href="#__codelineno-66-3"></a><span class="p">}</span>
+</code></pre></div></p>
+<hr />
+<h3 id="tlserrortohinttlserror-currentepoch"><code>tlsErrorToHint(tlsError, currentEpoch)</code><a class="headerlink" href="#tlserrortohinttlserror-currentepoch" title="Permanent link">&para;</a></h3>
+<p>Helper estático que mapea un código de error de mbedTLS (y un timestamp Unix opcional <code>currentEpoch</code>; pasa <code>-1</code> para consultar <code>time(nullptr)</code> automáticamente) a una cadena con una sugerencia de diagnóstico.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="k">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">tlsErrorToHint</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">tlsError</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">currentEpoch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span>
+</code></pre></div>
+<h2 id="inspeccion-de-respuesta-y-errores">Inspección de Respuesta y Errores<a class="headerlink" href="#inspeccion-de-respuesta-y-errores" title="Permanent link">&para;</a></h2>
+<hr />
+<h3 id="getstatuscode"><code>getStatusCode()</code><a class="headerlink" href="#getstatuscode" title="Permanent link">&para;</a></h3>
+<p>Devuelve el código de estado HTTP de la <strong>última petición completada</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">getStatusCode</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Valores de retorno:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Valor</th>
+<th style="text-align: left;">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>&gt; 0</code></td>
+<td style="text-align: left;">Código de estado HTTP estándar (200, 201, 404, 500…)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt; 0</code></td>
+<td style="text-align: left;">Error a nivel de red (sin conexión, timeout, etc.)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;">Aún no se ha realizado ninguna petición</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="issuccess"><code>isSuccess()</code><a class="headerlink" href="#issuccess" title="Permanent link">&para;</a></h3>
+<p>Devuelve <code>true</code> si la última petición finalizó con un código de estado HTTP 2xx (<code>200 &lt;= code &lt; 300</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="kt">bool</span><span class="w"> </span><span class="nf">isSuccess</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="n">client</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"/data"</span><span class="p">).</span><span class="n">getBody</span><span class="p">(</span><span class="s">"val"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">val</span><span class="p">);</span>
+<a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">client</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-70-3" name="__codelineno-70-3" href="#__codelineno-70-3"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"¡Petición exitosa!"</span><span class="p">);</span>
+<a id="__codelineno-70-4" name="__codelineno-70-4" href="#__codelineno-70-4"></a><span class="p">}</span>
+</code></pre></div></p>
+<hr />
+<h3 id="haserror"><code>hasError()</code><a class="headerlink" href="#haserror" title="Permanent link">&para;</a></h3>
+<p>Devuelve <code>true</code> si la última petición falló por un error de red (<code>code &lt; 0</code>) o por un error HTTP de cliente/servidor (<code>code &gt;= 400</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="kt">bool</span><span class="w"> </span><span class="nf">hasError</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="n">client</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"/data"</span><span class="p">).</span><span class="n">getBody</span><span class="p">(</span><span class="s">"val"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">val</span><span class="p">);</span>
+<a id="__codelineno-72-2" name="__codelineno-72-2" href="#__codelineno-72-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">client</span><span class="p">.</span><span class="n">hasError</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-72-3" name="__codelineno-72-3" href="#__codelineno-72-3"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Error (%d): %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">(),</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-72-4" name="__codelineno-72-4" href="#__codelineno-72-4"></a><span class="p">}</span>
+</code></pre></div></p>
+<hr />
+<h3 id="geterrormessage"><code>getErrorMessage()</code><a class="headerlink" href="#geterrormessage" title="Permanent link">&para;</a></h3>
+<p>Devuelve una descripción legible del último código de estado o error. Cuando una petición HTTPS falla con un código de estado negativo, <code>getErrorMessage()</code> añade automáticamente el mensaje de error de mbedTLS, el código hexadecimal y la sugerencia de diagnóstico (<code>getTlsErrorHint()</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="n">String</span><span class="w"> </span><span class="nf">getErrorMessage</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h3 id="errortostringcode"><code>errorToString(code)</code><a class="headerlink" href="#errortostringcode" title="Permanent link">&para;</a></h3>
+<p>Helper estático que convierte cualquier código de estado HTTP o código de error negativo del cliente en una cadena descriptiva.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="k">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">errorToString</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
+</code></pre></div>
+<hr />
+<h2 id="serializacion-y-deserializacion-de-structs">Serialización y Deserialización de Structs<a class="headerlink" href="#serializacion-y-deserializacion-de-structs" title="Permanent link">&para;</a></h2>
+<p>Métodos utilitarios estáticos para convertir structs C++ mapeados hacia y desde cadenas JSON.</p>
+<hr />
+<h3 id="tojsonstruct"><code>toJson(struct)</code><a class="headerlink" href="#tojsonstruct" title="Permanent link">&para;</a></h3>
+<p>Serializa un struct mapeado con <code>REST_JSON_MAP</code> en una cadena JSON.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a><span class="k">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">toJson</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">obj</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="n">User</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="s">"Pedro"</span><span class="p">,</span><span class="w"> </span><span class="mf">9.5f</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">};</span>
+<a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a><span class="n">String</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ESP32HTTPClient</span><span class="o">::</span><span class="n">toJson</span><span class="p">(</span><span class="n">user</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h3 id="fromjsonjson-struct"><code>fromJson(json, struct)</code><a class="headerlink" href="#fromjsonjson-struct" title="Permanent link">&para;</a></h3>
+<p>Deserializa una cadena JSON en un struct destino mapeado con <code>REST_JSON_MAP</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<a id="__codelineno-77-2" name="__codelineno-77-2" href="#__codelineno-77-2"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">fromJson</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">String</span><span class="o">&amp;</span><span class="w"> </span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
+<a id="__codelineno-77-3" name="__codelineno-77-3" href="#__codelineno-77-3"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<a id="__codelineno-77-4" name="__codelineno-77-4" href="#__codelineno-77-4"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">fromJson</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="n">User</span><span class="w"> </span><span class="n">user</span><span class="p">;</span>
+<a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a><span class="n">ESP32HTTPClient</span><span class="o">::</span><span class="n">fromJson</span><span class="p">(</span><span class="s">"{</span><span class="se">\"</span><span class="s">id</span><span class="se">\"</span><span class="s">:15,</span><span class="se">\"</span><span class="s">name</span><span class="se">\"</span><span class="s">:</span><span class="se">\"</span><span class="s">Pedro</span><span class="se">\"</span><span class="s">}"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">user</span><span class="p">);</span>
+</code></pre></div></p>
+<hr />
+<h2 id="callbacks">Callbacks<a class="headerlink" href="#callbacks" title="Permanent link">&para;</a></h2>
+<p>Puedes registrar callbacks globales en la instancia del cliente que se ejecutan cada vez que se completa cualquier petición.</p>
+<hr />
+<h3 id="onsuccesscallback"><code>onSuccess(callback)</code><a class="headerlink" href="#onsuccesscallback" title="Permanent link">&para;</a></h3>
+<p>Registra un callback que se ejecuta cuando cualquier petición termina con un código de estado HTTP 2xx (<code>200 &lt;= code &lt; 300</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">onSuccess</span><span class="p">(</span><span class="n">HttpResponseCallback</span><span class="w"> </span><span class="n">cb</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="n">client</span><span class="p">.</span><span class="n">onSuccess</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Petición del cliente exitosa con estado %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
+<a id="__codelineno-80-3" name="__codelineno-80-3" href="#__codelineno-80-3"></a><span class="p">});</span>
+</code></pre></div></p>
+<hr />
+<h3 id="onerrorcallback"><code>onError(callback)</code><a class="headerlink" href="#onerrorcallback" title="Permanent link">&para;</a></h3>
+<p>Registra un callback que se ejecuta cuando cualquier petición falla con un error (<code>code &lt; 200 || code &gt;= 400</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">onError</span><span class="p">(</span><span class="n">HttpErrorCallback</span><span class="w"> </span><span class="n">cb</span><span class="p">);</span>
+<a id="__codelineno-81-2" name="__codelineno-81-2" href="#__codelineno-81-2"></a><span class="kt">void</span><span class="w"> </span><span class="nf">onError</span><span class="p">(</span><span class="n">HttpResponseCallback</span><span class="w"> </span><span class="n">cb</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="n">client</span><span class="p">.</span><span class="n">onError</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-82-2" name="__codelineno-82-2" href="#__codelineno-82-2"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Petición del cliente fallida (%d): %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="p">);</span>
+<a id="__codelineno-82-3" name="__codelineno-82-3" href="#__codelineno-82-3"></a><span class="p">});</span>
+</code></pre></div></p>
+<hr />
+<h3 id="onresponsecb"><code>onResponse(cb)</code><a class="headerlink" href="#onresponsecb" title="Permanent link">&para;</a></h3>
+<p>Registra un callback global que se invoca después de finalizar cualquier petición, proporcionando el código de estado HTTP.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">onResponse</span><span class="p">(</span><span class="n">HttpResponseCallback</span><span class="w"> </span><span class="n">cb</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a><span class="n">client</span><span class="p">.</span><span class="n">onResponse</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-84-2" name="__codelineno-84-2" href="#__codelineno-84-2"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Petición completada con estado: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
+<a id="__codelineno-84-3" name="__codelineno-84-3" href="#__codelineno-84-3"></a><span class="p">});</span>
+</code></pre></div></p>
+<hr />
+<h3 id="onobservabilitycb"><code>onObservability(cb)</code><a class="headerlink" href="#onobservabilitycb" title="Permanent link">&para;</a></h3>
+<p>Registra un callback global que se invoca al finalizar cada petición, proporcionando métricas de rendimiento (tiempos, tamaños de payload, uso de heap).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">onObservability</span><span class="p">(</span><span class="n">ObservabilityCallback</span><span class="w"> </span><span class="n">cb</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Definición del Struct (<code>ObservabilityMetrics</code>):</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">ObservabilityMetrics</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-86-2" name="__codelineno-86-2" href="#__codelineno-86-2"></a><span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">totalTimeMs</span><span class="p">;</span>
+<a id="__codelineno-86-3" name="__codelineno-86-3" href="#__codelineno-86-3"></a><span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ttfbMs</span><span class="p">;</span>
+<a id="__codelineno-86-4" name="__codelineno-86-4" href="#__codelineno-86-4"></a><span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">txBytes</span><span class="p">;</span>
+<a id="__codelineno-86-5" name="__codelineno-86-5" href="#__codelineno-86-5"></a><span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">rxBytes</span><span class="p">;</span>
+<a id="__codelineno-86-6" name="__codelineno-86-6" href="#__codelineno-86-6"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">retries</span><span class="p">;</span>
+<a id="__codelineno-86-7" name="__codelineno-86-7" href="#__codelineno-86-7"></a><span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">freeHeapBefore</span><span class="p">;</span>
+<a id="__codelineno-86-8" name="__codelineno-86-8" href="#__codelineno-86-8"></a><span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">freeHeapAfter</span><span class="p">;</span>
+<a id="__codelineno-86-9" name="__codelineno-86-9" href="#__codelineno-86-9"></a><span class="p">};</span>
+</code></pre></div></p>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="n">client</span><span class="p">.</span><span class="n">onObservability</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n">ObservabilityMetrics</span><span class="o">&amp;</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-87-2" name="__codelineno-87-2" href="#__codelineno-87-2"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"TTFB: %lu ms | TX: %d | RX: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">ttfbMs</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">txBytes</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">rxBytes</span><span class="p">);</span>
+<a id="__codelineno-87-3" name="__codelineno-87-3" href="#__codelineno-87-3"></a><span class="p">});</span>
+</code></pre></div></p>
+<hr />
+<h2 id="gestion-de-conexiones">Gestión de Conexiones<a class="headerlink" href="#gestion-de-conexiones" title="Permanent link">&para;</a></h2>
+<hr />
+<h3 id="end_1"><code>end()</code><a class="headerlink" href="#end_1" title="Permanent link">&para;</a></h3>
+<p>Cierra la conexión TCP/TLS Keep-Alive persistente y libera sus buffers de memoria.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">end</span><span class="p">();</span>
+</code></pre></div>
+<p>Llama a este método después de una ráfaga de peticiones para recuperar ~45 KB de memoria TLS durante un periodo largo de inactividad. La siguiente petición restablecerá la conexión automáticamente.</p>
+<p><strong>Ejemplo:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a><span class="n">client</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"/data1"</span><span class="p">).</span><span class="n">getBody</span><span class="p">(</span><span class="s">"v"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v1</span><span class="p">);</span>
+<a id="__codelineno-89-2" name="__codelineno-89-2" href="#__codelineno-89-2"></a><span class="n">client</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"/data2"</span><span class="p">).</span><span class="n">getBody</span><span class="p">(</span><span class="s">"v"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v2</span><span class="p">);</span>
+<a id="__codelineno-89-3" name="__codelineno-89-3" href="#__codelineno-89-3"></a>
+<a id="__codelineno-89-4" name="__codelineno-89-4" href="#__codelineno-89-4"></a><span class="n">client</span><span class="p">.</span><span class="n">end</span><span class="p">();</span><span class="w"> </span><span class="c1">// liberar memoria TLS</span>
+<a id="__codelineno-89-5" name="__codelineno-89-5" href="#__codelineno-89-5"></a><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
+<a id="__codelineno-89-6" name="__codelineno-89-6" href="#__codelineno-89-6"></a>
+<a id="__codelineno-89-7" name="__codelineno-89-7" href="#__codelineno-89-7"></a><span class="n">client</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"/data3"</span><span class="p">).</span><span class="n">getBody</span><span class="p">(</span><span class="s">"v"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v3</span><span class="p">);</span><span class="w"> </span><span class="c1">// se reconecta automáticamente</span>
+</code></pre></div></p>
+<hr />
+<h2 id="codigos-de-error-y-codigos-de-estado-http">Códigos de Error y Códigos de Estado HTTP<a class="headerlink" href="#codigos-de-error-y-codigos-de-estado-http" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Código</th>
+<th style="text-align: left;">Significado</th>
+<th style="text-align: left;">Categoría</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-1</code></td>
+<td style="text-align: left;">Connection Refused</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-2</code></td>
+<td style="text-align: left;">Send Header Failed</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-3</code></td>
+<td style="text-align: left;">Send Payload Failed</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-4</code></td>
+<td style="text-align: left;">Not Connected</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-5</code></td>
+<td style="text-align: left;">Connection Lost</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-6</code></td>
+<td style="text-align: left;">No Stream</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-7</code></td>
+<td style="text-align: left;">No HTTP Server</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-8</code></td>
+<td style="text-align: left;">Too Less RAM</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-9</code></td>
+<td style="text-align: left;">Encoding Error</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-10</code></td>
+<td style="text-align: left;">Stream Write Error</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-11</code></td>
+<td style="text-align: left;">Read Timeout</td>
+<td style="text-align: left;">Error del cliente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-12</code></td>
+<td style="text-align: left;">TLS Validation Required</td>
+<td style="text-align: left;">Error del cliente (TLS fail-closed)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;">OK</td>
+<td style="text-align: left;">Éxito HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>201</code></td>
+<td style="text-align: left;">Created</td>
+<td style="text-align: left;">Éxito HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>202</code></td>
+<td style="text-align: left;">Accepted</td>
+<td style="text-align: left;">Éxito HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>204</code></td>
+<td style="text-align: left;">No Content</td>
+<td style="text-align: left;">Éxito HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>400</code></td>
+<td style="text-align: left;">Bad Request</td>
+<td style="text-align: left;">Error de cliente HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>401</code></td>
+<td style="text-align: left;">Unauthorized</td>
+<td style="text-align: left;">Error de cliente HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>403</code></td>
+<td style="text-align: left;">Forbidden</td>
+<td style="text-align: left;">Error de cliente HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>404</code></td>
+<td style="text-align: left;">Not Found</td>
+<td style="text-align: left;">Error de cliente HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>405</code></td>
+<td style="text-align: left;">Method Not Allowed</td>
+<td style="text-align: left;">Error de cliente HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>408</code></td>
+<td style="text-align: left;">Request Timeout</td>
+<td style="text-align: left;">Error de cliente HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>409</code></td>
+<td style="text-align: left;">Conflict</td>
+<td style="text-align: left;">Error de cliente HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>429</code></td>
+<td style="text-align: left;">Too Many Requests</td>
+<td style="text-align: left;">Error de cliente HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>500</code></td>
+<td style="text-align: left;">Internal Server Error</td>
+<td style="text-align: left;">Error de servidor HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>501</code></td>
+<td style="text-align: left;">Not Implemented</td>
+<td style="text-align: left;">Error de servidor HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>502</code></td>
+<td style="text-align: left;">Bad Gateway</td>
+<td style="text-align: left;">Error de servidor HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>503</code></td>
+<td style="text-align: left;">Service Unavailable</td>
+<td style="text-align: left;">Error de servidor HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>504</code></td>
+<td style="text-align: left;">Gateway Timeout</td>
+<td style="text-align: left;">Error de servidor HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;">Not Executed</td>
+<td style="text-align: left;">Estado interno</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comportamiento-generico-de-fallback">Comportamiento Genérico de Fallback<a class="headerlink" href="#comportamiento-generico-de-fallback" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Códigos negativos desconocidos</strong> → Error desconocido del cliente</li>
+<li><strong>200–299</strong> → Éxito</li>
+<li><strong>300–399</strong> → Redirección</li>
+<li><strong>400–499</strong> → Error del cliente</li>
+<li><strong>500–599</strong> → Error del servidor</li>
+<li><strong>Otros valores</strong> → Estado HTTP desconocido</li>
+</ul>
+<h3 id="ejemplo">Ejemplo<a class="headerlink" href="#ejemplo" title="Permanent link">&para;</a></h3>
+<p>Un ejemplo breve que muestra cómo las aplicaciones pueden manejar tanto errores de transporte como errores HTTP:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-90-1" name="__codelineno-90-1" href="#__codelineno-90-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"/api/data"</span><span class="p">).</span><span class="n">getStatusCode</span><span class="p">();</span>
+<a id="__codelineno-90-2" name="__codelineno-90-2" href="#__codelineno-90-2"></a>
+<a id="__codelineno-90-3" name="__codelineno-90-3" href="#__codelineno-90-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">client</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-90-4" name="__codelineno-90-4" href="#__codelineno-90-4"></a><span class="w">    </span><span class="c1">// Manejar respuesta exitosa</span>
+<a id="__codelineno-90-5" name="__codelineno-90-5" href="#__codelineno-90-5"></a><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-90-6" name="__codelineno-90-6" href="#__codelineno-90-6"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">client</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">());</span>
+<a id="__codelineno-90-7" name="__codelineno-90-7" href="#__codelineno-90-7"></a><span class="p">}</span>
+</code></pre></div>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Última actualización">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 de diciembre de 2026 03:25:13 UTC">20 de diciembre de 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/PedroFnseca/esp32-http-client/" target="_blank" rel="noopener" title="GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.action.edit", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+  
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/extra.js"></script>
+      
+    
+
+  </body>
+</html>

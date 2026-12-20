@@ -37,6 +37,12 @@
           <link rel="alternate" href="https://esp32httpclient.com/pt/getting-started/quickstart/" hreflang="pt">
           
         
+          
+            
+          
+          <link rel="alternate" href="https://esp32httpclient.com/es/getting-started/quickstart/" hreflang="es">
+          
+        
       
       
       <link rel="icon" href="../../assets/favicon.ico">
@@ -121,7 +127,13 @@ function __md_analytics(){
   <script>
     (function() {
       try {
-        var isPtPath = /(?:^|\/)pt(?:\/|$)/.test(window.location.pathname);
+        var pathname = window.location.pathname || "/";
+        var currentLangMatch = pathname.match(/^\/(pt|es)(\/.*|$)/);
+        var currentLang = currentLangMatch ? currentLangMatch[1] : "en";
+        var cleanPath = currentLangMatch ? (currentLangMatch[2] || "/") : pathname;
+        if (!cleanPath.startsWith("/")) {
+          cleanPath = "/" + cleanPath;
+        }
         var storedLang = localStorage.getItem("user_lang_preference");
         var hasChecked = sessionStorage.getItem("user_lang_checked");
 
@@ -130,16 +142,23 @@ function __md_analytics(){
           var targetLang = storedLang;
           if (!targetLang) {
             var browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-            targetLang = /^pt\b/i.test(browserLang) ? "pt" : "en";
+            if (/^pt\b/i.test(browserLang)) {
+              targetLang = "pt";
+            } else if (/^es\b/i.test(browserLang)) {
+              targetLang = "es";
+            } else {
+              targetLang = "en";
+            }
           }
 
-          if (targetLang === "pt" && !isPtPath) {
-            var ptUrl = "/pt" + (window.location.pathname.startsWith("/") ? window.location.pathname : "/" + window.location.pathname) + window.location.search + window.location.hash;
-            window.location.replace(ptUrl);
+          if (targetLang === "pt" && currentLang !== "pt") {
+            window.location.replace("/pt" + cleanPath + window.location.search + window.location.hash);
             return;
-          } else if (targetLang === "en" && isPtPath && storedLang === "en") {
-            var enUrl = window.location.pathname.replace(/(?:^|\/)pt(?:\/|$)/, "/") + window.location.search + window.location.hash;
-            window.location.replace(enUrl.replace(/\/\//g, "/"));
+          } else if (targetLang === "es" && currentLang !== "es") {
+            window.location.replace("/es" + cleanPath + window.location.search + window.location.hash);
+            return;
+          } else if (targetLang === "en" && currentLang !== "en" && storedLang === "en") {
+            window.location.replace(cleanPath.replace(/\/\//g, "/") + window.location.search + window.location.hash);
             return;
           }
         }
@@ -368,6 +387,12 @@ function __md_analytics(){
           <li class="md-select__item">
             <a href="../../pt/getting-started/quickstart/" hreflang="pt" class="md-select__link">
               🇧🇷 Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../es/getting-started/quickstart/" hreflang="es" class="md-select__link">
+              🇪🇸 Español
             </a>
           </li>
         

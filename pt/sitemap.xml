@@ -5,6 +5,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/"/>
     </url>
     <url>
@@ -12,6 +13,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/ai-integrations/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/ai-integrations/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/ai-integrations/"/>
     </url>
     <url>
@@ -19,6 +21,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/contact/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/contact/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/contact/"/>
     </url>
     <url>
@@ -26,6 +29,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/faq/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/faq/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/faq/"/>
     </url>
     <url>
@@ -33,6 +37,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/performance/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/performance/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/performance/"/>
     </url>
     <url>
@@ -40,6 +45,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/practical-examples/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/practical-examples/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/practical-examples/"/>
     </url>
     <url>
@@ -47,6 +53,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/privacy/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/privacy/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/privacy/"/>
     </url>
     <url>
@@ -54,6 +61,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/related-libraries/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/related-libraries/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/related-libraries/"/>
     </url>
     <url>
@@ -61,6 +69,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/"/>
     </url>
     <url>
@@ -68,6 +77,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/esp32httpclient/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/esp32httpclient/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/esp32httpclient/"/>
     </url>
     <url>
@@ -75,6 +85,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/graphqlrequest/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/graphqlrequest/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/graphqlrequest/"/>
     </url>
     <url>
@@ -82,6 +93,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/jsonrpcrequest/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/jsonrpcrequest/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/jsonrpcrequest/"/>
     </url>
     <url>
@@ -89,6 +101,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/restrequest/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/restrequest/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/restrequest/"/>
     </url>
     <url>
@@ -96,6 +109,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/soaprequest/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/soaprequest/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/soaprequest/"/>
     </url>
     <url>
@@ -103,6 +117,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/"/>
     </url>
     <url>
@@ -110,6 +125,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/array-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/array-json/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/array-json/"/>
     </url>
     <url>
@@ -117,6 +133,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/auth-helpers/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/auth-helpers/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/auth-helpers/"/>
     </url>
     <url>
@@ -124,6 +141,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/callbacks-and-errors/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/callbacks-and-errors/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/callbacks-and-errors/"/>
     </url>
     <url>
@@ -131,6 +149,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/crud-operations/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/crud-operations/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/crud-operations/"/>
     </url>
     <url>
@@ -138,6 +157,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-errors/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-errors/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-errors/"/>
     </url>
     <url>
@@ -145,6 +165,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-queries/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-queries/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-queries/"/>
     </url>
     <url>
@@ -152,6 +173,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-streaming/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-streaming/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-streaming/"/>
     </url>
     <url>
@@ -159,6 +181,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-variables/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-variables/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-variables/"/>
     </url>
     <url>
@@ -166,6 +189,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/jsonrpc-requests/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/jsonrpc-requests/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/jsonrpc-requests/"/>
     </url>
     <url>
@@ -173,6 +197,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/nested-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/nested-json/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/nested-json/"/>
     </url>
     <url>
@@ -180,6 +205,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/port-selection/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/port-selection/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/port-selection/"/>
     </url>
     <url>
@@ -187,6 +213,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/raw-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/raw-json/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/raw-json/"/>
     </url>
     <url>
@@ -194,6 +221,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/soap-faults/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/soap-faults/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/soap-faults/"/>
     </url>
     <url>
@@ -201,6 +229,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/soap-requests/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/soap-requests/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/soap-requests/"/>
     </url>
     <url>
@@ -208,6 +237,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/struct-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/struct-json/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/struct-json/"/>
     </url>
     <url>
@@ -215,6 +245,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/unix-timestamp/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/unix-timestamp/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/unix-timestamp/"/>
     </url>
     <url>
@@ -222,6 +253,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/url-parameters/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/url-parameters/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/url-parameters/"/>
     </url>
     <url>
@@ -229,6 +261,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/getting-started/"/>
     </url>
     <url>
@@ -236,6 +269,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/getting-started/installation/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/getting-started/installation/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/getting-started/installation/"/>
     </url>
     <url>
@@ -243,6 +277,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/getting-started/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/getting-started/quickstart/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/getting-started/quickstart/"/>
     </url>
     <url>
@@ -250,6 +285,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/"/>
     </url>
     <url>
@@ -257,6 +293,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/advanced/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/advanced/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/advanced/"/>
     </url>
     <url>
@@ -264,6 +301,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/initialization/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/initialization/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/initialization/"/>
     </url>
     <url>
@@ -271,6 +309,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/requests/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/requests/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/requests/"/>
     </url>
     <url>
@@ -278,6 +317,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/responses/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/responses/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/responses/"/>
     </url>
     <url>
@@ -285,6 +325,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-http-timeout-callback-errors/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-http-timeout-callback-errors/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-http-timeout-callback-errors/"/>
     </url>
     <url>
@@ -292,6 +333,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-httpclient-vs-arduinojson/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-httpclient-vs-arduinojson/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-httpclient-vs-arduinojson/"/>
     </url>
     <url>
@@ -299,6 +341,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-https-request/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-https-request/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-https-request/"/>
     </url>
     <url>
@@ -306,6 +349,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-json-parse/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-json-parse/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-json-parse/"/>
     </url>
     <url>
@@ -313,6 +357,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-post-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-post-json/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-post-json/"/>
     </url>
     <url>
@@ -320,6 +365,7 @@
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-rest-api-client/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-rest-api-client/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-rest-api-client/"/>
     </url>
     <url>
@@ -328,6 +374,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/ai-integrations/</loc>
@@ -335,6 +382,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/ai-integrations/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/ai-integrations/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/ai-integrations/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/contact/</loc>
@@ -342,6 +390,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/contact/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/contact/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/contact/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/faq/</loc>
@@ -349,6 +398,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/faq/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/faq/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/faq/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/performance/</loc>
@@ -356,6 +406,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/performance/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/performance/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/performance/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/practical-examples/</loc>
@@ -363,6 +414,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/practical-examples/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/practical-examples/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/practical-examples/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/privacy/</loc>
@@ -370,6 +422,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/privacy/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/privacy/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/privacy/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/related-libraries/</loc>
@@ -377,6 +430,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/related-libraries/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/related-libraries/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/related-libraries/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/api/</loc>
@@ -384,6 +438,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/api/esp32httpclient/</loc>
@@ -391,6 +446,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/esp32httpclient/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/esp32httpclient/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/esp32httpclient/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/api/graphqlrequest/</loc>
@@ -398,6 +454,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/graphqlrequest/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/graphqlrequest/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/graphqlrequest/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/api/jsonrpcrequest/</loc>
@@ -405,6 +462,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/jsonrpcrequest/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/jsonrpcrequest/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/jsonrpcrequest/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/api/restrequest/</loc>
@@ -412,6 +470,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/restrequest/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/restrequest/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/restrequest/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/api/soaprequest/</loc>
@@ -419,6 +478,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/soaprequest/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/soaprequest/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/soaprequest/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/</loc>
@@ -426,6 +486,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/array-json/</loc>
@@ -433,6 +494,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/array-json/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/array-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/array-json/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/auth-helpers/</loc>
@@ -440,6 +502,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/auth-helpers/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/auth-helpers/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/auth-helpers/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/callbacks-and-errors/</loc>
@@ -447,6 +510,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/callbacks-and-errors/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/callbacks-and-errors/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/callbacks-and-errors/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/crud-operations/</loc>
@@ -454,6 +518,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/crud-operations/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/crud-operations/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/crud-operations/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/graphql-errors/</loc>
@@ -461,6 +526,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-errors/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-errors/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-errors/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/graphql-queries/</loc>
@@ -468,6 +534,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-queries/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-queries/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-queries/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/graphql-streaming/</loc>
@@ -475,6 +542,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-streaming/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-streaming/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-streaming/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/graphql-variables/</loc>
@@ -482,6 +550,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-variables/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-variables/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-variables/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/jsonrpc-requests/</loc>
@@ -489,6 +558,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/jsonrpc-requests/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/jsonrpc-requests/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/jsonrpc-requests/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/nested-json/</loc>
@@ -496,6 +566,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/nested-json/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/nested-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/nested-json/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/port-selection/</loc>
@@ -503,6 +574,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/port-selection/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/port-selection/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/port-selection/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/raw-json/</loc>
@@ -510,6 +582,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/raw-json/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/raw-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/raw-json/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/soap-faults/</loc>
@@ -517,6 +590,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/soap-faults/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/soap-faults/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/soap-faults/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/soap-requests/</loc>
@@ -524,6 +598,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/soap-requests/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/soap-requests/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/soap-requests/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/struct-json/</loc>
@@ -531,6 +606,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/struct-json/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/struct-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/struct-json/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/unix-timestamp/</loc>
@@ -538,6 +614,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/unix-timestamp/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/unix-timestamp/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/unix-timestamp/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/examples/url-parameters/</loc>
@@ -545,6 +622,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/url-parameters/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/url-parameters/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/url-parameters/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/getting-started/</loc>
@@ -552,6 +630,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/getting-started/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/getting-started/installation/</loc>
@@ -559,6 +638,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/getting-started/installation/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/getting-started/installation/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/getting-started/installation/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/getting-started/quickstart/</loc>
@@ -566,6 +646,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/getting-started/quickstart/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/getting-started/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/getting-started/quickstart/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guide/</loc>
@@ -573,6 +654,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guide/advanced/</loc>
@@ -580,6 +662,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/advanced/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/advanced/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/advanced/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guide/initialization/</loc>
@@ -587,6 +670,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/initialization/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/initialization/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/initialization/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guide/requests/</loc>
@@ -594,6 +678,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/requests/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/requests/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/requests/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guide/responses/</loc>
@@ -601,6 +686,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/responses/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/responses/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/responses/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guides/esp32-http-timeout-callback-errors/</loc>
@@ -608,6 +694,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-http-timeout-callback-errors/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-http-timeout-callback-errors/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-http-timeout-callback-errors/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guides/esp32-httpclient-vs-arduinojson/</loc>
@@ -615,6 +702,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-httpclient-vs-arduinojson/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-httpclient-vs-arduinojson/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-httpclient-vs-arduinojson/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guides/esp32-https-request/</loc>
@@ -622,6 +710,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-https-request/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-https-request/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-https-request/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guides/esp32-json-parse/</loc>
@@ -629,6 +718,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-json-parse/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-json-parse/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-json-parse/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guides/esp32-post-json/</loc>
@@ -636,6 +726,7 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-post-json/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-post-json/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-post-json/"/>
     </url>
     <url>
         <loc>https://esp32httpclient.com/pt/guides/esp32-rest-api-client/</loc>
@@ -643,5 +734,374 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-rest-api-client/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-rest-api-client/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-rest-api-client/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/ai-integrations/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/ai-integrations/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/ai-integrations/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/ai-integrations/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/contact/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/contact/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/contact/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/contact/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/faq/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/faq/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/faq/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/faq/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/performance/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/performance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/performance/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/performance/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/practical-examples/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/practical-examples/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/practical-examples/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/practical-examples/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/privacy/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/privacy/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/privacy/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/privacy/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/related-libraries/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/related-libraries/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/related-libraries/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/related-libraries/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/api/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/api/esp32httpclient/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/esp32httpclient/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/esp32httpclient/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/esp32httpclient/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/api/graphqlrequest/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/graphqlrequest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/graphqlrequest/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/graphqlrequest/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/api/jsonrpcrequest/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/jsonrpcrequest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/jsonrpcrequest/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/jsonrpcrequest/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/api/restrequest/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/restrequest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/restrequest/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/restrequest/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/api/soaprequest/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/api/soaprequest/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/api/soaprequest/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/api/soaprequest/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/array-json/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/array-json/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/array-json/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/array-json/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/auth-helpers/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/auth-helpers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/auth-helpers/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/auth-helpers/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/callbacks-and-errors/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/callbacks-and-errors/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/callbacks-and-errors/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/callbacks-and-errors/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/crud-operations/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/crud-operations/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/crud-operations/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/crud-operations/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/graphql-errors/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-errors/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-errors/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-errors/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/graphql-queries/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-queries/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-queries/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-queries/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/graphql-streaming/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-streaming/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-streaming/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-streaming/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/graphql-variables/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/graphql-variables/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/graphql-variables/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/graphql-variables/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/jsonrpc-requests/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/jsonrpc-requests/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/jsonrpc-requests/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/jsonrpc-requests/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/nested-json/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/nested-json/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/nested-json/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/nested-json/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/port-selection/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/port-selection/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/port-selection/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/port-selection/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/raw-json/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/raw-json/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/raw-json/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/raw-json/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/soap-faults/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/soap-faults/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/soap-faults/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/soap-faults/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/soap-requests/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/soap-requests/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/soap-requests/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/soap-requests/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/struct-json/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/struct-json/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/struct-json/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/struct-json/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/unix-timestamp/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/unix-timestamp/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/unix-timestamp/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/unix-timestamp/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/examples/url-parameters/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/examples/url-parameters/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/examples/url-parameters/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/examples/url-parameters/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/getting-started/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/getting-started/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/getting-started/installation/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/getting-started/installation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/getting-started/installation/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/getting-started/installation/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/getting-started/quickstart/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/getting-started/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/getting-started/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/getting-started/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guide/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guide/advanced/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/advanced/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/advanced/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/advanced/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guide/initialization/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/initialization/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/initialization/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/initialization/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guide/requests/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/requests/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/requests/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/requests/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guide/responses/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guide/responses/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guide/responses/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guide/responses/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guides/esp32-http-timeout-callback-errors/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-http-timeout-callback-errors/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-http-timeout-callback-errors/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-http-timeout-callback-errors/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guides/esp32-httpclient-vs-arduinojson/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-httpclient-vs-arduinojson/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-httpclient-vs-arduinojson/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-httpclient-vs-arduinojson/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guides/esp32-https-request/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-https-request/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-https-request/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-https-request/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guides/esp32-json-parse/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-json-parse/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-json-parse/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-json-parse/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guides/esp32-post-json/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-post-json/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-post-json/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-post-json/"/>
+    </url>
+    <url>
+        <loc>https://esp32httpclient.com/es/guides/esp32-rest-api-client/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://esp32httpclient.com/es/guides/esp32-rest-api-client/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://esp32httpclient.com/guides/esp32-rest-api-client/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://esp32httpclient.com/pt/guides/esp32-rest-api-client/"/>
     </url>
 </urlset>

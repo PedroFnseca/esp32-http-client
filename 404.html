@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="pt" class="no-js">
+<html lang="es" class="no-js">
   <head>
     
       <meta charset="utf-8">
@@ -29,6 +29,12 @@
             
           
           <link rel="alternate" href="https://esp32httpclient.com/pt/guides/esp32-rest-api-client/" hreflang="pt">
+          
+        
+          
+            
+          
+          <link rel="alternate" href="https://esp32httpclient.com/es/guides/esp32-rest-api-client/" hreflang="es">
           
         
       
@@ -115,7 +121,13 @@ function __md_analytics(){
   <script>
     (function() {
       try {
-        var isPtPath = /(?:^|\/)pt(?:\/|$)/.test(window.location.pathname);
+        var pathname = window.location.pathname || "/";
+        var currentLangMatch = pathname.match(/^\/(pt|es)(\/.*|$)/);
+        var currentLang = currentLangMatch ? currentLangMatch[1] : "en";
+        var cleanPath = currentLangMatch ? (currentLangMatch[2] || "/") : pathname;
+        if (!cleanPath.startsWith("/")) {
+          cleanPath = "/" + cleanPath;
+        }
         var storedLang = localStorage.getItem("user_lang_preference");
         var hasChecked = sessionStorage.getItem("user_lang_checked");
 
@@ -124,16 +136,23 @@ function __md_analytics(){
           var targetLang = storedLang;
           if (!targetLang) {
             var browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-            targetLang = /^pt\b/i.test(browserLang) ? "pt" : "en";
+            if (/^pt\b/i.test(browserLang)) {
+              targetLang = "pt";
+            } else if (/^es\b/i.test(browserLang)) {
+              targetLang = "es";
+            } else {
+              targetLang = "en";
+            }
           }
 
-          if (targetLang === "pt" && !isPtPath) {
-            var ptUrl = "/pt" + (window.location.pathname.startsWith("/") ? window.location.pathname : "/" + window.location.pathname) + window.location.search + window.location.hash;
-            window.location.replace(ptUrl);
+          if (targetLang === "pt" && currentLang !== "pt") {
+            window.location.replace("/pt" + cleanPath + window.location.search + window.location.hash);
             return;
-          } else if (targetLang === "en" && isPtPath && storedLang === "en") {
-            var enUrl = window.location.pathname.replace(/(?:^|\/)pt(?:\/|$)/, "/") + window.location.search + window.location.hash;
-            window.location.replace(enUrl.replace(/\/\//g, "/"));
+          } else if (targetLang === "es" && currentLang !== "es") {
+            window.location.replace("/es" + cleanPath + window.location.search + window.location.hash);
+            return;
+          } else if (targetLang === "en" && currentLang !== "en" && storedLang === "en") {
+            window.location.replace(cleanPath.replace(/\/\//g, "/") + window.location.search + window.location.hash);
             return;
           }
         }
@@ -268,8 +287,8 @@ function __md_analytics(){
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
-    <a href="/pt/" title="ESP32-HTTP-Client" class="md-header__button md-logo" aria-label="ESP32-HTTP-Client" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="/es/" title="ESP32-HTTP-Client" class="md-header__button md-logo" aria-label="ESP32-HTTP-Client" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
@@ -329,7 +348,7 @@ function __md_analytics(){
       <div class="md-header__option">
   <div class="md-select">
     
-    <button class="md-header__button md-icon" aria-label="Selecione o idioma">
+    <button class="md-header__button md-icon" aria-label="Seleccionar idioma">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
     </button>
     <div class="md-select__inner">
@@ -347,6 +366,12 @@ function __md_analytics(){
             </a>
           </li>
         
+          <li class="md-select__item">
+            <a href="/es/guides/esp32-rest-api-client/" hreflang="es" class="md-select__link">
+              🇪🇸 Español
+            </a>
+          </li>
+        
       </ul>
     </div>
   </div>
@@ -359,20 +384,20 @@ function __md_analytics(){
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Búsqueda">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Pesquisar">
+      <nav class="md-search__options" aria-label="Buscar">
         
-        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -385,7 +410,7 @@ function __md_analytics(){
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Inicializando a pesquisa
+            Inicializando búsqueda
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -397,7 +422,7 @@ function __md_analytics(){
     
     
       <div class="md-header__source">
-        <a href="https://github.com/PedroFnseca/esp32-http-client" title="Ir ao repositório" class="md-source" data-md-component="source">
+        <a href="https://github.com/PedroFnseca/esp32-http-client" title="Ir al repositorio" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -431,9 +456,9 @@ function __md_analytics(){
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="/pt/" title="ESP32-HTTP-Client" class="md-nav__button md-logo" aria-label="ESP32-HTTP-Client" data-md-component="logo">
+    <a href="/es/" title="ESP32-HTTP-Client" class="md-nav__button md-logo" aria-label="ESP32-HTTP-Client" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 17H7V7h10m4 4V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9v2H7c-1.11 0-2 .89-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2m-6 2h-2v-2h2m2-2H9v6h6z"/></svg>
@@ -443,7 +468,7 @@ function __md_analytics(){
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/PedroFnseca/esp32-http-client" title="Ir ao repositório" class="md-source" data-md-component="source">
+      <a href="https://github.com/PedroFnseca/esp32-http-client" title="Ir al repositorio" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -463,14 +488,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/" class="md-nav__link">
+      <a href="/es/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Início
+    Inicio
   
 
     
@@ -512,14 +537,14 @@ function __md_analytics(){
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/pt/getting-started/" class="md-nav__link ">
+            <a href="/es/getting-started/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Primeiros Passos
+    Primeros Pasos
   
 
     
@@ -541,7 +566,7 @@ function __md_analytics(){
             <span class="md-nav__icon md-icon"></span>
             
   
-    Primeiros Passos
+    Primeros Pasos
   
 
           </label>
@@ -556,14 +581,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/getting-started/installation/" class="md-nav__link">
+      <a href="/es/getting-started/installation/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Instalação
+    Instalación
   
 
     
@@ -584,14 +609,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/getting-started/quickstart/" class="md-nav__link">
+      <a href="/es/getting-started/quickstart/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Início Rápido
+    Inicio Rápido
   
 
     
@@ -645,14 +670,14 @@ function __md_analytics(){
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/pt/guide/" class="md-nav__link ">
+            <a href="/es/guide/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Guia
+    Guía
   
 
     
@@ -674,7 +699,7 @@ function __md_analytics(){
             <span class="md-nav__icon md-icon"></span>
             
   
-    Guia
+    Guía
   
 
           </label>
@@ -689,14 +714,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guide/initialization/" class="md-nav__link">
+      <a href="/es/guide/initialization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Inicialização
+    Inicialización
   
 
     
@@ -717,14 +742,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guide/requests/" class="md-nav__link">
+      <a href="/es/guide/requests/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Fazendo Requisições
+    Enviando Peticiones
   
 
     
@@ -745,14 +770,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guide/responses/" class="md-nav__link">
+      <a href="/es/guide/responses/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Lendo Respostas
+    Leyendo Respuestas
   
 
     
@@ -773,14 +798,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guide/advanced/" class="md-nav__link">
+      <a href="/es/guide/advanced/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Uso Avançado
+    Uso Avanzado
   
 
     
@@ -840,7 +865,7 @@ function __md_analytics(){
   <span class="md-ellipsis">
     
   
-    Guias Práticos
+    Guías Prácticas
   
 
     
@@ -856,7 +881,7 @@ function __md_analytics(){
             <span class="md-nav__icon md-icon"></span>
             
   
-    Guias Práticos
+    Guías Prácticas
   
 
           </label>
@@ -869,7 +894,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guides/esp32-json-parse/" class="md-nav__link">
+      <a href="/es/guides/esp32-json-parse/" class="md-nav__link">
         
   
   
@@ -897,14 +922,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guides/esp32-post-json/" class="md-nav__link">
+      <a href="/es/guides/esp32-post-json/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    POST JSON e Sensores
+    POST JSON y Sensores
   
 
     
@@ -925,14 +950,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guides/esp32-https-request/" class="md-nav__link">
+      <a href="/es/guides/esp32-https-request/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    HTTPS e Certificados TLS
+    HTTPS y Certificados TLS
   
 
     
@@ -953,14 +978,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guides/esp32-rest-api-client/" class="md-nav__link">
+      <a href="/es/guides/esp32-rest-api-client/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    API REST e Autenticação JWT
+    API REST y Auth JWT
   
 
     
@@ -981,14 +1006,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guides/esp32-http-timeout-callback-errors/" class="md-nav__link">
+      <a href="/es/guides/esp32-http-timeout-callback-errors/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Erros de Timeout e Callback
+    Errores de Timeout y Callback
   
 
     
@@ -1009,7 +1034,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/guides/esp32-httpclient-vs-arduinojson/" class="md-nav__link">
+      <a href="/es/guides/esp32-httpclient-vs-arduinojson/" class="md-nav__link">
         
   
   
@@ -1096,14 +1121,14 @@ function __md_analytics(){
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/pt/examples/" class="md-nav__link ">
+            <a href="/es/examples/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Exemplos
+    Ejemplos
   
 
     
@@ -1125,7 +1150,7 @@ function __md_analytics(){
             <span class="md-nav__icon md-icon"></span>
             
   
-    Exemplos
+    Ejemplos
   
 
           </label>
@@ -1140,14 +1165,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/crud-operations/" class="md-nav__link">
+      <a href="/es/examples/crud-operations/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Operações CRUD
+    Operaciones CRUD
   
 
     
@@ -1168,14 +1193,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/struct-json/" class="md-nav__link">
+      <a href="/es/examples/struct-json/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Mapeamento Struct/JSON
+    Mapeo Struct <-> JSON
   
 
     
@@ -1196,14 +1221,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/url-parameters/" class="md-nav__link">
+      <a href="/es/examples/url-parameters/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Parâmetros de URL
+    Parámetros de URL
   
 
     
@@ -1224,14 +1249,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/auth-helpers/" class="md-nav__link">
+      <a href="/es/examples/auth-helpers/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Autenticação
+    Autenticación
   
 
     
@@ -1252,14 +1277,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/callbacks-and-errors/" class="md-nav__link">
+      <a href="/es/examples/callbacks-and-errors/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Callbacks e Erros
+    Callbacks y Errores
   
 
     
@@ -1280,14 +1305,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/nested-json/" class="md-nav__link">
+      <a href="/es/examples/nested-json/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    JSON Aninhado
+    JSON Anidado
   
 
     
@@ -1308,14 +1333,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/array-json/" class="md-nav__link">
+      <a href="/es/examples/array-json/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    JSON Array
+    Arrays JSON
   
 
     
@@ -1336,14 +1361,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/raw-json/" class="md-nav__link">
+      <a href="/es/examples/raw-json/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    JSON Bruto
+    JSON Sin Procesar
   
 
     
@@ -1364,7 +1389,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/unix-timestamp/" class="md-nav__link">
+      <a href="/es/examples/unix-timestamp/" class="md-nav__link">
         
   
   
@@ -1392,14 +1417,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/port-selection/" class="md-nav__link">
+      <a href="/es/examples/port-selection/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Porta Personalizada
+    Puerto Personalizado
   
 
     
@@ -1420,14 +1445,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/soap-requests/" class="md-nav__link">
+      <a href="/es/examples/soap-requests/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Web Services SOAP
+    Servicios Web SOAP
   
 
     
@@ -1448,14 +1473,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/soap-faults/" class="md-nav__link">
+      <a href="/es/examples/soap-faults/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Tratamento de SOAP Faults
+    Manejo de SOAP Faults
   
 
     
@@ -1476,7 +1501,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/graphql-queries/" class="md-nav__link">
+      <a href="/es/examples/graphql-queries/" class="md-nav__link">
         
   
   
@@ -1504,14 +1529,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/graphql-variables/" class="md-nav__link">
+      <a href="/es/examples/graphql-variables/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Variáveis GraphQL
+    Variables GraphQL
   
 
     
@@ -1532,14 +1557,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/graphql-errors/" class="md-nav__link">
+      <a href="/es/examples/graphql-errors/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Tratamento de Erros GraphQL
+    Manejo de Errores GraphQL
   
 
     
@@ -1560,14 +1585,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/graphql-streaming/" class="md-nav__link">
+      <a href="/es/examples/graphql-streaming/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Streaming e @defer GraphQL
+    Streaming y @defer GraphQL
   
 
     
@@ -1588,14 +1613,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/examples/jsonrpc-requests/" class="md-nav__link">
+      <a href="/es/examples/jsonrpc-requests/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Web Services JSON-RPC
+    Servicios Web JSON-RPC
   
 
     
@@ -1651,14 +1676,14 @@ function __md_analytics(){
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="/pt/api/" class="md-nav__link ">
+            <a href="/es/api/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Referência da API
+    Referencia de la API
   
 
     
@@ -1680,7 +1705,7 @@ function __md_analytics(){
             <span class="md-nav__icon md-icon"></span>
             
   
-    Referência da API
+    Referencia de la API
   
 
           </label>
@@ -1695,7 +1720,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/api/esp32httpclient/" class="md-nav__link">
+      <a href="/es/api/esp32httpclient/" class="md-nav__link">
         
   
   
@@ -1723,7 +1748,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/api/restrequest/" class="md-nav__link">
+      <a href="/es/api/restrequest/" class="md-nav__link">
         
   
   
@@ -1751,7 +1776,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/api/soaprequest/" class="md-nav__link">
+      <a href="/es/api/soaprequest/" class="md-nav__link">
         
   
   
@@ -1779,7 +1804,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/api/graphqlrequest/" class="md-nav__link">
+      <a href="/es/api/graphqlrequest/" class="md-nav__link">
         
   
   
@@ -1807,7 +1832,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/api/jsonrpcrequest/" class="md-nav__link">
+      <a href="/es/api/jsonrpcrequest/" class="md-nav__link">
         
   
   
@@ -1842,14 +1867,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/practical-examples/" class="md-nav__link">
+      <a href="/es/practical-examples/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Exemplos Práticos
+    Ejemplos Prácticos
   
 
     
@@ -1869,14 +1894,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/ai-integrations/" class="md-nav__link">
+      <a href="/es/ai-integrations/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Integrações de IA
+    Integraciones de IA
   
 
     
@@ -1896,7 +1921,7 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/related-libraries/" class="md-nav__link">
+      <a href="/es/related-libraries/" class="md-nav__link">
         
   
   
@@ -1923,14 +1948,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/faq/" class="md-nav__link">
+      <a href="/es/faq/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Perguntas Frequentes
+    Preguntas Frecuentes
   
 
     
@@ -1950,14 +1975,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/performance/" class="md-nav__link">
+      <a href="/es/performance/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Desempenho
+    Rendimiento
   
 
     
@@ -1977,14 +2002,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/privacy/" class="md-nav__link">
+      <a href="/es/privacy/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Política de Privacidade
+    Política de Privacidad
   
 
     
@@ -2004,14 +2029,14 @@ function __md_analytics(){
   
   
     <li class="md-nav__item">
-      <a href="/pt/contact/" class="md-nav__link">
+      <a href="/es/contact/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Contato
+    Contacto
   
 
     
@@ -2038,7 +2063,7 @@ function __md_analytics(){
   <span class="md-ellipsis">
     
   
-    Repositório
+    Repositorio
   
 
     
@@ -2065,7 +2090,7 @@ function __md_analytics(){
   <span class="md-ellipsis">
     
   
-    Lançamentos
+    Lanzamientos
   
 
     
@@ -2091,7 +2116,7 @@ function __md_analytics(){
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Índice">
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
   
   
   
@@ -2119,7 +2144,7 @@ function __md_analytics(){
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  Voltar ao topo
+  Volver al principio
 </button>
         
       </main>
@@ -2164,7 +2189,7 @@ function __md_analytics(){
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "/", "features": ["navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.action.edit", "toc.follow"], "search": "/assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "/", "features": ["navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.action.edit", "toc.follow"], "search": "/assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
   

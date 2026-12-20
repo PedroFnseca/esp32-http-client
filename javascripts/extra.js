@@ -1,11 +1,15 @@
 // Persist language and theme preferences across sessions
 document.addEventListener("click", function(e) {
     // Language switcher detection
-    var langLink = e.target.closest("a[href*='/pt/'], a[href$='/pt'], a.md-select__link");
+    var langLink = e.target.closest("a[href*='/pt/'], a[href$='/pt'], a[href*='/es/'], a[href$='/es'], a.md-select__link");
     if (langLink) {
         var href = langLink.getAttribute("href") || "";
-        var isPt = href.includes("/pt/") || href.endsWith("/pt") || /(?:^|\/)pt(?:\/|$)/.test(href);
-        var lang = isPt ? "pt" : "en";
+        var lang = "en";
+        if (href.includes("/pt/") || href.endsWith("/pt") || /(?:^|\/)pt(?:\/|$)/.test(href)) {
+            lang = "pt";
+        } else if (href.includes("/es/") || href.endsWith("/es") || /(?:^|\/)es(?:\/|$)/.test(href)) {
+            lang = "es";
+        }
         try {
             localStorage.setItem("user_lang_preference", lang);
             sessionStorage.setItem("user_lang_preference", lang);
@@ -69,24 +73,28 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
-    var isPtPage = /(?:^|\/)pt(?:\/|$)/.test(window.location.pathname);
-    
+    var currentLang = "en";
+    if (/(?:^|\/)pt(?:\/|$)/.test(window.location.pathname)) {
+        currentLang = "pt";
+    } else if (/(?:^|\/)es(?:\/|$)/.test(window.location.pathname)) {
+        currentLang = "es";
+    }
+
     function filterSearchContainer(container) {
         if (!container) return;
         var links = container.querySelectorAll("a.md-search-result__link, .md-search-result__item a");
         links.forEach(function(link) {
             var href = link.getAttribute("href") || "";
-            var isPtLink = href.includes("/pt/") || href.startsWith("pt/") || href.startsWith("../pt/") || /(?:^|\/)pt(?:\/|$)/.test(href);
+            var linkLang = "en";
+            if (href.includes("/pt/") || href.startsWith("pt/") || href.startsWith("../pt/") || /(?:^|\/)pt(?:\/|$)/.test(href)) {
+                linkLang = "pt";
+            } else if (href.includes("/es/") || href.startsWith("es/") || href.startsWith("../es/") || /(?:^|\/)es(?:\/|$)/.test(href)) {
+                linkLang = "es";
+            }
             var item = link.closest(".md-search-result__item") || link.parentElement;
             if (!item) return;
 
-            if (isPtPage && !isPtLink) {
-                item.style.display = "none";
-            } else if (!isPtPage && isPtLink) {
-                item.style.display = "none";
-            } else {
-                item.style.display = "";
-            }
+            item.style.display = (linkLang === currentLang) ? "" : "none";
         });
     }
 
@@ -107,17 +115,24 @@ if (typeof document$ !== "undefined") {
     document$.subscribe(initTabbedScrollIndicators);
 }
 
+function detectPageLang() {
+    if (/(?:^|\/)pt(?:\/|$)/.test(window.location.pathname)) return "pt";
+    if (/(?:^|\/)es(?:\/|$)/.test(window.location.pathname)) return "es";
+    var stored = sessionStorage.getItem("user_lang_preference");
+    if (stored === "pt" || stored === "es") return stored;
+    var docLang = document.documentElement && document.documentElement.lang;
+    if (docLang === "pt" || docLang === "es") return docLang;
+    return "en";
+}
+
 function initPrivacyConsent() {
     var CONSENT_KEY = "esp32_doc_privacy_consent";
     if (localStorage.getItem(CONSENT_KEY)) {
         return;
     }
 
-    var isPt = /(?:^|\/)pt(?:\/|$)/.test(window.location.pathname) || 
-               sessionStorage.getItem("user_lang_preference") === "pt" ||
-               (document.documentElement && document.documentElement.lang === "pt");
-
-    var privacyUrl = isPt ? "/pt/privacy/" : "/privacy/";
+    var pageLang = detectPageLang();
+    var privacyUrl = pageLang === "pt" ? "/pt/privacy/" : (pageLang === "es" ? "/es/privacy/" : "/privacy/");
 
     var contentPt = {
         title: "Privacidade e Métricas",
@@ -125,6 +140,14 @@ function initPrivacyConsent() {
         learnMore: "Saiba mais",
         accept: "Aceitar",
         decline: "Recusar"
+    };
+
+    var contentEs = {
+        title: "Privacidad y Métricas",
+        message: "Usamos <strong>Microsoft Clarity</strong> y <strong>Google Analytics</strong> para analizar el uso y mejorar la documentación.",
+        learnMore: "Más información",
+        accept: "Aceptar",
+        decline: "Rechazar"
     };
 
     var contentEn = {
@@ -135,7 +158,7 @@ function initPrivacyConsent() {
         decline: "Decline"
     };
 
-    var content = isPt ? contentPt : contentEn;
+    var content = pageLang === "pt" ? contentPt : (pageLang === "es" ? contentEs : contentEn);
 
     var banner = document.createElement("div");
     banner.id = "privacy-consent-banner";
@@ -198,16 +221,16 @@ function initTabbedScrollIndicators() {
         var nextBtn = set.querySelector(".tab-scroll-next");
         var prevBtn = set.querySelector(".tab-scroll-prev");
 
-        var isPt = /(?:^|\/)pt(?:\/|$)/.test(window.location.pathname) || 
-                   sessionStorage.getItem("user_lang_preference") === "pt" ||
-                   (document.documentElement && document.documentElement.lang === "pt");
-        var moreText = isPt ? "Mais" : "More";
+        var pageLang = detectPageLang();
+        var moreText = pageLang === "pt" ? "Mais" : (pageLang === "es" ? "Más" : "More");
+        var labelNext = pageLang === "pt" ? "Rolar mais abas para a direita" : (pageLang === "es" ? "Desplazar más pestañas a la derecha" : "Scroll more tabs right");
+        var labelPrev = pageLang === "pt" ? "Rolar abas para a esquerda" : (pageLang === "es" ? "Desplazar pestañas a la izquierda" : "Scroll tabs left");
 
         if (!nextBtn) {
             nextBtn = document.createElement("button");
             nextBtn.className = "tab-scroll-btn tab-scroll-next";
             nextBtn.type = "button";
-            nextBtn.setAttribute("aria-label", isPt ? "Rolar mais abas para a direita" : "Scroll more tabs right");
+            nextBtn.setAttribute("aria-label", labelNext);
             nextBtn.innerHTML = '<span>' + moreText + '</span><span class="tab-scroll-arrow"><svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></span>';
             set.appendChild(nextBtn);
 
@@ -221,7 +244,7 @@ function initTabbedScrollIndicators() {
             prevBtn = document.createElement("button");
             prevBtn.className = "tab-scroll-btn tab-scroll-prev";
             prevBtn.type = "button";
-            prevBtn.setAttribute("aria-label", isPt ? "Rolar abas para a esquerda" : "Scroll tabs left");
+            prevBtn.setAttribute("aria-label", labelPrev);
             prevBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15.41 7.41L10.83 12l4.58 4.59L14 18l-6-6 6-6 1.41 1.41z"/></svg>';
             set.appendChild(prevBtn);
 
