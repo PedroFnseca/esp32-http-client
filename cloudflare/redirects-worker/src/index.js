@@ -34,13 +34,13 @@ function deduplicatePath(path) {
 
 function resolveRedirect(pathname) {
   const normalized = stripTrailingSlash(pathname);
-  if (normalized === "/" || normalized === "/pt" || normalized.startsWith("/cdn-cgi/")) {
+  if (normalized === "/" || normalized === "/pt" || normalized === "/es" || normalized.startsWith("/cdn-cgi/")) {
     return null;
   }
 
-  const isPt = normalized.startsWith("/pt/");
-  const langPrefix = isPt ? "/pt" : "";
-  const localPath = isPt ? normalized.slice(3) : normalized;
+  const langMatch = normalized.match(/^\/(pt|es)(\/.*)$/);
+  const langPrefix = langMatch ? `/${langMatch[1]}` : "";
+  const localPath = langMatch ? langMatch[2] : normalized;
 
   const deduped = deduplicatePath(localPath);
   const wasDuplicated = deduped !== localPath;
