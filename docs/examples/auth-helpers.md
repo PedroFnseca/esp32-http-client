@@ -11,6 +11,12 @@ tags:
 ---
 # Authentication Helpers
 
+[:material-download: Install ESP32-HTTP-Client](../getting-started/installation.md){ .md-button .md-button--primary }
+[:octicons-mark-github-16: GitHub Repository](https://github.com/PedroFnseca/esp32-http-client){ .md-button }
+
+!!! tip "Full REST + JWT login walkthrough"
+    See a complete login, `access_token` extraction, and `401` refresh flow in the [ESP32 REST API Client & JWT Auth Guide](../guides/esp32-rest-api-client.md).
+
 Demonstrates how to authenticate requests using Bearer / JWT tokens, HTTP Basic Auth, and custom API Key headers.
 
 **Source:** [`examples/AuthHelpers/AuthHelpers.ino`](https://github.com/PedroFnseca/esp32-http-client/blob/main/examples/AuthHelpers/AuthHelpers.ino)

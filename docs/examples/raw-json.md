@@ -7,7 +7,13 @@ tags:
   - json
   - raw
 ---
-# Raw JSON
+# Capture Raw JSON Objects and Arrays on ESP32
+
+[:material-download: Install ESP32-HTTP-Client](../getting-started/installation.md){ .md-button .md-button--primary }
+[:octicons-mark-github-16: GitHub Repository](https://github.com/PedroFnseca/esp32-http-client){ .md-button }
+
+!!! tip "Complete JSON walkthrough"
+    Prefer zero-heap direct bindings over raw `String` capture? Read the [ESP32 JSON Parse Tutorial](../guides/esp32-json-parse.md).
 
 Demonstrates how to capture an **entire JSON object or array** into an Arduino `String` for manual processing.
 

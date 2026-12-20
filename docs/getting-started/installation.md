@@ -1,13 +1,13 @@
 ---
-title: Installing ESP32-HTTP-Client for Arduino IDE & PlatformIO
-description: Step-by-step installation guide for ESP32-HTTP-Client library in Arduino IDE Library Manager, PlatformIO registry, and ESP-IDF.
-keywords: install ESP32 HTTP client, PlatformIO ESP32-HTTP-Client, Arduino library manager ESP32 HTTP, ESP32 setup guide
+title: "Install ESP32-HTTP-Client on Arduino IDE & PlatformIO"
+description: "Install the zero-heap ESP32-HTTP-Client library in minutes via Arduino Library Manager or PlatformIO. Zero external dependencies for ESP32 Arduino Core 2.x/3.x."
+keywords: "install ESP32 HTTP client, PlatformIO ESP32-HTTP-Client, Arduino library manager ESP32 HTTP, ESP32 setup guide"
 tags:
   - getting-started
   - install
   - setup
 ---
-# Installation
+# Install ESP32-HTTP-Client (Arduino IDE & PlatformIO)
 
 ## Requirements
 
