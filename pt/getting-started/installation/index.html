@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Guia de instalação passo a passo da biblioteca ESP32-HTTP-Client no Gerenciador do Arduino IDE, registros do PlatformIO e ESP-IDF.">
+        <meta name="description" content="Instale o ESP32-HTTP-Client zero-heap em minutos pelo Arduino Library Manager ou PlatformIO. Sem dependências externas para ESP32 Arduino Core 2.x e 3.x.">
       
       
         <meta name="author" content="Pedro Fonseca">
@@ -44,7 +44,7 @@
 
     
   
-    <title>Como Instalar o ESP32-HTTP-Client no Arduino IDE e PlatformIO</title>
+    <title>Instalar ESP32-HTTP-Client no Arduino IDE e PlatformIO</title>
   
 
     
@@ -66,7 +66,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -189,13 +189,13 @@ function __md_analytics(){
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ESP32-HTTP-Client Documentation">
   <meta property="og:url" content="https://esp32httpclient.com/pt/getting-started/installation/">
-  <meta property="og:title" content="Como Instalar o ESP32-HTTP-Client no Arduino IDE e PlatformIO">
-  <meta property="og:description" content="Guia de instalação passo a passo da biblioteca ESP32-HTTP-Client no Gerenciador do Arduino IDE, registros do PlatformIO e ESP-IDF.">
+  <meta property="og:title" content="Instalar ESP32-HTTP-Client no Arduino IDE e PlatformIO">
+  <meta property="og:description" content="Instale o ESP32-HTTP-Client zero-heap em minutos pelo Arduino Library Manager ou PlatformIO. Sem dependências externas para ESP32 Arduino Core 2.x e 3.x.">
   <meta property="og:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Como Instalar o ESP32-HTTP-Client no Arduino IDE e PlatformIO">
-  <meta name="twitter:description" content="Guia de instalação passo a passo da biblioteca ESP32-HTTP-Client no Gerenciador do Arduino IDE, registros do PlatformIO e ESP-IDF.">
+  <meta name="twitter:title" content="Instalar ESP32-HTTP-Client no Arduino IDE e PlatformIO">
+  <meta name="twitter:description" content="Instale o ESP32-HTTP-Client zero-heap em minutos pelo Arduino Library Manager ou PlatformIO. Sem dependências externas para ESP32 Arduino Core 2.x e 3.x.">
   <meta name="twitter:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <script type="application/ld+json">
@@ -221,8 +221,8 @@ function __md_analytics(){
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Como Instalar o ESP32-HTTP-Client no Arduino IDE e PlatformIO",
-    "description": "Guia de instalação passo a passo da biblioteca ESP32-HTTP-Client no Gerenciador do Arduino IDE, registros do PlatformIO e ESP-IDF.",
+    "headline": "Instalar ESP32-HTTP-Client no Arduino IDE e PlatformIO",
+    "description": "Instale o ESP32-HTTP-Client zero-heap em minutos pelo Arduino Library Manager ou PlatformIO. Sem depend\u00eancias externas para ESP32 Arduino Core 2.x e 3.x.",
     "url": "https://esp32httpclient.com/pt/getting-started/installation/",
     "author": {
       "@type": "Person",
@@ -247,7 +247,7 @@ function __md_analytics(){
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Como Instalar o ESP32-HTTP-Client no Arduino IDE e PlatformIO - ESP32-HTTP-Client" />
+<meta property="og:title" content="Instalar ESP32-HTTP-Client no Arduino IDE e PlatformIO - ESP32-HTTP-Client" />
 <meta property="og:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="og:image" content="https://esp32httpclient.com/assets/images/social/pt/getting-started/installation.png" />
 <meta property="og:image:type" content="image/png" />
@@ -255,7 +255,7 @@ function __md_analytics(){
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://esp32httpclient.com/pt/getting-started/installation/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="Como Instalar o ESP32-HTTP-Client no Arduino IDE e PlatformIO - ESP32-HTTP-Client" />
+<meta property="twitter:title" content="Instalar ESP32-HTTP-Client no Arduino IDE e PlatformIO - ESP32-HTTP-Client" />
 <meta property="twitter:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="twitter:image" content="https://esp32httpclient.com/assets/images/social/pt/getting-started/installation.png" />
 </head>
@@ -277,7 +277,7 @@ function __md_analytics(){
     <div data-md-component="skip">
       
         
-        <a href="#instalacao" class="md-skip">
+        <a href="#instalar-esp32-http-client-arduino-ide-e-platformio" class="md-skip">
           Ir para o conteúdo
         </a>
       
@@ -313,7 +313,7 @@ function __md_analytics(){
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Como Instalar o ESP32-HTTP-Client no Arduino IDE e PlatformIO
+              Instalar ESP32-HTTP-Client no Arduino IDE e PlatformIO
             
           </span>
         </div>
@@ -950,6 +950,242 @@ function __md_analytics(){
     
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guias Práticos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guias Práticos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-json-parse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial de JSON Parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-post-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POST JSON e Sensores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-https-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS e Certificados TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-rest-api-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API REST e Autenticação JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-http-timeout-callback-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erros de Timeout e Callback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-httpclient-vs-arduinojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vs HTTPClient + ArduinoJson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -995,7 +1231,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1017,14 +1253,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1550,7 +1786,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1572,14 +1808,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2123,7 +2359,7 @@ function __md_analytics(){
   
 
 
-<h1 id="instalacao">Instalação<a class="headerlink" href="#instalacao" title="Permanent link">&para;</a></h1>
+<h1 id="instalar-esp32-http-client-arduino-ide-e-platformio">Instalar ESP32-HTTP-Client (Arduino IDE e PlatformIO)<a class="headerlink" href="#instalar-esp32-http-client-arduino-ide-e-platformio" title="Permanent link">&para;</a></h1>
 <h2 id="requisitos">Requisitos<a class="headerlink" href="#requisitos" title="Permanent link">&para;</a></h2>
 <p>Antes de instalar, certifique-se de que seu ambiente atende aos seguintes requisitos:</p>
 <table>
@@ -2223,7 +2459,7 @@ function __md_analytics(){
     <span class="md-icon" title="Última atualização">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="13 de novembro de 2026 14:46:20 UTC">13 de novembro de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 de dezembro de 2026 02:49:06 UTC">20 de dezembro de 2026</span>
   </span>
 
     

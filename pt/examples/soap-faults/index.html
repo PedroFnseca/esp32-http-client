@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Como detectar e extrair elementos SOAP 1.1 e 1.2 Fault, inspecionar códigos de erro e motivos, e tratar falhas no ESP32.">
+        <meta name="description" content="Detecte, diagnostique e corrija erros SOAP Fault 1.1 e 1.2 no ESP32 usando SoapFault, getFault() e onFault() sem alocação de DOM XML.">
       
       
         <meta name="author" content="Pedro Fonseca">
@@ -44,7 +44,7 @@
 
     
   
-    <title>Tratamento de SOAP Faults - Inspeção de Erros e Callbacks</title>
+    <title>SOAP Fault no ESP32: Como Diagnosticar e Tratar Erros SOAP</title>
   
 
     
@@ -66,7 +66,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -182,20 +182,20 @@ function __md_analytics(){
   <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms.txt" title="LLMs Context">
   <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms-full.txt" title="Full LLMs Context">
 
-  <meta name="keywords" content="SOAP Fault ESP32, erro SOAP, callback onFault, faultcode faultstring ESP32">
+  <meta name="keywords" content="soap fault, soap fault esp32, erro SOAP 1.1 1.2, callback onFault, faultcode faultstring ESP32">
   <meta name="author" content="Pedro Fonseca">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ESP32-HTTP-Client Documentation">
   <meta property="og:url" content="https://esp32httpclient.com/pt/examples/soap-faults/">
-  <meta property="og:title" content="Tratamento de SOAP Faults - Inspeção de Erros e Callbacks">
-  <meta property="og:description" content="Como detectar e extrair elementos SOAP 1.1 e 1.2 Fault, inspecionar códigos de erro e motivos, e tratar falhas no ESP32.">
+  <meta property="og:title" content="SOAP Fault no ESP32: Como Diagnosticar e Tratar Erros SOAP">
+  <meta property="og:description" content="Detecte, diagnostique e corrija erros SOAP Fault 1.1 e 1.2 no ESP32 usando SoapFault, getFault() e onFault() sem alocação de DOM XML.">
   <meta property="og:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tratamento de SOAP Faults - Inspeção de Erros e Callbacks">
-  <meta name="twitter:description" content="Como detectar e extrair elementos SOAP 1.1 e 1.2 Fault, inspecionar códigos de erro e motivos, e tratar falhas no ESP32.">
+  <meta name="twitter:title" content="SOAP Fault no ESP32: Como Diagnosticar e Tratar Erros SOAP">
+  <meta name="twitter:description" content="Detecte, diagnostique e corrija erros SOAP Fault 1.1 e 1.2 no ESP32 usando SoapFault, getFault() e onFault() sem alocação de DOM XML.">
   <meta name="twitter:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <script type="application/ld+json">
@@ -221,8 +221,8 @@ function __md_analytics(){
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Tratamento de SOAP Faults - Inspeção de Erros e Callbacks",
-    "description": "Como detectar e extrair elementos SOAP 1.1 e 1.2 Fault, inspecionar códigos de erro e motivos, e tratar falhas no ESP32.",
+    "headline": "SOAP Fault no ESP32: Como Diagnosticar e Tratar Erros SOAP",
+    "description": "Detecte, diagnostique e corrija erros SOAP Fault 1.1 e 1.2 no ESP32 usando SoapFault, getFault() e onFault() sem aloca\u00e7\u00e3o de DOM XML.",
     "url": "https://esp32httpclient.com/pt/examples/soap-faults/",
     "author": {
       "@type": "Person",
@@ -247,7 +247,7 @@ function __md_analytics(){
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Tratamento de SOAP Faults - Inspeção de Erros e Callbacks - ESP32-HTTP-Client" />
+<meta property="og:title" content="SOAP Fault no ESP32: Como Diagnosticar e Tratar Erros SOAP - ESP32-HTTP-Client" />
 <meta property="og:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="og:image" content="https://esp32httpclient.com/assets/images/social/pt/examples/soap-faults.png" />
 <meta property="og:image:type" content="image/png" />
@@ -255,7 +255,7 @@ function __md_analytics(){
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://esp32httpclient.com/pt/examples/soap-faults/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="Tratamento de SOAP Faults - Inspeção de Erros e Callbacks - ESP32-HTTP-Client" />
+<meta property="twitter:title" content="SOAP Fault no ESP32: Como Diagnosticar e Tratar Erros SOAP - ESP32-HTTP-Client" />
 <meta property="twitter:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="twitter:image" content="https://esp32httpclient.com/assets/images/social/pt/examples/soap-faults.png" />
 </head>
@@ -277,7 +277,7 @@ function __md_analytics(){
     <div data-md-component="skip">
       
         
-        <a href="#tratamento-de-soap-faults" class="md-skip">
+        <a href="#soap-fault-no-esp32-como-diagnosticar-e-tratar-erros-soap" class="md-skip">
           Ir para o conteúdo
         </a>
       
@@ -313,7 +313,7 @@ function __md_analytics(){
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tratamento de SOAP Faults - Inspeção de Erros e Callbacks
+              SOAP Fault no ESP32: Como Diagnosticar e Tratar Erros SOAP
             
           </span>
         </div>
@@ -829,6 +829,242 @@ function __md_analytics(){
       
   
   
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guias Práticos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guias Práticos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-json-parse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial de JSON Parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-post-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POST JSON e Sensores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-https-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS e Certificados TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-rest-api-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API REST e Autenticação JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-http-timeout-callback-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erros de Timeout e Callback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-httpclient-vs-arduinojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vs HTTPClient + ArduinoJson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -882,7 +1118,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -904,14 +1140,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1298,10 +1534,10 @@ function __md_analytics(){
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-inspecionando-a-struct-soapfault" class="md-nav__link">
+  <a href="#1-sketch-completo-inspecionando-soapfault-e-callbacks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Inspecionando a struct SoapFault
+        1. Sketch Completo: Inspecionando SoapFault e Callbacks
       
     </span>
   </a>
@@ -1309,10 +1545,10 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-usando-o-callback-onfault" class="md-nav__link">
+  <a href="#2-ordem-exata-de-execucao-dos-callbacks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Usando o Callback .onFault(...)
+        2. Ordem Exata de Execução dos Callbacks
       
     </span>
   </a>
@@ -1324,6 +1560,28 @@ function __md_analytics(){
     <span class="md-ellipsis">
       
         3. Mapeamento entre SOAP 1.1 e SOAP 1.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-causas-comuns-de-soap-fault-e-correcoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Causas Comuns de SOAP Fault e Correções
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentacao-relacionada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentação Relacionada
       
     </span>
   </a>
@@ -1517,7 +1775,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1539,14 +1797,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1975,10 +2233,10 @@ function __md_analytics(){
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-inspecionando-a-struct-soapfault" class="md-nav__link">
+  <a href="#1-sketch-completo-inspecionando-soapfault-e-callbacks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Inspecionando a struct SoapFault
+        1. Sketch Completo: Inspecionando SoapFault e Callbacks
       
     </span>
   </a>
@@ -1986,10 +2244,10 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-usando-o-callback-onfault" class="md-nav__link">
+  <a href="#2-ordem-exata-de-execucao-dos-callbacks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Usando o Callback .onFault(...)
+        2. Ordem Exata de Execução dos Callbacks
       
     </span>
   </a>
@@ -2001,6 +2259,28 @@ function __md_analytics(){
     <span class="md-ellipsis">
       
         3. Mapeamento entre SOAP 1.1 e SOAP 1.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-causas-comuns-de-soap-fault-e-correcoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Causas Comuns de SOAP Fault e Correções
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentacao-relacionada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentação Relacionada
       
     </span>
   </a>
@@ -2045,6 +2325,13 @@ function __md_analytics(){
         <span class="md-tag">soap</span>
       
     
+      
+      
+      
+      
+        <span class="md-tag">troubleshooting</span>
+      
+    
   </nav>
 
 
@@ -2057,59 +2344,79 @@ function __md_analytics(){
   
 
 
-<h1 id="tratamento-de-soap-faults">Tratamento de SOAP Faults<a class="headerlink" href="#tratamento-de-soap-faults" title="Permanent link">&para;</a></h1>
-<p>Quando um serviço web SOAP não consegue processar uma requisição, ele retorna uma resposta XML contendo um elemento <code>&lt;Fault&gt;</code> (ou <code>&lt;soap:Fault&gt;</code>), geralmente acompanhado de status HTTP 500.</p>
-<p>O <code>ESP32-HTTP-Client</code> detecta automaticamente SOAP Faults nos formatos SOAP 1.1 e SOAP 1.2, extrai os campos em streaming e dispara o callback <code>.onFault(...)</code>.</p>
+<h1 id="soap-fault-no-esp32-como-diagnosticar-e-tratar-erros-soap">SOAP Fault no ESP32: Como Diagnosticar e Tratar Erros SOAP<a class="headerlink" href="#soap-fault-no-esp32-como-diagnosticar-e-tratar-erros-soap" title="Permanent link">&para;</a></h1>
+<p><a class="md-button md-button--primary" href="../../getting-started/installation/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span> Instalar ESP32-HTTP-Client</a>
+<a class="md-button" href="https://github.com/PedroFnseca/esp32-http-client"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8"/></svg></span> Repositório no GitHub</a></p>
+<p>Quando um web service SOAP não consegue processar uma requisição, ele retorna um XML contendo o elemento <code>&lt;Fault&gt;</code> (ou <code>&lt;soap:Fault&gt;</code>) — geralmente com HTTP <code>500 Internal Server Error</code>, embora alguns serviços legados devolvam HTTP <code>200</code> com o Fault dentro do envelope.</p>
+<p>A <code>ESP32-HTTP-Client</code> detecta SOAP Faults 1.1 e 1.2 automaticamente durante o streaming XML, preenche a struct <code>SoapFault</code> e dispara <code>.onFault(...)</code> sem alocar um DOM XML na RAM.</p>
 <hr />
-<h2 id="1-inspecionando-a-struct-soapfault">1. Inspecionando a struct <code>SoapFault</code><a class="headerlink" href="#1-inspecionando-a-struct-soapfault" title="Permanent link">&para;</a></h2>
-<p>Vincule uma instância de <code>SoapFault</code> via <code>.getFault(&amp;fault)</code>:</p>
+<h2 id="1-sketch-completo-inspecionando-soapfault-e-callbacks">1. Sketch Completo: Inspecionando <code>SoapFault</code> e Callbacks<a class="headerlink" href="#1-sketch-completo-inspecionando-soapfault-e-callbacks" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Arduino.h&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ESP32HTTPClient.h"</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">client</span><span class="p">(</span><span class="s">"https://api.example.com"</span><span class="p">);</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_SSID"</span><span class="p">;</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_PASSWORD"</span><span class="p">;</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">client</span><span class="p">(</span><span class="s">"https://api.example.com"</span><span class="p">);</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="n">SoapFault</span><span class="w"> </span><span class="n">fault</span><span class="p">;</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="n">client</span><span class="p">.</span><span class="n">soap</span><span class="p">(</span><span class="s">"/orders"</span><span class="p">)</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="p">.</span><span class="n">soapAction</span><span class="p">(</span><span class="s">"http://example.com/SubmitOrder"</span><span class="p">)</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"&lt;m:SubmitOrder&gt;&lt;m:OrderId&gt;-1&lt;/m:OrderId&gt;&lt;/m:SubmitOrder&gt;"</span><span class="p">)</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="p">.</span><span class="n">getFault</span><span class="p">(</span><span class="o">&amp;</span><span class="n">fault</span><span class="p">);</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fault</span><span class="p">.</span><span class="n">matched</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">--- Falha SOAP Detectada ---"</span><span class="p">);</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Código da Falha : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">.</span><span class="n">faultCode</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Mensagem        : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">.</span><span class="n">faultString</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Ator / Nó       : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">.</span><span class="n">faultActor</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Detalhes        : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">.</span><span class="n">detail</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">client</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Pedido enviado com sucesso!"</span><span class="p">);</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="p">}</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="n">SoapFault</span><span class="w"> </span><span class="n">fault</span><span class="p">;</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="n">client</span><span class="p">.</span><span class="n">soap</span><span class="p">(</span><span class="s">"/orders"</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">        </span><span class="p">.</span><span class="n">version</span><span class="p">(</span><span class="n">SOAP_1_1</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="p">.</span><span class="n">soapAction</span><span class="p">(</span><span class="s">"http://example.com/SubmitOrder"</span><span class="p">)</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"&lt;m:SubmitOrder xmlns:m=</span><span class="se">\"</span><span class="s">http://example.com</span><span class="se">\"</span><span class="s">&gt;&lt;m:OrderId&gt;-1&lt;/m:OrderId&gt;&lt;/m:SubmitOrder&gt;"</span><span class="p">)</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="p">.</span><span class="n">getFault</span><span class="p">(</span><span class="o">&amp;</span><span class="n">fault</span><span class="p">)</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="p">.</span><span class="n">onFault</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n">SoapFault</span><span class="o">&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">          </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"[onFault] [%s] %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">                        </span><span class="n">f</span><span class="p">.</span><span class="n">faultCode</span><span class="p">.</span><span class="n">c_str</span><span class="p">(),</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">                        </span><span class="n">f</span><span class="p">.</span><span class="n">faultString</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="p">})</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">        </span><span class="p">.</span><span class="n">onError</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">          </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"[onError] HTTP %d: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">);</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">        </span><span class="p">})</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">        </span><span class="p">.</span><span class="n">onSuccess</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">          </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"[onSuccess] Pedido enviado (HTTP %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">        </span><span class="p">});</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fault</span><span class="p">.</span><span class="n">matched</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"--- Detalhes do SOAP Fault ---"</span><span class="p">);</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Código  : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">.</span><span class="n">faultCode</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Motivo  : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">.</span><span class="n">faultString</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Actor   : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">.</span><span class="n">faultActor</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Detalhe : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">.</span><span class="n">detail</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">  </span><span class="n">client</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="p">}</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+<p><strong>Saída Serial Esperada (quando o servidor retorna SOAP 1.1 Fault com HTTP 500):</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[onFault] [soap:Client] Invalid OrderId
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[onError] HTTP 500: Internal Server Error
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>--- Detalhes do SOAP Fault ---
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Código  : soap:Client
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Motivo  : Invalid OrderId
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Actor   : http://api.example.com/orders
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Detalhe : OrderId must be a positive integer
 </code></pre></div>
 <hr />
-<h2 id="2-usando-o-callback-onfault">2. Usando o Callback <code>.onFault(...)</code><a class="headerlink" href="#2-usando-o-callback-onfault" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">client</span><span class="p">.</span><span class="n">soap</span><span class="p">(</span><span class="s">"/payments"</span><span class="p">)</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">      </span><span class="p">.</span><span class="n">version</span><span class="p">(</span><span class="n">SOAP_1_2</span><span class="p">)</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">      </span><span class="p">.</span><span class="n">action</span><span class="p">(</span><span class="s">"http://example.com/Charge"</span><span class="p">)</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">      </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"&lt;m:Charge&gt;&lt;m:Amount&gt;100&lt;/m:Amount&gt;&lt;/m:Charge&gt;"</span><span class="p">)</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="p">.</span><span class="n">onFault</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n">SoapFault</span><span class="o">&amp;</span><span class="w"> </span><span class="n">fault</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">          </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Falha SOAP no Pagamento: [%s] %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">                        </span><span class="n">fault</span><span class="p">.</span><span class="n">faultCode</span><span class="p">.</span><span class="n">c_str</span><span class="p">(),</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">                        </span><span class="n">fault</span><span class="p">.</span><span class="n">faultString</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="p">})</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="p">.</span><span class="n">onError</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">statusCode</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">          </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro HTTP %d: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">statusCode</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="p">);</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="p">})</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">      </span><span class="p">.</span><span class="n">onSuccess</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">statusCode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">          </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Pagamento processado com sucesso!"</span><span class="p">);</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">      </span><span class="p">});</span>
-</code></pre></div>
+<h2 id="2-ordem-exata-de-execucao-dos-callbacks">2. Ordem Exata de Execução dos Callbacks<a class="headerlink" href="#2-ordem-exata-de-execucao-dos-callbacks" title="Permanent link">&para;</a></h2>
+<p>Em <code>src/SoapRequest.cpp</code>, os callbacks executam nesta ordem após o fim da resposta HTTP:</p>
+<ol>
+<li><strong><code>onResponse(code)</code></strong> — executa sempre primeiro (por requisição, depois no cliente).</li>
+<li><strong><code>onFault(fault)</code></strong> — executa em seguida <strong>se <code>fault.matched == true</code></strong>.</li>
+<li><strong><code>onSuccess(code)</code></strong> — executa <strong>apenas se <code>200 &lt;= code &lt; 300 &amp;&amp; !fault.matched</code></strong>.</li>
+<li><strong><code>onError(code, msg)</code></strong> — executa em todos os outros casos, <strong>inclusive quando há um SOAP Fault dentro de um HTTP <code>200 OK</code></strong>.</li>
+</ol>
 <hr />
 <h2 id="3-mapeamento-entre-soap-11-e-soap-12">3. Mapeamento entre SOAP 1.1 e SOAP 1.2<a class="headerlink" href="#3-mapeamento-entre-soap-11-e-soap-12" title="Permanent link">&para;</a></h2>
 <table>
@@ -2148,6 +2455,51 @@ function __md_analytics(){
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="4-causas-comuns-de-soap-fault-e-correcoes">4. Causas Comuns de SOAP Fault e Correções<a class="headerlink" href="#4-causas-comuns-de-soap-fault-e-correcoes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Código / Sintoma</th>
+<th style="text-align: left;">Causa Típica</th>
+<th style="text-align: left;">Como Corrigir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>soap:Client</code> / <code>soap:Sender</code></strong></td>
+<td style="text-align: left;">Namespace XML ausente (<code>xmlns</code>), nome de tag errado ou dado inválido.</td>
+<td style="text-align: left;">Confira o WSDL e inclua os namespaces exatos dentro de <code>.body(...)</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>soap:VersionMismatch</code></strong></td>
+<td style="text-align: left;">Envio de envelope SOAP 1.1 para endpoint SOAP 1.2 (ou vice-versa).</td>
+<td style="text-align: left;">Ajuste <code>.version(SOAP_1_1)</code> ou <code>.version(SOAP_1_2)</code> conforme o serviço.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>SOAPAction</code> ausente ou incorreta</strong></td>
+<td style="text-align: left;">O servidor não consegue rotear a operação.</td>
+<td style="text-align: left;">Informe a URI exata do WSDL em <code>.soapAction(...)</code> / <code>.action(...)</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>soap:Server</code> / <code>soap:Receiver</code></strong></td>
+<td style="text-align: left;">Exceção interna ou falha temporária no backend.</td>
+<td style="text-align: left;">Registre <code>fault.faultString</code> e <code>fault.detail</code> e repita só se a operação for idempotente.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HTTP <code>-11</code> (<code>Read Timeout</code>) com <code>fault.matched == false</code></strong></td>
+<td style="text-align: left;">Falha de transporte antes da chegada do XML.</td>
+<td style="text-align: left;">Aumente <code>.timeout(...)</code>. Veja <a href="../../guides/esp32-http-timeout-callback-errors/">Erros de Timeout e Callback</a>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="documentacao-relacionada">Documentação Relacionada<a class="headerlink" href="#documentacao-relacionada" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../soap-requests/">Consumindo Web Services SOAP</a></li>
+<li><a href="../../api/soaprequest/">Referência da Classe SoapRequest</a></li>
+<li><a href="../../guides/esp32-http-timeout-callback-errors/">Corrigir Erros de Timeout e Callback</a></li>
+</ul>
 
 
 
@@ -2168,7 +2520,7 @@ function __md_analytics(){
     <span class="md-icon" title="Última atualização">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 de setembro de 2026 18:19:34 UTC">21 de setembro de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 de dezembro de 2026 02:49:05 UTC">20 de dezembro de 2026</span>
   </span>
 
     

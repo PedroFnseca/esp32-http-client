@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32.">
+        <meta name="description" content="Exemplos compiláveis para ESP32 (Arduino e PlatformIO): REST CRUD, parse JSON, structs, arrays, autenticação, HTTPS, SOAP Faults, GraphQL e JSON-RPC 2.0.">
       
       
         <meta name="author" content="Pedro Fonseca">
@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://esp32httpclient.com/pt/examples/">
       
       
-        <link rel="prev" href="../guide/advanced/">
+        <link rel="prev" href="../guides/esp32-httpclient-vs-arduinojson/">
       
       
         <link rel="next" href="crud-operations/">
@@ -44,7 +44,7 @@
 
     
   
-    <title>Index</title>
+    <title>Exemplos ESP32 HTTP Client: REST, JSON, SOAP e GraphQL</title>
   
 
     
@@ -66,7 +66,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -182,20 +182,20 @@ function __md_analytics(){
   <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms.txt" title="LLMs Context">
   <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms-full.txt" title="Full LLMs Context">
 
-  <meta name="keywords" content="ESP32 HTTP Client, ESP32 REST Client, Arduino ESP32 HTTP GET POST, ESP32 JSON parser, PlatformIO ESP32, ESP-IDF HTTP client, C++ IoT library">
+  <meta name="keywords" content="exemplos codigo cliente HTTP ESP32, sketches Arduino ESP32 HTTP, exemplo API REST ESP32 C++, exemplos PlatformIO ESP32">
   <meta name="author" content="Pedro Fonseca">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ESP32-HTTP-Client Documentation">
   <meta property="og:url" content="https://esp32httpclient.com/pt/examples/">
-  <meta property="og:title" content="Index">
-  <meta property="og:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32.">
+  <meta property="og:title" content="Exemplos ESP32 HTTP Client: REST, JSON, SOAP e GraphQL">
+  <meta property="og:description" content="Exemplos compiláveis para ESP32 (Arduino e PlatformIO): REST CRUD, parse JSON, structs, arrays, autenticação, HTTPS, SOAP Faults, GraphQL e JSON-RPC 2.0.">
   <meta property="og:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Index">
-  <meta name="twitter:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32.">
+  <meta name="twitter:title" content="Exemplos ESP32 HTTP Client: REST, JSON, SOAP e GraphQL">
+  <meta name="twitter:description" content="Exemplos compiláveis para ESP32 (Arduino e PlatformIO): REST CRUD, parse JSON, structs, arrays, autenticação, HTTPS, SOAP Faults, GraphQL e JSON-RPC 2.0.">
   <meta name="twitter:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <script type="application/ld+json">
@@ -221,8 +221,8 @@ function __md_analytics(){
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Index",
-    "description": "A lightweight, low-allocation, high-performance HTTP client library for ESP32.",
+    "headline": "Exemplos ESP32 HTTP Client: REST, JSON, SOAP e GraphQL",
+    "description": "Exemplos compil\u00e1veis para ESP32 (Arduino e PlatformIO): REST CRUD, parse JSON, structs, arrays, autentica\u00e7\u00e3o, HTTPS, SOAP Faults, GraphQL e JSON-RPC 2.0.",
     "url": "https://esp32httpclient.com/pt/examples/",
     "author": {
       "@type": "Person",
@@ -247,7 +247,7 @@ function __md_analytics(){
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Index - ESP32-HTTP-Client" />
+<meta property="og:title" content="Exemplos ESP32 HTTP Client: REST, JSON, SOAP e GraphQL - ESP32-HTTP-Client" />
 <meta property="og:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="og:image" content="https://esp32httpclient.com/assets/images/social/pt/examples/index.png" />
 <meta property="og:image:type" content="image/png" />
@@ -255,7 +255,7 @@ function __md_analytics(){
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://esp32httpclient.com/pt/examples/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="Index - ESP32-HTTP-Client" />
+<meta property="twitter:title" content="Exemplos ESP32 HTTP Client: REST, JSON, SOAP e GraphQL - ESP32-HTTP-Client" />
 <meta property="twitter:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="twitter:image" content="https://esp32httpclient.com/assets/images/social/pt/examples/index.png" />
 </head>
@@ -277,7 +277,7 @@ function __md_analytics(){
     <div data-md-component="skip">
       
         
-        <a href="#exemplos" class="md-skip">
+        <a href="#exemplos-esp32-http-client-rest-json-soap-e-graphql" class="md-skip">
           Ir para o conteúdo
         </a>
       
@@ -313,7 +313,7 @@ function __md_analytics(){
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              Exemplos ESP32 HTTP Client: REST, JSON, SOAP e GraphQL
             
           </span>
         </div>
@@ -829,6 +829,242 @@ function __md_analytics(){
       
   
   
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guias Práticos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guias Práticos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-json-parse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial de JSON Parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-post-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POST JSON e Sensores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-https-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS e Certificados TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-rest-api-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API REST e Autenticação JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-http-timeout-callback-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erros de Timeout e Callback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-httpclient-vs-arduinojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vs HTTPClient + ArduinoJson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -882,7 +1118,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -904,14 +1140,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link md-nav__link--active" for="__nav_4" id="__nav_4_label" tabindex="0">
+              <label class="md-nav__link md-nav__link--active" for="__nav_5" id="__nav_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1437,7 +1673,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1459,14 +1695,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1888,6 +2124,36 @@ function __md_analytics(){
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#guias-passo-a-passo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guias Passo a Passo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemplos-em-sketches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplos em Sketches
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1901,6 +2167,24 @@ function __md_analytics(){
                 
                   
 
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">example</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">overview</span>
+      
+    
+  </nav>
+
 
   
     <a href="https://github.com/PedroFnseca/esp32-http-client/edit/main/docs/examples/index.pt.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
@@ -1911,16 +2195,46 @@ function __md_analytics(){
   
 
 
-<hr />
-<p>title: Exemplos de Código e Sketches Arduino para Cliente HTTP ESP32
-description: Coleção completa de exemplos C++ para ESP32-HTTP-Client: operações CRUD, serialização de structs, arrays JSON, autenticação e callbacks.
-keywords: exemplos codigo cliente HTTP ESP32, sketches Arduino ESP32 HTTP, exemplo API REST ESP32 C++, exemplos PlatformIO ESP32
-tags:
-  - example
-  - overview</p>
-<hr />
-<h1 id="exemplos">Exemplos<a class="headerlink" href="#exemplos" title="Permanent link">&para;</a></h1>
+<h1 id="exemplos-esp32-http-client-rest-json-soap-e-graphql">Exemplos ESP32 HTTP Client: REST, JSON, SOAP e GraphQL<a class="headerlink" href="#exemplos-esp32-http-client-rest-json-soap-e-graphql" title="Permanent link">&para;</a></h1>
+<p><a class="md-button md-button--primary" href="../getting-started/installation/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span> Instalar ESP32-HTTP-Client</a>
+<a class="md-button" href="https://github.com/PedroFnseca/esp32-http-client"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8"/></svg></span> Repositório no GitHub</a></p>
 <p>Todos os exemplos estão disponíveis no diretório <a href="https://github.com/PedroFnseca/esp32-http-client/tree/main/examples"><code>examples/</code></a> e podem ser abertos diretamente na Arduino IDE através de <strong>File → Examples → ESP32-HTTP-Client</strong>.</p>
+<h2 id="guias-passo-a-passo">Guias Passo a Passo<a class="headerlink" href="#guias-passo-a-passo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Guia</th>
+<th style="text-align: left;">O Que Você Vai Construir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../guides/esp32-json-parse/">Tutorial ESP32 JSON Parse</a></td>
+<td style="text-align: left;">Parse de campos simples, objetos aninhados, arrays e structs sem ArduinoJson.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../guides/esp32-post-json/">Tutorial ESP32 POST JSON</a></td>
+<td style="text-align: left;">Envio periódico de telemetria de sensores via POST com autenticação Bearer.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../guides/esp32-https-request/">Guia HTTPS no ESP32</a></td>
+<td style="text-align: left;"><code>setCACert</code>, bundles de CA, mTLS, <code>setInsecure</code> e diagnóstico de erros TLS.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../guides/esp32-rest-api-client/">Cliente REST e Auth JWT</a></td>
+<td style="text-align: left;">Login REST, Bearer JWT e fluxo de renovação ao receber <code>401</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../guides/esp32-http-timeout-callback-errors/">Erros de Timeout e Callback</a></td>
+<td style="text-align: left;">Diagnóstico de <code>-11</code> Read Timeout, HTTP <code>408</code>/<code>504</code>, retries e callbacks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../guides/esp32-httpclient-vs-arduinojson/">vs HTTPClient + ArduinoJson</a></td>
+<td style="text-align: left;">Comparativo honesto com benchmarks documentados e quando escolher cada um.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exemplos-em-sketches">Exemplos em Sketches<a class="headerlink" href="#exemplos-em-sketches" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2019,7 +2333,7 @@ tags:
     <span class="md-icon" title="Última atualização">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="27 de setembro de 2026 21:05:56 UTC">27 de setembro de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 de dezembro de 2026 02:49:06 UTC">20 de dezembro de 2026</span>
   </span>
 
     

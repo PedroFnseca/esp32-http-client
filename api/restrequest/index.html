@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32.">
+        <meta name="description" content="API reference for RestRequest class: method chaining for query parameters, request bodies, JSON field bindings, callbacks, and status codes.">
       
       
         <meta name="author" content="Pedro Fonseca">
@@ -44,7 +44,7 @@
 
     
   
-    <title>RestRequest</title>
+    <title>RestRequest Class Reference - Fluent Request Builder C++ Methods</title>
   
 
     
@@ -66,7 +66,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -182,20 +182,20 @@ function __md_analytics(){
   <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms.txt" title="LLMs Context">
   <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms-full.txt" title="Full LLMs Context">
 
-  <meta name="keywords" content="ESP32 HTTP Client, ESP32 REST Client, Arduino ESP32 HTTP GET POST, ESP32 JSON parser, PlatformIO ESP32, ESP-IDF HTTP client, C++ IoT library">
+  <meta name="keywords" content="RestRequest class ESP32, fluent HTTP builder C++, getBody RestRequest, ESP32 REST API builder">
   <meta name="author" content="Pedro Fonseca">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ESP32-HTTP-Client Documentation">
   <meta property="og:url" content="https://esp32httpclient.com/api/restrequest/">
-  <meta property="og:title" content="RestRequest">
-  <meta property="og:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32.">
+  <meta property="og:title" content="RestRequest Class Reference - Fluent Request Builder C++ Methods">
+  <meta property="og:description" content="API reference for RestRequest class: method chaining for query parameters, request bodies, JSON field bindings, callbacks, and status codes.">
   <meta property="og:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RestRequest">
-  <meta name="twitter:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32.">
+  <meta name="twitter:title" content="RestRequest Class Reference - Fluent Request Builder C++ Methods">
+  <meta name="twitter:description" content="API reference for RestRequest class: method chaining for query parameters, request bodies, JSON field bindings, callbacks, and status codes.">
   <meta name="twitter:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <script type="application/ld+json">
@@ -221,8 +221,8 @@ function __md_analytics(){
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "RestRequest",
-    "description": "A lightweight, low-allocation, high-performance HTTP client library for ESP32.",
+    "headline": "RestRequest Class Reference - Fluent Request Builder C++ Methods",
+    "description": "API reference for RestRequest class: method chaining for query parameters, request bodies, JSON field bindings, callbacks, and status codes.",
     "url": "https://esp32httpclient.com/api/restrequest/",
     "author": {
       "@type": "Person",
@@ -247,7 +247,7 @@ function __md_analytics(){
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="RestRequest - ESP32-HTTP-Client" />
+<meta property="og:title" content="RestRequest Class Reference - Fluent Request Builder C++ Methods - ESP32-HTTP-Client" />
 <meta property="og:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="og:image" content="https://esp32httpclient.com/assets/images/social/api/restrequest.png" />
 <meta property="og:image:type" content="image/png" />
@@ -255,7 +255,7 @@ function __md_analytics(){
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://esp32httpclient.com/api/restrequest/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="RestRequest - ESP32-HTTP-Client" />
+<meta property="twitter:title" content="RestRequest Class Reference - Fluent Request Builder C++ Methods - ESP32-HTTP-Client" />
 <meta property="twitter:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="twitter:image" content="https://esp32httpclient.com/assets/images/social/api/restrequest.png" />
 </head>
@@ -313,7 +313,7 @@ function __md_analytics(){
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              RestRequest
+              RestRequest Class Reference - Fluent Request Builder C++ Methods
             
           </span>
         </div>
@@ -835,6 +835,242 @@ function __md_analytics(){
     
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-json-parse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON Parse Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-post-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POST JSON & Sensors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-https-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS & TLS Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-rest-api-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API & JWT Auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-http-timeout-callback-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timeout & Callback Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/esp32-httpclient-vs-arduinojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vs HTTPClient + ArduinoJson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -880,7 +1116,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -902,14 +1138,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1437,7 +1673,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -1459,14 +1695,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2410,6 +2646,31 @@ function __md_analytics(){
                 
                   
 
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">api</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">class</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">request</span>
+      
+    
+  </nav>
+
 
   
     <a href="https://github.com/PedroFnseca/esp32-http-client/edit/main/docs/api/restrequest.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
@@ -2420,15 +2681,6 @@ function __md_analytics(){
   
 
 
-<hr />
-<p>title: RestRequest Class Reference - Fluent Request Builder C++ Methods
-description: API reference for RestRequest class: method chaining for query parameters, request bodies, JSON field bindings, callbacks, and status codes.
-keywords: RestRequest class ESP32, fluent HTTP builder C++, getBody RestRequest, ESP32 REST API builder
-tags:
-  - api
-  - request
-  - class</p>
-<hr />
 <h1 id="restrequest">RestRequest<a class="headerlink" href="#restrequest" title="Permanent link">&para;</a></h1>
 <p>The fluent request builder returned by every HTTP method on <a href="../esp32httpclient/"><code>ESP32HTTPClient</code></a>. All builder methods return <code>RestRequest&amp;</code>, enabling fluent chaining.</p>
 <p><strong>The HTTP request is dispatched automatically</strong> when the <code>RestRequest</code> object goes out of scope (at the end of the statement).</p>
@@ -2870,7 +3122,7 @@ tags:
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 13, 2026 02:56:46 UTC">November 13, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 02:49:04 UTC">December 20, 2026</span>
   </span>
 
     

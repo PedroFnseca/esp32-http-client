@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Aprenda a conectar dispositivos ESP32 a provedores de IA em nuvem e LLMs locais auto-hospedados usando o ESP32-HTTP-Client.">
+        <meta name="description" content="Chame OpenAI, Ollama, Gemini e DeepSeek no ESP32 via HTTPS POST com parse JSON, e entenda o papel do ESP32-HTTP-Client junto ao MCP e ESP32-MCP.">
       
       
         <meta name="author" content="Pedro Fonseca">
@@ -44,7 +44,7 @@
 
     
   
-    <title>Integrações de IA com ESP32 e HTTP Client</title>
+    <title>ESP32 MCP e Cliente de LLM: Chame OpenAI, Ollama e APIs de IA</title>
   
 
     
@@ -66,7 +66,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -182,20 +182,20 @@ function __md_analytics(){
   <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms.txt" title="LLMs Context">
   <link rel="alternate" type="text/plain" href="https://esp32httpclient.com/llms-full.txt" title="Full LLMs Context">
 
-  <meta name="keywords" content="ESP32 IA, ESP32 LLM, ESP32 OpenAI, ESP32 Gemini, ESP32 Claude Anthropic, ESP32 DeepSeek, ESP32 Ollama, ESP32 vLLM, ESP32 LM Studio, IA embarcada HTTP">
+  <meta name="keywords" content="esp32 mcp, esp32 mcp server, esp32 llm, esp32 openai, esp32 ollama, esp32 ia, esp32 https post json ia, model context protocol esp32">
   <meta name="author" content="Pedro Fonseca">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ESP32-HTTP-Client Documentation">
   <meta property="og:url" content="https://esp32httpclient.com/pt/ai-integrations/">
-  <meta property="og:title" content="Integrações de IA com ESP32 e HTTP Client">
-  <meta property="og:description" content="Aprenda a conectar dispositivos ESP32 a provedores de IA em nuvem e LLMs locais auto-hospedados usando o ESP32-HTTP-Client.">
+  <meta property="og:title" content="ESP32 MCP e Cliente de LLM: Chame OpenAI, Ollama e APIs de IA">
+  <meta property="og:description" content="Chame OpenAI, Ollama, Gemini e DeepSeek no ESP32 via HTTPS POST com parse JSON, e entenda o papel do ESP32-HTTP-Client junto ao MCP e ESP32-MCP.">
   <meta property="og:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Integrações de IA com ESP32 e HTTP Client">
-  <meta name="twitter:description" content="Aprenda a conectar dispositivos ESP32 a provedores de IA em nuvem e LLMs locais auto-hospedados usando o ESP32-HTTP-Client.">
+  <meta name="twitter:title" content="ESP32 MCP e Cliente de LLM: Chame OpenAI, Ollama e APIs de IA">
+  <meta name="twitter:description" content="Chame OpenAI, Ollama, Gemini e DeepSeek no ESP32 via HTTPS POST com parse JSON, e entenda o papel do ESP32-HTTP-Client junto ao MCP e ESP32-MCP.">
   <meta name="twitter:image" content="https://esp32httpclient.com/assets/preview.png">
 
   <script type="application/ld+json">
@@ -221,8 +221,8 @@ function __md_analytics(){
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Integrações de IA com ESP32 e HTTP Client",
-    "description": "Aprenda a conectar dispositivos ESP32 a provedores de IA em nuvem e LLMs locais auto-hospedados usando o ESP32-HTTP-Client.",
+    "headline": "ESP32 MCP e Cliente de LLM: Chame OpenAI, Ollama e APIs de IA",
+    "description": "Chame OpenAI, Ollama, Gemini e DeepSeek no ESP32 via HTTPS POST com parse JSON, e entenda o papel do ESP32-HTTP-Client junto ao MCP e ESP32-MCP.",
     "url": "https://esp32httpclient.com/pt/ai-integrations/",
     "author": {
       "@type": "Person",
@@ -247,7 +247,7 @@ function __md_analytics(){
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Integrações de IA com ESP32 e HTTP Client - ESP32-HTTP-Client" />
+<meta property="og:title" content="ESP32 MCP e Cliente de LLM: Chame OpenAI, Ollama e APIs de IA - ESP32-HTTP-Client" />
 <meta property="og:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="og:image" content="https://esp32httpclient.com/assets/images/social/pt/ai-integrations.png" />
 <meta property="og:image:type" content="image/png" />
@@ -255,7 +255,7 @@ function __md_analytics(){
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://esp32httpclient.com/pt/ai-integrations/" />
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="Integrações de IA com ESP32 e HTTP Client - ESP32-HTTP-Client" />
+<meta property="twitter:title" content="ESP32 MCP e Cliente de LLM: Chame OpenAI, Ollama e APIs de IA - ESP32-HTTP-Client" />
 <meta property="twitter:description" content="A lightweight, low-allocation, high-performance HTTP client library for ESP32." />
 <meta property="twitter:image" content="https://esp32httpclient.com/assets/images/social/pt/ai-integrations.png" />
 </head>
@@ -277,7 +277,7 @@ function __md_analytics(){
     <div data-md-component="skip">
       
         
-        <a href="#integracoes-de-ia-com-esp32-e-http-client" class="md-skip">
+        <a href="#esp32-com-mcp-e-apis-de-llm-openai-ollama-e-ia-local" class="md-skip">
           Ir para o conteúdo
         </a>
       
@@ -313,7 +313,7 @@ function __md_analytics(){
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Integrações de IA com ESP32 e HTTP Client
+              ESP32 MCP e Cliente de LLM: Chame OpenAI, Ollama e APIs de IA
             
           </span>
         </div>
@@ -835,6 +835,242 @@ function __md_analytics(){
     
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guias Práticos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guias Práticos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-json-parse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial de JSON Parse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-post-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POST JSON e Sensores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-https-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS e Certificados TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-rest-api-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API REST e Autenticação JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-http-timeout-callback-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erros de Timeout e Callback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/esp32-httpclient-vs-arduinojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vs HTTPClient + ArduinoJson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -880,7 +1116,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -902,14 +1138,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1435,7 +1671,7 @@ function __md_analytics(){
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1457,14 +1693,14 @@ function __md_analytics(){
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1717,10 +1953,10 @@ function __md_analytics(){
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#provedores-de-ia-em-nuvem" class="md-nav__link">
+  <a href="#1-chamar-openai-ou-apis-compativeis-via-https-post" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Provedores de IA em Nuvem
+        1. Chamar OpenAI (ou APIs Compatíveis) via HTTPS POST
       
     </span>
   </a>
@@ -1728,10 +1964,10 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-openai" class="md-nav__link">
+  <a href="#2-rodar-um-llm-local-na-rede-com-ollama" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. OpenAI
+        2. Rodar um LLM Local na Rede com Ollama
       
     </span>
   </a>
@@ -1739,10 +1975,38 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-google-gemini" class="md-nav__link">
+  <a href="#3-mcp-no-esp32-o-que-esta-biblioteca-faz-e-nao-faz" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Google Gemini
+        3. MCP no ESP32: O Que Esta Biblioteca Faz e Não Faz
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. MCP no ESP32: O Que Esta Biblioteca Faz e Não Faz">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-de-transporte-chamar-um-bridge-mcp-stateless-via-json-rpc-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo de Transporte: Chamar um Bridge MCP Stateless via JSON-RPC 2.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-google-gemini-e-deepseek-endpoints-json-planos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Google Gemini e DeepSeek (Endpoints JSON Planos)
       
     </span>
   </a>
@@ -1750,10 +2014,10 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-anthropic-claude" class="md-nav__link">
+  <a href="#5-padrao-de-producao-use-um-proxy-de-ia-no-backend" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Anthropic Claude
+        5. Padrão de Produção: Use um Proxy de IA no Backend
       
     </span>
   </a>
@@ -1761,76 +2025,10 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-deepseek" class="md-nav__link">
+  <a href="#erros-comuns-em-apis-de-ia-e-solucoes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. DeepSeek
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#modelos-auto-hospedados-self-hosted" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Modelos Auto-Hospedados (Self-Hosted)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-ollama" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Ollama
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-vllm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. vLLM
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-lm-studio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. LM Studio
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-backend-customizado-proxy-de-borda" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Backend Customizado / Proxy de Borda
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#boas-praticas-e-dicas-para-embarcados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Boas Práticas e Dicas para Embarcados
+        Erros Comuns em APIs de IA e Soluções
       
     </span>
   </a>
@@ -2072,10 +2270,10 @@ function __md_analytics(){
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#provedores-de-ia-em-nuvem" class="md-nav__link">
+  <a href="#1-chamar-openai-ou-apis-compativeis-via-https-post" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Provedores de IA em Nuvem
+        1. Chamar OpenAI (ou APIs Compatíveis) via HTTPS POST
       
     </span>
   </a>
@@ -2083,10 +2281,10 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-openai" class="md-nav__link">
+  <a href="#2-rodar-um-llm-local-na-rede-com-ollama" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. OpenAI
+        2. Rodar um LLM Local na Rede com Ollama
       
     </span>
   </a>
@@ -2094,10 +2292,38 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-google-gemini" class="md-nav__link">
+  <a href="#3-mcp-no-esp32-o-que-esta-biblioteca-faz-e-nao-faz" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Google Gemini
+        3. MCP no ESP32: O Que Esta Biblioteca Faz e Não Faz
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. MCP no ESP32: O Que Esta Biblioteca Faz e Não Faz">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-de-transporte-chamar-um-bridge-mcp-stateless-via-json-rpc-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo de Transporte: Chamar um Bridge MCP Stateless via JSON-RPC 2.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-google-gemini-e-deepseek-endpoints-json-planos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Google Gemini e DeepSeek (Endpoints JSON Planos)
       
     </span>
   </a>
@@ -2105,10 +2331,10 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-anthropic-claude" class="md-nav__link">
+  <a href="#5-padrao-de-producao-use-um-proxy-de-ia-no-backend" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Anthropic Claude
+        5. Padrão de Produção: Use um Proxy de IA no Backend
       
     </span>
   </a>
@@ -2116,76 +2342,10 @@ function __md_analytics(){
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-deepseek" class="md-nav__link">
+  <a href="#erros-comuns-em-apis-de-ia-e-solucoes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. DeepSeek
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#modelos-auto-hospedados-self-hosted" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Modelos Auto-Hospedados (Self-Hosted)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-ollama" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Ollama
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-vllm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. vLLM
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-lm-studio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. LM Studio
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-backend-customizado-proxy-de-borda" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Backend Customizado / Proxy de Borda
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#boas-praticas-e-dicas-para-embarcados" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Boas Práticas e Dicas para Embarcados
+        Erros Comuns em APIs de IA e Soluções
       
     </span>
   </a>
@@ -2231,13 +2391,6 @@ function __md_analytics(){
       
       
       
-        <span class="md-tag">anthropic</span>
-      
-    
-      
-      
-      
-      
         <span class="md-tag">deepseek</span>
       
     
@@ -2259,7 +2412,7 @@ function __md_analytics(){
       
       
       
-        <span class="md-tag">lmstudio</span>
+        <span class="md-tag">mcp</span>
       
     
       
@@ -2283,13 +2436,6 @@ function __md_analytics(){
         <span class="md-tag">rest</span>
       
     
-      
-      
-      
-      
-        <span class="md-tag">vllm</span>
-      
-    
   </nav>
 
 
@@ -2302,385 +2448,390 @@ function __md_analytics(){
   
 
 
-<h1 id="integracoes-de-ia-com-esp32-e-http-client">Integrações de IA com ESP32 e HTTP Client<a class="headerlink" href="#integracoes-de-ia-com-esp32-e-http-client" title="Permanent link">&para;</a></h1>
-<p>Integre microcontroladores ESP32 com provedores de IA em nuvem e LLMs auto-hospedados utilizando o <code>ESP32HTTPClient</code>.</p>
-<p>Com o <code>ESP32HTTPClient</code>, conectar o ESP32 a Modelos de Linguagem (LLMs) é tão simples e direto quanto consumir qualquer API REST convencional. A biblioteca gerencia o transporte HTTP e extrai os campos da resposta diretamente para as suas variáveis usando <strong>notação de ponto</strong> — sem SDKs proprietários pesados, sem manipulação manual de strings e sem árvores DOM consumindo a memória RAM.</p>
-<div class="admonition tip">
-<p class="admonition-title">Deseja expor o hardware do ESP32 como servidor de ferramentas para IA?</p>
-<p>Enquanto o <strong>ESP32-HTTP-Client</strong> é focado em requisições de <strong>saída</strong> (ESP32 &rarr; LLMs na Nuvem/Locais), conheça nossa biblioteca parceira <a href="../related-libraries/#esp32-mcp"><strong>ESP32-MCP</strong></a> caso queira um servidor <strong>MCP (Model Context Protocol)</strong> que permita a assistentes como <strong>Claude Desktop</strong> e <strong>Cursor</strong> descobrirem e executarem comandos e leituras de sensores diretamente no seu microcontrolador.</p>
+<h1 id="esp32-com-mcp-e-apis-de-llm-openai-ollama-e-ia-local">ESP32 com MCP e APIs de LLM: OpenAI, Ollama e IA Local<a class="headerlink" href="#esp32-com-mcp-e-apis-de-llm-openai-ollama-e-ia-local" title="Permanent link">&para;</a></h1>
+<p><a class="md-button md-button--primary" href="../getting-started/installation/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span> Instalar ESP32-HTTP-Client</a>
+<a class="md-button" href="https://github.com/PedroFnseca/esp32-http-client"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8"/></svg></span> Repositório no GitHub</a></p>
+<p>Conecte o ESP32 diretamente a <strong>APIs de LLM em nuvem</strong> (OpenAI, Google Gemini, DeepSeek) ou ao <strong>Ollama local</strong> via HTTPS POST e parsing JSON em streaming — sem SDKs pesados e sem árvores DOM na RAM. E se você trabalha com <strong>Model Context Protocol (MCP)</strong>, este guia mostra com clareza qual é o papel real da <code>ESP32-HTTP-Client</code> (e o que ela não implementa).</p>
+<div class="admonition warning">
+<p class="admonition-title">Nunca deixe chaves de API reais fixas no firmware</p>
+<p>Os exemplos abaixo usam placeholders (<code>YOUR_OPENAI_API_KEY</code>). <strong>Não versione chaves reais no git nem grave chaves de nuvem em dispositivos distribuídos para usuários finais</strong> — strings na flash podem ser extraídas. Em testes locais, use um <code>secrets.h</code> ignorado pelo git. Em produção, passe por um proxy backend (veja a Seção 5).</p>
 </div>
 <hr />
-<h2 id="provedores-de-ia-em-nuvem">Provedores de IA em Nuvem<a class="headerlink" href="#provedores-de-ia-em-nuvem" title="Permanent link">&para;</a></h2>
-<p>Conecte-se diretamente às principais APIs de IA em nuvem. Configure sua chave de API, monte o corpo da requisição com <code>.body()</code> e extraia o texto gerado via <code>.getBody()</code>.</p>
-<hr />
-<h2 id="1-openai">1. OpenAI<a class="headerlink" href="#1-openai" title="Permanent link">&para;</a></h2>
-<p>Consulta a <strong>Responses API</strong> da OpenAI para geração de texto com modelos GPT modernos (ex.: <code>gpt-6-luna</code>, <code>gpt-6.1-sol</code> ou <code>gpt-6-astra</code>).</p>
-<p><strong>Endpoint:</strong> <code>POST https://api.openai.com/v1/responses</code></p>
+<h2 id="1-chamar-openai-ou-apis-compativeis-via-https-post">1. Chamar OpenAI (ou APIs Compatíveis) via HTTPS POST<a class="headerlink" href="#1-chamar-openai-ou-apis-compativeis-via-https-post" title="Permanent link">&para;</a></h2>
+<p>Envie um POST JSON para <code>https://api.openai.com/v1/responses</code> com autenticação <code>Authorization: Bearer</code> (<code>client.bearer()</code>) e extraia a resposta direto para um buffer <code>char[]</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Arduino.h&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ESP32HTTPClient.h"</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"SEU_WIFI_SSID"</span><span class="p">;</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_SENHA_WIFI"</span><span class="p">;</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">apiKey</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_CHAVE_OPENAI"</span><span class="p">;</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_SSID"</span><span class="p">;</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_PASSWORD"</span><span class="p">;</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">apiKey</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_OPENAI_API_KEY"</span><span class="p">;</span><span class="w"> </span><span class="c1">// Use secrets.h ou proxy backend</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">openaiClient</span><span class="p">(</span><span class="s">"https://api.openai.com"</span><span class="p">);</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="n">openaiClient</span><span class="p">.</span><span class="n">bearer</span><span class="p">(</span><span class="n">apiKey</span><span class="p">);</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="n">openaiClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span><span class="w"> </span><span class="c1">// 30s de timeout para inferência</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">}</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"."</span><span class="p">);</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Conectado ao WiFi"</span><span class="p">);</span>
 <a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">answer</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="n">openaiClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1/responses"</span><span class="p">)</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"gpt-6-luna"</span><span class="p">)</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"input"</span><span class="p">,</span><span class="w"> </span><span class="s">"Explique em ate 20 palavras o que e um ESP32."</span><span class="p">)</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"output.0.content.0.text"</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">answer</span><span class="p">))</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"usage.total_tokens"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tokens</span><span class="p">);</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="c1">// Em produção, chame configTime() e openaiClient.setCACert(ROOT_CA_PEM)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">  </span><span class="c1">// antes de fazer requisições HTTPS (veja o guia HTTPS).</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">  </span><span class="n">openaiClient</span><span class="p">.</span><span class="n">bearer</span><span class="p">(</span><span class="n">apiKey</span><span class="p">);</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">  </span><span class="n">openaiClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span><span class="w"> </span><span class="c1">// Geração de LLM pode levar vários segundos</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">}</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">answer</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">tokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">openaiClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"OpenAI (%d tokens):</span><span class="se">\n</span><span class="s">%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">);</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro: %s (HTTP %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">                      </span><span class="n">openaiClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">openaiClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">());</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="p">}</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">  </span><span class="n">openaiClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1/responses"</span><span class="p">)</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">              </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"gpt-4o-mini"</span><span class="p">)</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">              </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"input"</span><span class="p">,</span><span class="w"> </span><span class="s">"In 15 words or less, explain what an ESP32 is."</span><span class="p">)</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">              </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"output.0.content.0.text"</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">answer</span><span class="p">))</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">              </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"usage.total_tokens"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tokens</span><span class="p">);</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">openaiClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"OpenAI (%d tokens):</span><span class="se">\n</span><span class="s">%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">);</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro (%d): %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">                  </span><span class="n">openaiClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">(),</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">                  </span><span class="n">openaiClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="p">}</span>
 </code></pre></div>
-<hr />
-<h2 id="2-google-gemini">2. Google Gemini<a class="headerlink" href="#2-google-gemini" title="Permanent link">&para;</a></h2>
-<p>Conecta-se à <strong>Interactions API</strong> do Gemini utilizando o cabeçalho <code>x-goog-api-key</code> para gerar texto com modelos Gemini (como <code>gemini-3.8-flash</code>).</p>
-<p><strong>Endpoint:</strong> <code>POST https://generativelanguage.googleapis.com/v1beta/interactions</code></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Arduino.h&gt;</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ESP32HTTPClient.h"</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"SEU_WIFI_SSID"</span><span class="p">;</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_SENHA_WIFI"</span><span class="p">;</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">apiKey</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_CHAVE_GEMINI"</span><span class="p">;</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">geminiClient</span><span class="p">(</span><span class="s">"https://generativelanguage.googleapis.com"</span><span class="p">);</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="n">geminiClient</span><span class="p">.</span><span class="n">setHeader</span><span class="p">(</span><span class="s">"x-goog-api-key"</span><span class="p">,</span><span class="w"> </span><span class="n">apiKey</span><span class="p">);</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="n">geminiClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">}</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">reply</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="n">geminiClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1beta/interactions"</span><span class="p">)</span>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"gemini-3.8-flash"</span><span class="p">)</span>
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"input"</span><span class="p">,</span><span class="w"> </span><span class="s">"Resuma 3 protocolos de comunicacao IoT em 25 palavras."</span><span class="p">)</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"steps.0.content.0.text"</span><span class="p">,</span><span class="w"> </span><span class="n">reply</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">reply</span><span class="p">));</span>
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">geminiClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Resposta Gemini:"</span><span class="p">);</span>
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">reply</span><span class="p">);</span>
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro: %s (HTTP %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">                          </span><span class="n">geminiClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">geminiClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">());</span>
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
-<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="p">}</span>
+<p><strong>Saída Serial Esperada:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Conectado ao WiFi
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>OpenAI (28 tokens):
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ESP32 is a low-cost microcontroller with built-in WiFi and Bluetooth for IoT projects.
 </code></pre></div>
+<p><em>(Nomes de modelo e caminhos JSON variam conforme a versão da API do provedor. Confira a documentação oficial ao trocar <code>gpt-4o-mini</code> ou usar um gateway compatível.)</em></p>
+<div class="admonition tip">
+<p class="admonition-title">Valide o TLS ao enviar chaves de API</p>
+<p>Combine sempre <code>client.bearer(apiKey)</code> com <code>configTime()</code> + <code>setCACert()</code> ou <code>setCACertBundle()</code>. Nunca envie chaves reais com <code>setInsecure()</code>. Veja o <a href="../guides/esp32-https-request/">Guia HTTPS no ESP32</a>.</p>
+</div>
 <hr />
-<h2 id="3-anthropic-claude">3. Anthropic Claude<a class="headerlink" href="#3-anthropic-claude" title="Permanent link">&para;</a></h2>
-<p>Interage com a <strong>Claude Messages API</strong> utilizando <code>x-api-key</code> e a versão de protocolo <code>anthropic-version</code> com modelos como <code>claude-haiku-5-5</code>.</p>
-<p><strong>Endpoint:</strong> <code>POST https://api.anthropic.com/v1/messages</code></p>
+<h2 id="2-rodar-um-llm-local-na-rede-com-ollama">2. Rodar um LLM Local na Rede com Ollama<a class="headerlink" href="#2-rodar-um-llm-local-na-rede-com-ollama" title="Permanent link">&para;</a></h2>
+<p>Aponte o <code>ESP32HTTPClient</code> para sua instância local do <a href="https://ollama.com/">Ollama</a> na porta <code>11434</code>. HTTP puro na LAN evita o handshake TLS e economiza ~45 KB de heap:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Arduino.h&gt;</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ESP32HTTPClient.h"</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"SEU_WIFI_SSID"</span><span class="p">;</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_SENHA_WIFI"</span><span class="p">;</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">apiKey</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_CHAVE_ANTHROPIC"</span><span class="p">;</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">claudeClient</span><span class="p">(</span><span class="s">"https://api.anthropic.com"</span><span class="p">);</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_SSID"</span><span class="p">;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_PASSWORD"</span><span class="p">;</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1">// Substitua pelo IP LAN da máquina executando o Ollama</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">ollamaClient</span><span class="p">(</span><span class="s">"http://192.168.1.150"</span><span class="p">,</span><span class="w"> </span><span class="mi">11434</span><span class="p">);</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="n">claudeClient</span><span class="p">.</span><span class="n">setHeader</span><span class="p">(</span><span class="s">"x-api-key"</span><span class="p">,</span><span class="w"> </span><span class="n">apiKey</span><span class="p">);</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="n">claudeClient</span><span class="p">.</span><span class="n">setHeader</span><span class="p">(</span><span class="s">"anthropic-version"</span><span class="p">,</span><span class="w"> </span><span class="s">"2026-10-21"</span><span class="p">);</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="n">claudeClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">  </span><span class="n">ollamaClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">45000</span><span class="p">);</span><span class="w"> </span><span class="c1">// Inferência local pode levar 5-30s</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="p">}</span>
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">response</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">stopReason</span><span class="p">[</span><span class="mi">32</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">answer</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">tokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">    </span><span class="n">claudeClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1/messages"</span><span class="p">)</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"claude-haiku-5-5"</span><span class="p">)</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"max_tokens"</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"content.0.text"</span><span class="p">,</span><span class="w"> </span><span class="n">response</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">response</span><span class="p">))</span>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"stop_reason"</span><span class="p">,</span><span class="w"> </span><span class="n">stopReason</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">stopReason</span><span class="p">));</span>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">claudeClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Claude (stop: %s):</span><span class="se">\n</span><span class="s">%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">stopReason</span><span class="p">,</span><span class="w"> </span><span class="n">response</span><span class="p">);</span>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro: %s (HTTP %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="w">                          </span><span class="n">claudeClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">claudeClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">());</span>
-<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
-<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="p">}</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">  </span><span class="n">ollamaClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/api/generate"</span><span class="p">)</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">              </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"gemma3"</span><span class="p">)</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">              </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"prompt"</span><span class="p">,</span><span class="w"> </span><span class="s">"Qual o ponto de ebulição da água em Celsius?"</span><span class="p">)</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">              </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"stream"</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="w">              </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"response"</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">answer</span><span class="p">))</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="w">              </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"eval_count"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tokens</span><span class="p">);</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ollamaClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Ollama (%d tokens):</span><span class="se">\n</span><span class="s">%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">);</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro (%d): %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="w">                  </span><span class="n">ollamaClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">(),</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="w">                  </span><span class="n">ollamaClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="p">}</span>
 </code></pre></div>
-<hr />
-<h2 id="4-deepseek">4. DeepSeek<a class="headerlink" href="#4-deepseek" title="Permanent link">&para;</a></h2>
-<p>Conecta-se à API do DeepSeek (<code>deepseek-flash</code> ou <code>deepseek-v4-pro</code>) usando autenticação Bearer e requisições HTTP POST padronizadas.</p>
-<p><strong>Endpoint:</strong> <code>POST https://api.deepseek.com/v1/responses</code></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Arduino.h&gt;</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ESP32HTTPClient.h"</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"SEU_WIFI_SSID"</span><span class="p">;</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_SENHA_WIFI"</span><span class="p">;</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">apiKey</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_CHAVE_DEEPSEEK"</span><span class="p">;</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">deepseekClient</span><span class="p">(</span><span class="s">"https://api.deepseek.com"</span><span class="p">);</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">    </span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">bearer</span><span class="p">(</span><span class="n">apiKey</span><span class="p">);</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">    </span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">35000</span><span class="p">);</span>
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="p">}</span>
-<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">output</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>
-<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">    </span><span class="n">deepseekClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1/responses"</span><span class="p">)</span>
-<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"deepseek-flash"</span><span class="p">)</span>
-<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"input"</span><span class="p">,</span><span class="w"> </span><span class="s">"De 2 dicas para economizar energia no WiFi do ESP32."</span><span class="p">)</span>
-<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"output.0.content.0.text"</span><span class="p">,</span><span class="w"> </span><span class="n">output</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">output</span><span class="p">));</span>
-<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>
-<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Resposta DeepSeek:"</span><span class="p">);</span>
-<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">output</span><span class="p">);</span>
-<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro: %s (HTTP %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="w">                          </span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">());</span>
-<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>
-<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
-<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="p">}</span>
+<p><strong>Saída Serial Esperada:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Ollama (16 tokens):
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>O ponto de ebulição da água ao nível do mar é 100 graus Celsius.
 </code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Liberar conexões na LAN no Ollama</p>
+<p>Por padrão, o Ollama escuta apenas em <code>127.0.0.1</code>. Inicie com <code>OLLAMA_HOST=0.0.0.0:11434</code> (e libere a porta <code>11434</code> no firewall) para aceitar requisições do ESP32.</p>
+</div>
 <hr />
-<h2 id="modelos-auto-hospedados-self-hosted">Modelos Auto-Hospedados (Self-Hosted)<a class="headerlink" href="#modelos-auto-hospedados-self-hosted" title="Permanent link">&para;</a></h2>
-<p>Execute modelos em hardware próprio na sua rede local (LAN), sem custos por token ou preocupações de privacidade. Conexões HTTP puro eliminam o processamento TLS e economizam ~45 KB de heap no ESP32.</p>
-<hr />
-<h2 id="5-ollama">5. Ollama<a class="headerlink" href="#5-ollama" title="Permanent link">&para;</a></h2>
-<p>Consulta uma instância local do <a href="https://ollama.com/">Ollama</a> na rede (porta padrão <code>11434</code>) através do endpoint nativo <code>/api/generate</code>. O parâmetro <code>"stream", false</code> garante o recebimento de uma resposta completa em objeto único.</p>
-<p><strong>Endpoint:</strong> <code>POST http://&lt;HOST_IP&gt;:11434/api/generate</code></p>
+<h2 id="3-mcp-no-esp32-o-que-esta-biblioteca-faz-e-nao-faz">3. MCP no ESP32: O Que Esta Biblioteca Faz e Não Faz<a class="headerlink" href="#3-mcp-no-esp32-o-que-esta-biblioteca-faz-e-nao-faz" title="Permanent link">&para;</a></h2>
+<p><strong>Transparência:</strong> <strong>A <code>ESP32-HTTP-Client</code> NÃO implementa um servidor MCP</strong> nem negociação de sessão MCP ou streaming SSE.</p>
+<p>Veja como dividir as responsabilidades corretamente no ESP32:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Objetivo</th>
+<th style="text-align: left;">Direção</th>
+<th style="text-align: left;">Ferramenta Recomendada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Expor sensores e GPIOs do ESP32 como ferramentas MCP</strong> para Claude Desktop, Cursor ou agentes</td>
+<td style="text-align: left;">Entrada (Cliente IA → ESP32)</td>
+<td style="text-align: left;">Use a biblioteca complementar <a href="../related-libraries/#esp32-mcp"><strong>ESP32-MCP</strong></a> (servidor MCP zero-heap dedicado ao ESP32).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Chamar uma API de LLM ou bridge HTTP JSON-RPC 2.0 stateless</strong> a partir do ESP32</td>
+<td style="text-align: left;">Saída (ESP32 → Servidor)</td>
+<td style="text-align: left;">Use a <strong><code>ESP32-HTTP-Client</code></strong> como camada de transporte HTTP/HTTPS e JSON-RPC 2.0.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exemplo-de-transporte-chamar-um-bridge-mcp-stateless-via-json-rpc-20">Exemplo de Transporte: Chamar um Bridge MCP Stateless via JSON-RPC 2.0<a class="headerlink" href="#exemplo-de-transporte-chamar-um-bridge-mcp-stateless-via-json-rpc-20" title="Permanent link">&para;</a></h3>
+<p>Se você mantiver um gateway HTTP JSON-RPC 2.0 stateless que aceita <code>tools/call</code> sem sessão SSE, o builder nativo <code>jsonRpc()</code> monta o envelope e extrai o resultado:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Arduino.h&gt;</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ESP32HTTPClient.h"</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"SEU_WIFI_SSID"</span><span class="p">;</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_SENHA_WIFI"</span><span class="p">;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_SSID"</span><span class="p">;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_PASSWORD"</span><span class="p">;</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c1">// Configure o IP do host na rede local e a porta 11434</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">ollamaClient</span><span class="p">(</span><span class="s">"http://192.168.1.150"</span><span class="p">,</span><span class="w"> </span><span class="mi">11434</span><span class="p">);</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">    </span><span class="n">ollamaClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">45000</span><span class="p">);</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="p">}</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">mcpBridge</span><span class="p">(</span><span class="s">"http://192.168.1.150"</span><span class="p">,</span><span class="w"> </span><span class="mi">8080</span><span class="p">);</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">  </span><span class="n">mcpBridge</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">15000</span><span class="p">);</span>
 <a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">answer</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">    </span><span class="n">ollamaClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/api/generate"</span><span class="p">)</span>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"gemma4"</span><span class="p">)</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"prompt"</span><span class="p">,</span><span class="w"> </span><span class="s">"Qual e o ponto de ebulicao da agua em Celsius?"</span><span class="p">)</span>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"stream"</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span>
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"response"</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">answer</span><span class="p">))</span>
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"eval_count"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tokens</span><span class="p">);</span>
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>
-<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ollamaClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Ollama (%d tokens):</span><span class="se">\n</span><span class="s">%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">);</span>
-<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro: %s (HTTP %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="w">                          </span><span class="n">ollamaClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">ollamaClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">());</span>
-<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>
-<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span>
-<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="p">}</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">toolOutput</span><span class="p">[</span><span class="mi">256</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">  </span><span class="n">mcpBridge</span><span class="p">.</span><span class="n">jsonRpc</span><span class="p">(</span><span class="s">"/mcp"</span><span class="p">)</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">           </span><span class="p">.</span><span class="n">method</span><span class="p">(</span><span class="s">"tools/call"</span><span class="p">)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">           </span><span class="p">.</span><span class="n">param</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span><span class="w"> </span><span class="s">"get_temperature"</span><span class="p">)</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">           </span><span class="p">.</span><span class="n">rawParam</span><span class="p">(</span><span class="s">"arguments"</span><span class="p">,</span><span class="w"> </span><span class="s">"{</span><span class="se">\"</span><span class="s">room</span><span class="se">\"</span><span class="s">:</span><span class="se">\"</span><span class="s">lab</span><span class="se">\"</span><span class="s">}"</span><span class="p">)</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">           </span><span class="p">.</span><span class="n">id</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="w">           </span><span class="p">.</span><span class="n">header</span><span class="p">(</span><span class="s">"Accept"</span><span class="p">,</span><span class="w"> </span><span class="s">"application/json"</span><span class="p">)</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="w">           </span><span class="p">.</span><span class="n">getResult</span><span class="p">(</span><span class="s">"content.0.text"</span><span class="p">,</span><span class="w"> </span><span class="n">toolOutput</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">toolOutput</span><span class="p">))</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="w">           </span><span class="p">.</span><span class="n">onJsonRpcError</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n">JsonRpcError</span><span class="o">&amp;</span><span class="w"> </span><span class="n">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="w">             </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro JSON-RPC %d: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">.</span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">.</span><span class="n">message</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="w">           </span><span class="p">});</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mcpBridge</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">toolOutput</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Resultado da tool: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">toolOutput</span><span class="p">);</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"HTTP %d: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="w">                  </span><span class="n">mcpBridge</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">(),</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="w">                  </span><span class="n">mcpBridge</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="w">  </span><span class="n">mcpBridge</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="p">}</span>
+<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>
+<a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
 </code></pre></div>
-<div class="admonition tip">
-<p class="admonition-title">Acesso em Rede no Ollama</p>
-<p>Por padrão o Ollama escuta apenas em <code>127.0.0.1</code>. Para aceitar requisições de outros dispositivos da sua rede local (como o ESP32), inicie o serviço com a variável de ambiente <code>OLLAMA_HOST=0.0.0.0:11434</code>.</p>
-</div>
+<p>Quer transformar o <strong>próprio ESP32</strong> em um servidor MCP? Veja a documentação de <a href="../related-libraries/#esp32-mcp"><strong>ESP32-MCP em Bibliotecas Relacionadas</strong></a>.</p>
 <hr />
-<h2 id="6-vllm">6. vLLM<a class="headerlink" href="#6-vllm" title="Permanent link">&para;</a></h2>
-<p>Envia requisições para um servidor <a href="https://docs.vllm.ai/">vLLM</a> auto-hospedado através do seu endpoint compatível com OpenAI.</p>
-<p><strong>Endpoint:</strong> <code>POST http://&lt;HOST_IP&gt;:8000/v1/chat/completions</code></p>
+<h2 id="4-google-gemini-e-deepseek-endpoints-json-planos">4. Google Gemini e DeepSeek (Endpoints JSON Planos)<a class="headerlink" href="#4-google-gemini-e-deepseek-endpoints-json-planos" title="Permanent link">&para;</a></h2>
+<p>Endpoints que aceitam campos planos (<code>model</code> + <code>input</code>) funcionam diretamente com <code>.body(chave, valor)</code>:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Google Gemini</label><label for="__tabbed_1_2">DeepSeek</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Arduino.h&gt;</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ESP32HTTPClient.h"</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"SEU_WIFI_SSID"</span><span class="p">;</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_SENHA_WIFI"</span><span class="p">;</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">vllmClient</span><span class="p">(</span><span class="s">"http://192.168.1.120"</span><span class="p">,</span><span class="w"> </span><span class="mi">8000</span><span class="p">);</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="n">vllmClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="p">}</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_SSID"</span><span class="p">;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_PASSWORD"</span><span class="p">;</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">apiKey</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_GEMINI_API_KEY"</span><span class="p">;</span><span class="w"> </span><span class="c1">// Use secrets.h ou proxy</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">geminiClient</span><span class="p">(</span><span class="s">"https://generativelanguage.googleapis.com"</span><span class="p">);</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">answer</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">  </span><span class="n">geminiClient</span><span class="p">.</span><span class="n">setHeader</span><span class="p">(</span><span class="s">"x-goog-api-key"</span><span class="p">,</span><span class="w"> </span><span class="n">apiKey</span><span class="p">);</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">  </span><span class="n">geminiClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="p">}</span>
 <a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">    </span><span class="n">vllmClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1/chat/completions"</span><span class="p">)</span>
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"meta-llama/Llama-3.1-8B-Instruct"</span><span class="p">)</span>
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"temperature"</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3f</span><span class="p">)</span>
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"choices.0.message.content"</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">answer</span><span class="p">))</span>
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"usage.total_tokens"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tokens</span><span class="p">);</span>
-<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
-<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vllmClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"vLLM (%d tokens):</span><span class="se">\n</span><span class="s">%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="p">);</span>
-<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro: %s (HTTP %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="w">                          </span><span class="n">vllmClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">vllmClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">());</span>
-<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>
-<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span>
-<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="p">}</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">reply</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">  </span><span class="n">geminiClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1beta/interactions"</span><span class="p">)</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">              </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"gemini-2.5-flash"</span><span class="p">)</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="w">              </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"input"</span><span class="p">,</span><span class="w"> </span><span class="s">"Liste 3 dicas de HTTP para IoT em 20 palavras."</span><span class="p">)</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">              </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"steps.0.content.0.text"</span><span class="p">,</span><span class="w"> </span><span class="n">reply</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">reply</span><span class="p">));</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">geminiClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">reply</span><span class="p">);</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro (%d): %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a><span class="w">                  </span><span class="n">geminiClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">(),</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="w">                  </span><span class="n">geminiClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
+<a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a><span class="p">}</span>
 </code></pre></div>
-<hr />
-<h2 id="7-lm-studio">7. LM Studio<a class="headerlink" href="#7-lm-studio" title="Permanent link">&para;</a></h2>
-<p>Executa inferência com modelos locais servidos pelo <a href="https://lmstudio.ai/">LM Studio</a> (porta padrão <code>1234</code>).</p>
-<p><strong>Endpoint:</strong> <code>POST http://&lt;HOST_IP&gt;:1234/v1/chat/completions</code></p>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Arduino.h&gt;</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ESP32HTTPClient.h"</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"SEU_WIFI_SSID"</span><span class="p">;</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_SENHA_WIFI"</span><span class="p">;</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">lmStudioClient</span><span class="p">(</span><span class="s">"http://192.168.1.105"</span><span class="p">,</span><span class="w"> </span><span class="mi">1234</span><span class="p">);</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">    </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">    </span><span class="n">lmStudioClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="p">}</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_SSID"</span><span class="p">;</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_PASSWORD"</span><span class="p">;</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">apiKey</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_DEEPSEEK_API_KEY"</span><span class="p">;</span><span class="w"> </span><span class="c1">// Use secrets.h ou proxy</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">deepseekClient</span><span class="p">(</span><span class="s">"https://api.deepseek.com"</span><span class="p">);</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
-<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">message</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>
-<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="w">    </span><span class="n">lmStudioClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1/chat/completions"</span><span class="p">)</span>
-<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"max_tokens"</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">)</span>
-<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"choices.0.message.content"</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">message</span><span class="p">));</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">  </span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">bearer</span><span class="p">(</span><span class="n">apiKey</span><span class="p">);</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">  </span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">35000</span><span class="p">);</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="p">}</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">output</span><span class="p">[</span><span class="mi">512</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
 <a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>
-<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lmStudioClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Resposta LM Studio:"</span><span class="p">);</span>
-<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">message</span><span class="p">);</span>
-<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro: %s (HTTP %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="w">                          </span><span class="n">lmStudioClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">lmStudioClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">());</span>
-<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>
-<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">30000</span><span class="p">);</span>
-<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="p">}</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">  </span><span class="n">deepseekClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1/responses"</span><span class="p">)</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">                </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"model"</span><span class="p">,</span><span class="w"> </span><span class="s">"deepseek-chat"</span><span class="p">)</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">                </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"input"</span><span class="p">,</span><span class="w"> </span><span class="s">"Dê 2 dicas de WiFi low-power no ESP32 em 20 palavras."</span><span class="p">)</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">                </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"output.0.content.0.text"</span><span class="p">,</span><span class="w"> </span><span class="n">output</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">output</span><span class="p">));</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">output</span><span class="p">);</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro (%d): %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="w">                  </span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">(),</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a><span class="w">                  </span><span class="n">deepseekClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>
+<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a><span class="p">}</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <hr />
-<h2 id="8-backend-customizado-proxy-de-borda">8. Backend Customizado / Proxy de Borda<a class="headerlink" href="#8-backend-customizado-proxy-de-borda" title="Permanent link">&para;</a></h2>
-<p>Em projetos de produção com dispositivos distribuídos, um backend intermediário ou proxy (Node.js, FastAPI, Cloudflare Workers) protege as credenciais de nuvem contra extração da memória flash e entrega um payload JSON compacto e filtrado para o ESP32.</p>
-<p><strong>Endpoint:</strong> <code>POST https://api.exemplo-ai.com/v1/analyze</code></p>
+<h2 id="5-padrao-de-producao-use-um-proxy-de-ia-no-backend">5. Padrão de Produção: Use um Proxy de IA no Backend<a class="headerlink" href="#5-padrao-de-producao-use-um-proxy-de-ia-no-backend" title="Permanent link">&para;</a></h2>
+<p>Como <code>RestRequest::body()</code> monta objetos JSON planos — e chaves de provedores não devem ficar gravadas no firmware — a arquitetura mais segura para <strong>qualquer</strong> LLM (incluindo APIs que exigem array <code>messages[]</code>, como Anthropic Claude, vLLM, LM Studio ou OpenAI Chat Completions) é um proxy simples (FastAPI, Node.js ou Cloudflare Workers):</p>
+<ol>
+<li>O ESP32 envia leituras simples de sensores ao proxy com um token revogável do dispositivo.</li>
+<li>O proxy guarda a chave do LLM, monta o payload <code>messages[]</code> e chama o modelo.</li>
+<li>O proxy devolve um JSON enxuto (<code>{"insight":"...","alertLevel":1}</code>) lido direto em <code>char[]</code> / <code>int</code> no ESP32.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Arduino.h&gt;</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ESP32HTTPClient.h"</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s">"SEU_WIFI_SSID"</span><span class="p">;</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s">"SUA_SENHA_WIFI"</span><span class="p">;</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">deviceToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"TOKEN_SECRETO_DISPOSITIVO"</span><span class="p">;</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ssid</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_SSID"</span><span class="p">;</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">password</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s">"YOUR_WIFI_PASSWORD"</span><span class="p">;</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">deviceToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"DEVICE_SECRET_TOKEN"</span><span class="p">;</span><span class="w"> </span><span class="c1">// Não versione no git</span>
 <a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="c1">// --- Assinaturas de rotinas de hardware ---</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="kt">float</span><span class="w"> </span><span class="nf">readTemperature</span><span class="p">();</span><span class="w"> </span><span class="c1">// implementação de hardware</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="kt">float</span><span class="w"> </span><span class="nf">readHumidity</span><span class="p">();</span><span class="w">    </span><span class="c1">// implementação de hardware</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">aiClient</span><span class="p">(</span><span class="s">"https://api.exemplo-ai.com"</span><span class="p">);</span>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
-<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">    </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
-<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>
-<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">    </span><span class="n">aiClient</span><span class="p">.</span><span class="n">bearer</span><span class="p">(</span><span class="n">deviceToken</span><span class="p">);</span>
-<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="w">    </span><span class="n">aiClient</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">20000</span><span class="p">);</span>
-<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="p">}</span>
-<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>
-<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readTemperature</span><span class="p">();</span>
-<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">hum</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">readHumidity</span><span class="p">();</span>
-<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>
-<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">insight</span><span class="p">[</span><span class="mi">256</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">alertLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>
-<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="w">    </span><span class="n">aiClient</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1/analyze"</span><span class="p">)</span>
-<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"temperature"</span><span class="p">,</span><span class="w"> </span><span class="n">temp</span><span class="p">)</span>
-<a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"humidity"</span><span class="p">,</span><span class="w"> </span><span class="n">hum</span><span class="p">)</span>
-<a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="w">        </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"deviceId"</span><span class="p">,</span><span class="w"> </span><span class="s">"esp32-sensor-01"</span><span class="p">)</span>
-<a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"insight"</span><span class="p">,</span><span class="w"> </span><span class="n">insight</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">insight</span><span class="p">))</span>
-<a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a><span class="w">        </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"alertLevel"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">alertLevel</span><span class="p">);</span>
-<a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a>
-<a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">aiClient</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Nivel de Alerta: %d</span><span class="se">\n</span><span class="s">Insight: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">alertLevel</span><span class="p">,</span><span class="w"> </span><span class="n">insight</span><span class="p">);</span>
-<a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro: %s (HTTP %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a><span class="w">                          </span><span class="n">aiClient</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">aiClient</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">());</span>
-<a id="__codelineno-7-43" name="__codelineno-7-43" href="#__codelineno-7-43"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-7-44" name="__codelineno-7-44" href="#__codelineno-7-44"></a>
-<a id="__codelineno-7-45" name="__codelineno-7-45" href="#__codelineno-7-45"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
-<a id="__codelineno-7-46" name="__codelineno-7-46" href="#__codelineno-7-46"></a><span class="p">}</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">ESP32HTTPClient</span><span class="w"> </span><span class="n">aiProxy</span><span class="p">(</span><span class="s">"https://api.example-ai.com"</span><span class="p">);</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="kt">float</span><span class="w"> </span><span class="nf">readTemperature</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">28.4f</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="kt">float</span><span class="w"> </span><span class="nf">readHumidity</span><span class="p">()</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">71.0f</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">ssid</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">);</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="w">  </span><span class="n">aiProxy</span><span class="p">.</span><span class="n">bearer</span><span class="p">(</span><span class="n">deviceToken</span><span class="p">);</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="w">  </span><span class="n">aiProxy</span><span class="p">.</span><span class="n">setTimeout</span><span class="p">(</span><span class="mi">20000</span><span class="p">);</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a><span class="p">}</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">insight</span><span class="p">[</span><span class="mi">256</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">alertLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>
+<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a><span class="w">  </span><span class="n">aiProxy</span><span class="p">.</span><span class="k">post</span><span class="p">(</span><span class="s">"/v1/analyze"</span><span class="p">)</span>
+<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="w">         </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"deviceId"</span><span class="p">,</span><span class="w"> </span><span class="s">"esp32-sensor-01"</span><span class="p">)</span>
+<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="w">         </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"temperature"</span><span class="p">,</span><span class="w"> </span><span class="n">readTemperature</span><span class="p">())</span>
+<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a><span class="w">         </span><span class="p">.</span><span class="n">body</span><span class="p">(</span><span class="s">"humidity"</span><span class="p">,</span><span class="w"> </span><span class="n">readHumidity</span><span class="p">())</span>
+<a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="w">         </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"insight"</span><span class="p">,</span><span class="w"> </span><span class="n">insight</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">insight</span><span class="p">))</span>
+<a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="w">         </span><span class="p">.</span><span class="n">getBody</span><span class="p">(</span><span class="s">"alertLevel"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">alertLevel</span><span class="p">);</span>
+<a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a>
+<a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">aiProxy</span><span class="p">.</span><span class="n">isSuccess</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Alerta %d: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">alertLevel</span><span class="p">,</span><span class="w"> </span><span class="n">insight</span><span class="p">);</span>
+<a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Erro (%d): %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a><span class="w">                  </span><span class="n">aiProxy</span><span class="p">.</span><span class="n">getStatusCode</span><span class="p">(),</span>
+<a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a><span class="w">                  </span><span class="n">aiProxy</span><span class="p">.</span><span class="n">getErrorMessage</span><span class="p">().</span><span class="n">c_str</span><span class="p">());</span>
+<a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-7-43" name="__codelineno-7-43" href="#__codelineno-7-43"></a>
+<a id="__codelineno-7-44" name="__codelineno-7-44" href="#__codelineno-7-44"></a><span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span>
+<a id="__codelineno-7-45" name="__codelineno-7-45" href="#__codelineno-7-45"></a><span class="p">}</span>
 </code></pre></div>
 <hr />
-<h2 id="boas-praticas-e-dicas-para-embarcados">Boas Práticas e Dicas para Embarcados<a class="headerlink" href="#boas-praticas-e-dicas-para-embarcados" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Extração com Buffers Estáticos:</strong> Sempre priorize <code>getBody("caminho", buffer, sizeof(buffer))</code> com vetores <code>char[]</code> normais. Isso transfere os dados do socket diretamente para a variável sem manter o documento JSON inteiro na memória heap.</li>
-<li><strong>Defina Timeouts Apropriados:</strong> Respostas de LLMs podem levar entre 2 e 20 segundos para serem geradas. Use <code>client.setTimeout(30000)</code> ou <code>client.setTimeout(45000)</code> para evitar que o ESP32 encerre a conexão prematuramente.</li>
-<li><strong>Tratamento de Rate Limits (HTTP 429):</strong> Se a cota por minuto for excedida, leia o cabeçalho <code>Retry-After</code> usando <code>.getHeader("Retry-After", &amp;retrySec)</code> para aguardar o intervalo necessário antes da próxima chamada.</li>
-<li><strong>Segurança TLS em Produção:</strong> Caso o seu projeto corporativo exija validação estrita com certificados raiz (Root CA pinning) ou fail-closed TLS, confira o guia completo em <a href="../guide/advanced/#seguranca-e-certificados-tls-https">Segurança e Certificados TLS / HTTPS</a>.</li>
-<li><strong>Liberação de Sockets:</strong> Chame <code>client.end()</code> quando não houver requisições ativas para fechar conexões e liberar recursos.</li>
-</ul>
+<h2 id="erros-comuns-em-apis-de-ia-e-solucoes">Erros Comuns em APIs de IA e Soluções<a class="headerlink" href="#erros-comuns-em-apis-de-ia-e-solucoes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Erro / Sintoma</th>
+<th style="text-align: left;">Causa</th>
+<th style="text-align: left;">Como Corrigir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>401 Unauthorized</code></strong></td>
+<td style="text-align: left;">Chave inválida/expirada, falta de prefixo <code>Bearer</code> ou header incorreto (<code>x-goog-api-key</code> vs <code>Authorization</code>).</td>
+<td style="text-align: left;">Confira credenciais e o limite de ~248 caracteres de <code>client.bearer()</code>. Veja <a href="../guides/esp32-rest-api-client/">API REST e Auth JWT</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>429 Too Many Requests</code></strong></td>
+<td style="text-align: left;">Limite de taxa ou cota da API atingido.</td>
+<td style="text-align: left;">Leia o cabeçalho <code>Retry-After</code> com <code>.getHeader("Retry-After", &amp;retrySec)</code> antes de tentar novamente.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>-11 Read Timeout</code></strong></td>
+<td style="text-align: left;">A inferência demorou mais que <code>setTimeout()</code>.</td>
+<td style="text-align: left;">Aumente com <code>client.setTimeout(30000)</code> ou <code>45000</code> (máximo <code>65535</code> ms). Veja <a href="../guides/esp32-http-timeout-callback-errors/">Erros de Timeout e Callback</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Resposta longa cortada</strong></td>
+<td style="text-align: left;">O texto ultrapassou o tamanho do buffer <code>char[N]</code> (ex.: <code>char answer[512]</code>).</td>
+<td style="text-align: left;">Peça respostas curtas ao modelo, resuma no proxy ou aumente o buffer conforme a RAM livre.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>-12</code> ou <code>-0x2700</code> (Erro TLS)</strong></td>
+<td style="text-align: left;">Falta de Root CA/bundle no modo fail-closed ou relógio NTP não sincronizado.</td>
+<td style="text-align: left;">Sincronize NTP (<code>configTime</code>) e chame <code>setCACert()</code>/<code>setCACertBundle()</code>. Veja <a href="../guides/esp32-https-request/">Guia HTTPS</a>.</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="documentacao-relacionada">Documentação Relacionada<a class="headerlink" href="#documentacao-relacionada" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../related-libraries/">Bibliotecas Relacionadas: ESP32-MCP</a>: Exponha ferramentas de hardware para agentes de IA via Model Context Protocol.</li>
-<li><a href="../practical-examples/">Exemplos Práticos</a> — Exemplos para IoT (estações meteorológicas, monitor GitHub, REST).</li>
-<li><a href="../api/esp32httpclient/">Referência da API: ESP32HTTPClient</a> — Métodos de construtor, timeout, cabeçalhos e autenticação.</li>
-<li><a href="../api/restrequest/">Referência da API: RestRequest</a> — Encadeamento de métodos fluentes, <code>.body()</code> e extração <code>.getBody()</code>.</li>
-<li><a href="../guide/advanced/">Guia de Uso Avançado</a> — Detalhes sobre TLS, bundles de certificados e métricas de observabilidade.</li>
+<li><a href="../related-libraries/#esp32-mcp">ESP32-MCP (Servidor MCP de Entrada para ESP32)</a></li>
+<li><a href="../guides/esp32-json-parse/">Tutorial ESP32 JSON Parse</a></li>
+<li><a href="../guides/esp32-https-request/">Guia HTTPS no ESP32</a></li>
+<li><a href="../guides/esp32-rest-api-client/">Cliente de API REST no ESP32 com JWT e Bearer</a></li>
+<li><a href="../guides/esp32-http-timeout-callback-errors/">Corrigir Erros de Timeout e Callback</a></li>
+<li><a href="../getting-started/installation/">Instalar ESP32-HTTP-Client</a></li>
 </ul>
 
 
@@ -2702,7 +2853,7 @@ function __md_analytics(){
     <span class="md-icon" title="Última atualização">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="12 de novembro de 2026 18:31:59 UTC">12 de novembro de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 de dezembro de 2026 02:49:05 UTC">20 de dezembro de 2026</span>
   </span>
 
     
